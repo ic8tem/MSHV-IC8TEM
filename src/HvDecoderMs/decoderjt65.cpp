@@ -14,6 +14,11 @@
 #include <QRegExp>//IC8TEM
 #include <algorithm>//IC8TEM
 #include "decoderms.h"
+#include "nn_ic8tem.h"//IC8TEM v38
+#ifdef NN_EXPERIMENT
+void NnxLog(const char *tag, const float *x, int n, const QString &text);
+double g_nnx_qmin = -99.0;
+#endif
 //#include <QtGui>
 
 /* Reed-Solomon decoder
@@ -541,6 +546,48 @@ void DecoderMs::RebuildDeepOrder()//IC8TEM, db_mutex locked
     db_ordered_list.append(rest);
     db_order_dirty = false;
 }
+//IC8TEM v38: suspicious Deep Search decode. The classic '?' (qual < 5, in the Flags column, hidden
+//with two decode lists) plus a neural network that estimates the probability that the decode is false
+//from the scores of hint65() and the sync, SNR, DT and frequency of the candidate. The network was
+//trained on recordings made with the MSHV JT65 generator (list messages near the threshold, also on the
+//RX frequency with EME delay, noise, other stations, carriers; lists of 3000-15000 calls): tools/nn.
+//1 (quality) or 2 (network) = the decode gets the orange '?' in the decode lists (it is kept)
+int DecoderMs::Jt65DsSuspicious(double qual,int nflip,int nsync,int nsnr,double dt,double df,double sync1,double sync2,
+                                 const double *ds,const QString &msg)//ds: u1, u2, list index, list size, smoothing
+{
+    float x[14];
+    x[0] = (float)qual;
+    x[1] = (float)ds[0];
+    x[2] = (float)ds[1];
+    x[3] = (float)(ds[0]/fmax(0.01,ds[1]));
+    x[4] = (float)nflip;
+    x[5] = (float)log10(fmax(1.0,ds[3]));
+    x[6] = (ds[2]>=1.0 && ds[2]<=65.0) ? 1.0f : 0.0f;//message with the call in TO RADIO
+    x[7] = (float)ds[4];
+    x[8] = (float)nsync;
+    x[9] = (float)nsnr;
+    x[10] = (float)dt;
+    x[11] = (float)fabs(df);
+    x[12] = (float)sync1;
+    x[13] = (float)sync2;
+#ifdef NN_EXPERIMENT
+    NnxLog("JT65DS",x,14,s_time+"|"+msg);
+#else
+    (void)msg;
+#endif
+    if (!NnMarkSuspicious()) return 0;
+    if (qual < 5.0) return 1;
+    const NnMlp *m = NnModel(NN_SUSP_JT65);
+    if (!m) return 0;
+    //same input transforms as tools/nn/train_final.py
+    x[0] = (float)fmin(x[0],200.0);
+    x[3] = (float)fmin(x[3],10.0);
+    x[5] = (float)fmin(fmax(x[5],3.78),4.48);
+    x[11] = (float)fmin(x[11],200.0);
+    x[12] = (float)fmin(x[12],30.0);
+    x[13] = (float)log10(fmax(x[13],1.0));
+    return (NnMlpProb(*m,x) > m->thr) ? 2 : 0;
+}
 void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QString hiscall,
                        QString hisgrid,double &qual,QString &decoded)
 {
@@ -673,6 +720,8 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
     int cou_qual_ipk = 0;
     double *qual_part = new double[array_max_qual_ipk+5];
     int *ipk_part = new int[array_max_qual_ipk+5];
+    double *u1_part = new double[array_max_qual_ipk+5];//IC8TEM v38 scores of each part, for the suspicious decode network
+    double *u2_part = new double[array_max_qual_ipk+5];
     //qDebug()<<"array_max_qual_ipk"<<array_max_qual_ipk;
     int parts_cou = 0;
     int s_last_k = 66;
@@ -728,6 +777,8 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
                 double p_qual=100.0*(u1-p_bias);
                 ipk_part[cou_qual_ipk]=ipk;
                 qual_part[cou_qual_ipk]=p_qual;
+                u1_part[cou_qual_ipk]=u1;//IC8TEM v38
+                u2_part[cou_qual_ipk]=u2;
                 cou_qual_ipk++;
 
                 parts_cou = 0;
@@ -749,18 +800,27 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
     double fin_qual=100.0*(u1-fin_bias);
     ipk_part[cou_qual_ipk]=ipk;
     qual_part[cou_qual_ipk]=fin_qual;
+    u1_part[cou_qual_ipk]=u1;//IC8TEM v38
+    u2_part[cou_qual_ipk]=u2;
     cou_qual_ipk++;
     //qDebug()<<"hint65=LAST parts_cou"<<parts_cou;
 
+    nn_ds_u1 = 0.0;//IC8TEM v38
+    nn_ds_u2 = 0.0;
     for (int x=0; x<cou_qual_ipk; x++)// find max qual and his ipk
     {
         if (qual_part[x]>qual)
         {
             qual = qual_part[x];
             ipk = ipk_part[x];
+            nn_ds_u1 = u1_part[x];//IC8TEM v38
+            nn_ds_u2 = u2_part[x];
             //qDebug()<<"XXX="<<qual_part[x]<<msg0[ipk_part[x]]<<x;
         }
     }
+    nn_ds_ipk = ipk;//IC8TEM v38
+    nn_ds_nused = nused;
+    nn_ds_nadd = nadd;
 
     decoded="";//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     /*double bias=fmax(1.12*u2,0.35);
@@ -773,6 +833,8 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
 
     delete [] qual_part;
     delete [] ipk_part;
+    delete [] u1_part;//IC8TEM v38
+    delete [] u2_part;
     delete [] sym2_;
 }
 
@@ -1904,6 +1966,9 @@ c1:
         //qmin=2.0 - 0.1*(double)naggressive; //mshv static -> naggressive=0  hv naggressive vareable 0 to 10
         //qmin=3.0 - 0.1*(double)naggressive;  //1.54=1.5  1.52=1.3 hv naggressive 0...5...10 move qmin 2.0...1.5...1.0  posl hary->1.25
         qmin=11.0 - 0.1*(double)naggressive;
+#ifdef NN_EXPERIMENT
+        if (g_nnx_qmin > -50.0) qmin = g_nnx_qmin;
+#endif
         //qDebug()<<"DEEPS=="<<qmin;
 
         hint65(s3_,nadd,nflip,mycall,hiscall,hisgrid,qual,decoded);
@@ -4769,6 +4834,8 @@ void DecoderMs::jt65_decode(double *dd,int npts,int mode65)
                       naggressive_ds,f_deep_search_jt65,ntol,mycall,hiscall,hisgrid,
                       bVHF,sync2,a,dtx,nft,nspecial,qual,
                       nsmo,decoded,sync_sh_single,nQSOProgress,ljt65apon);
+            //IC8TEM v38 scores of the Deep Search of this candidate, before avg65() can run hint65() again
+            const double ds_snap[5] = {nn_ds_u1,nn_ds_u2,(double)nn_ds_ipk,(double)nn_ds_nused,(double)nn_ds_nadd};
             //qDebug()<<"END decode65a="<<decoded<<nspecial;
             if (nspecial==2) decoded="RO";
             if (nspecial==3) decoded="RRR";
@@ -5035,6 +5102,13 @@ c5:
                             cflags.prepend("VHF ");
                         else
                             cflags.prepend("HF ");
+                        //IC8TEM v38 suspicious Deep Search decode (neural network): marked, kept
+                        if (nft==2 && nftt!=1)
+                        {
+                            const int nsusp = Jt65DsSuspicious(qual,nflip,nsync,nsnr,dtx-1.0,(double)nfreq-s_nfqso_all,sync1,sync2,ds_snap,decoded);
+                            if (nsusp==1) cflags.append(NN_SUSP_MARK_Q);
+                            else if (nsusp==2) cflags.append(NN_SUSP_MARK);
+                        }
 
                     }
                     //qDebug()<<"decoded============================"<<decoded<<nspecial;

@@ -13,6 +13,7 @@
 #include "mshv_ic8tem_path.h"//MSHV-IC8TEM data folder
 #include "HvUpdate/mshv_updater.h"//MSHV-IC8TEM automatic updates
 #include "HvPowerSwr/hvpowerswrw.h"//MSHV-IC8TEM Power & SWR
+#include "HvDecoderMs/nn_ic8tem.h"//IC8TEM v38 neural networks
 
 #include <QScreen>
 #include <QWindow>
@@ -1379,6 +1380,11 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     Decode_m->addAction(cb_dec_aft_eme_delay);
     Decode_m->addSeparator();
     Decode_m->addAction(cb_ap_decode);
+    ac_nn_susp = new QAction(tr("Mark Suspicious Decodes (Neural Network)"),this);//IC8TEM v38
+    ac_nn_susp->setCheckable(true);
+    ac_nn_susp->setChecked(true);
+    Decode_m->addAction(ac_nn_susp);
+    connect(ac_nn_susp, &QAction::toggled, [](bool f){ NnSetMarkSuspicious(f); });
 
     for (int i = 0; i < 3; ++i) connect(rb_dec_depth[i], SIGNAL(toggled(bool)), this, SLOT(DecodeDeept(bool)));
     rb_dec_depth[0]->setChecked(true);//fast dec=0
@@ -4458,7 +4464,7 @@ void Main_Ms::SetQActionCb(QString s, bool idp, QAction *ac)//idp priority of pr
 }
 void Main_Ms::Read_Settings(QString path)
 {
-    const int c_st_id = 116;//dopalva se tuk v kraia  IC8TEM 111=def_msk_nb_zap 112=def_dl_colw 113=def_nodec_lines 114=def_auto_restart_tx 115=def_q65_pileup_w
+    const int c_st_id = 117;//dopalva se tuk v kraia  IC8TEM 111=def_msk_nb_zap 112=def_dl_colw 113=def_nodec_lines 114=def_auto_restart_tx 115=def_q65_pileup_w 116=def_nn_susp
     const QString st_id[c_st_id]=
         {
             "default_w","default_h","default_device_alsa","default_bitpersample","default_card_latency",
@@ -4485,7 +4491,7 @@ void Main_Ms::Read_Settings(QString path)
             "def_auto_clr_avg_afdec","def_dec_aft_eme_delay","def_max_drift","def_use_queue_cont","def_filter_list6",
             "use_aseq_max_dist","def_mod_bt_sw","def_show_lcols","vd_bw_lines_draw","def_band_bt_sw",
             "def_show_hide_wf_tx","def_var_dec_parr","def_msk_width_col","def_msk_nb_zap","def_dl_colw","def_nodec_lines","def_auto_restart_tx",
-            "def_q65_pileup_w"
+            "def_q65_pileup_w","def_nn_susp"
         };
 
     QString st_res[c_st_id];
@@ -4963,6 +4969,7 @@ void Main_Ms::Read_Settings(QString path)
     TDecodeList1->SetShowNoDecLines(ac_nodec_lines->isChecked());
     SetQActionCb(st_res[114], true, ac_auto_restart_tx);//IC8TEM v28 def false
     if (!st_res[115].isEmpty()) TQ65PileupW->SetPosXYWH(st_res[115]);//IC8TEM v34 Q65 Pileup callers window
+    SetQActionCb(st_res[116], false, ac_nn_susp);//IC8TEM v38 def true
     ActivityIdChanged(THvTxW->GetActivityId());//IC8TEM v34 Q65 Pileup menu and decoder
 
     THvTxW->SetBlockEmitFreqToRig(false);
@@ -5196,6 +5203,7 @@ void Main_Ms::Save_Settings(QString path)
     out << "def_nodec_lines=" << QString("%1").arg(ac_nodec_lines->isChecked()) << "\n";//IC8TEM v27
     out << "def_auto_restart_tx=" << QString("%1").arg(ac_auto_restart_tx->isChecked()) << "\n";//IC8TEM v28
     if (TQ65PileupW) out << "def_q65_pileup_w=" << TQ65PileupW->GetPosXYWH() << "\n";//IC8TEM v34
+    out << "def_nn_susp=" << QString("%1").arg(ac_nn_susp->isChecked()) << "\n";//IC8TEM v38
 
     file.close();
 }

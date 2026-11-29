@@ -298,6 +298,10 @@
         <source>Q65 Pileup - Callers</source>
         <translation>Q65 Pileup - вызывающие станции</translation>
     </message>
+    <message>
+        <source>Mark Suspicious Decodes (Neural Network)</source>
+        <translation>Отмечать сомнительные декодирования (нейронная сеть)</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -637,6 +641,17 @@
     <message>
         <source>Erase the list of Q65 callers?</source>
         <translation>Очистить список вызывающих станций Q65?</translation>
+    </message>
+</context>
+<context>
+    <name>DecodeList</name>
+    <message>
+        <source>Suspicious decode (neural network): it may be false</source>
+        <translation>Сомнительное декодирование (нейронная сеть): может быть ложным</translation>
+    </message>
+    <message>
+        <source>Suspicious decode (low Deep Search quality): it may be false</source>
+        <translation>Сомнительное декодирование (низкое качество Deep Search): может быть ложным</translation>
     </message>
 </context>
 </TS>

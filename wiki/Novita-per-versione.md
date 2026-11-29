@@ -1,5 +1,13 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.38
+* **Decodifiche sospette in JT65 con Deep Search**: un **pallino arancione con il punto interrogativo** a destra del messaggio, in tutte e due le liste delle decodifiche, segnala le decodifiche che potrebbero essere false. La decodifica resta: è solo un avviso. Passando il mouse sul messaggio compare il motivo. Vedi [[Decodifiche sospette|Decodifiche-sospette]].
+* Il segno compare quando la qualità Deep Search è sotto 5 (il `?` di sempre della colonna *Flags*, che con due liste è nascosta), oppure quando una **piccola rete neurale**, calcolata dentro MSHV, giudica falsa la decodifica.
+* Nella prova finale su registrazioni simulate mai viste dalla rete: decodifiche false segnalate 81 su 84 (96%; con il solo `?` 76 su 84, 90%); decodifiche vere segnalate 9 su 133, come con il solo `?`.
+* **Decode › Mark Suspicious Decodes (Neural Network)** per accenderlo o spegnerlo (acceso di serie).
+* Le decodifiche sono le stesse della .37 in tutti i modi: cambia solo il segno.
+* FT8 e Q65 restano come prima: nelle prove le loro decodifiche false erano rarissime e già segnalate. Anche una rete per FT8 in banda affollata è stata provata e lasciata fuori: il decodificatore trova già i segnali (dettagli nella pagina).
+
 ## 2.76.7-ic8tem.37
 * **Rotella del mouse sulla casella della frequenza** della finestra principale: ogni scatto verso l'alto aumenta la frequenza di 1 kHz, verso il basso la diminuisce; le cifre degli Hz restano uguali. Funziona su tutta la casella, anche sopra il modo (DIGU) e sopra la **F**.
 * Il numero cambia subito; alla radio parte un solo comando CAT 150 ms dopo l'ultimo scatto (tre scatti veloci = un comando).

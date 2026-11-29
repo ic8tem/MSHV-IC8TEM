@@ -78,6 +78,7 @@ HEADERS = src/main_ms.h \
  src/HvDecoderMs/decoderms.h \
  src/HvDecoderMs/decoderpom.h \
  src/HvDecoderMs/decoderq65.h \
+ src/HvDecoderMs/nn_ic8tem.h \
  src/HvRigControl/hvrigcontrol.h \
  src/HvRigControl/HvRigCat/rigdef.h \
  src/HvRigControl/HvRigCat/hvutils.h \
@@ -206,6 +207,7 @@ SOURCES = src/main.cpp \
  src/HvDecoderMs/decoderft4.cpp \
  src/HvDecoderMs/decoderft2.cpp \
  src/HvDecoderMs/decoderq65.cpp \
+ src/HvDecoderMs/nn_ic8tem.cpp \
  src/HvRigControl/hvrigcontrol.cpp \
  src/HvRigControl/HvRigCat/hvutils.cpp \
  src/HvRigControl/HvRigCat/hvrigcatw.cpp \

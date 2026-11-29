@@ -24,6 +24,7 @@ Non è l'MSHV ufficiale: i problemi di questa versione vanno segnalati a IC8TEM.
 | **Icom IC-7300 / IC-7610 / IC-9700 (Hamlib)** (Windows) | *Rig Control* | [[IC-7300, IC-7610, IC-9700 con Hamlib|IC-7300-Hamlib]] |
 | **Potenza e ROS**: potenza di uscita, Po, ROS, ALC, memoria per banda, protezione ROS (Icom USB e LAN) | *Options › View Power and SWR* | [[Potenza e ROS|Potenza-e-ROS]] |
 | **Aggiornamenti automatici** ogni 6 ore, installazione con un clic | *Help › Check for Updates* | [[Aggiornamenti automatici|Aggiornamenti-automatici]] |
+| **Decodifiche sospette** in JT65 Deep Search: pallino arancione con `?` a destra del messaggio, visibile in tutte e due le liste; qualità sotto 5 o giudizio di una piccola rete neurale | *Decode › Mark Suspicious Decodes (Neural Network)* | [[Decodifiche sospette|Decodifiche-sospette]] |
 | **Rotella del mouse** sulla casella della frequenza: ±1 kHz a scatto, un solo comando alla radio dopo l'ultimo scatto | Casella della frequenza nella finestra principale | [[Novità per versione|Novita-per-versione]] |
 | Pulsanti dei modi all'avvio: FT8, FT4, Q65B, Q65C, Q65A, MSK144, JT65B | Barra dei modi | — |
 | Correzioni (Doppler `astro()`, puntatori FFT, tasto Enter sul tuner Flex) | — | [[Novità per versione|Novita-per-versione]] |

@@ -7,6 +7,7 @@
 #include "../HvTxW/hvpskheard.h"//IC8TEM v32 calls that heard me
 #include "../mshv_ic8tem_path.h"//MSHV-IC8TEM data folder
 #include "../HvTxW/HvRadioNetW/hvlotwusers.h"//IC8TEM mod LoTW
+#include "../HvDecoderMs/nn_ic8tem.h"//IC8TEM v38 mark of the suspicious decodes
 #include "../config.h"
 #include "../config_str_all.h"
 //#include <QtGui>
@@ -1743,6 +1744,20 @@ void DecodeList::InsertItem_hv(QStringList list,bool ffopen,bool forme)
         }
     }
     if (g_block_list_exp) return;
+    int nn_susp = 0;//IC8TEM v38 suspicious decode (1 low Deep Search quality, 2 network): mark removed from the text, row flagged
+    for (int i = 0; i < list.count(); ++i)
+    {
+        if (list.at(i).contains(NN_SUSP_MARK_Q))
+        {
+            list[i].remove(NN_SUSP_MARK_Q);
+            nn_susp = 1;
+        }
+        if (list.at(i).contains(NN_SUSP_MARK))
+        {
+            list[i].remove(NN_SUSP_MARK);
+            nn_susp = 2;
+        }
+    }
     if (!list.isEmpty())
     {
         bool f_show = true;
@@ -1994,6 +2009,12 @@ void DecodeList::InsertItem_hv(QStringList list,bool ffopen,bool forme)
             }
             k++;
         }
+        if (f_show && nn_susp > 0 && msg_column < qlsi.count())//IC8TEM v38
+        {
+            qlsi.at(msg_column)->setData(true, Qt::UserRole + 38);
+            if (nn_susp == 2) qlsi.at(msg_column)->setToolTip(tr("Suspicious decode (neural network): it may be false"));
+            else qlsi.at(msg_column)->setToolTip(tr("Suspicious decode (low Deep Search quality): it may be false"));
+        }
         if (f_show)
         {
             model.appendRow(qlsi);
@@ -2160,6 +2181,34 @@ void DecodeList::drawRow(QPainter *painter, const QStyleOptionViewItem & option,
             painter->drawEllipse(QRect(xd,yd,d,d));
             painter->restore();
         }
+    }
+
+    //IC8TEM v38: orange circle with '?' at the right of the message (left of the LoTW dot) for a decode
+    //that the neural network judges suspicious
+    if (msg_column < model.columnCount() && model.item(index.row(),msg_column) &&
+            model.item(index.row(),msg_column)->data(Qt::UserRole + 38).toBool())
+    {
+        QFontMetrics fmd(opt.font);
+        int nlines = model.item(index.row(),msg_column)->text().count("\n");
+        int d0 = fmd.height()/2;//size of the LoTW dot
+        if (d0 < 6) d0 = 6;
+        int d = fmd.height() - 2;
+        if (d < 10) d = 10;
+        int xcol = header()->sectionPosition(msg_column) + opt.rect.x();
+        int xd = xcol + header()->sectionSize(msg_column) - d0 - 6 - d - 4;
+        int yd = opt.rect.y() + nlines*fmd.height() + (fmd.height()-d)/2;
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing,true);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(QColor(255,140,0));
+        painter->drawEllipse(QRect(xd,yd,d,d));
+        QFont fq = opt.font;
+        fq.setBold(true);
+        fq.setPixelSize(qMax(8,(d*3)/4));
+        painter->setFont(fq);
+        painter->setPen(QColor(255,255,255));
+        painter->drawText(QRect(xd,yd,d,d),Qt::AlignCenter,"?");
+        painter->restore();
     }
 
     if (!s_mark_txt.isEmpty())

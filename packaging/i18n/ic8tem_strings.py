@@ -928,4 +928,29 @@ MESSAGES = [
     "Q65 Pileup - Llamantes", "Q65 Pileup - Estacions que criden", "Q65 Pileup - Chamadores", "Q65 Pileup - Stații care cheamă",
     "Q65 Pileup - Kaldende", "Q65 Pileup - Wołający", "Q65 Pileup - Appelants", "Q65 Pileup - Chamadores",
     "Q65 Pileup - Anropere", "Q65 Pileup - Chiamanti", "Q65 Pileup - Volající")),
+# IC8TEM v38: suspicious JT65 Deep Search decodes (neural network)
+("Main_Ms", "Mark Suspicious Decodes (Neural Network)", T(
+    "Отбелязване на съмнителни декодирания (невронна мрежа)", "Отмечать сомнительные декодирования (нейронная сеть)",
+    "标记可疑解码（神经网络）", "標記可疑解碼（神經網絡）", "Marcar decodificaciones sospechosas (red neuronal)",
+    "Marca les descodificacions sospitoses (xarxa neuronal)", "Marcar descodificações suspeitas (rede neuronal)",
+    "Marchează decodările suspecte (rețea neuronală)", "Markér mistænkelige afkodninger (neuralt netværk)",
+    "Oznaczaj podejrzane dekodowania (sieć neuronowa)", "Marquer les décodages suspects (réseau neuronal)",
+    "Marcar decodificações suspeitas (rede neural)", "Merk mistenkelige dekodinger (nevralt nettverk)",
+    "Segna le decodifiche sospette (rete neurale)", "Označit podezřelá dekódování (neuronová síť)")),
+("DecodeList", "Suspicious decode (neural network): it may be false", T(
+    "Съмнително декодиране (невронна мрежа): може да е грешно", "Сомнительное декодирование (нейронная сеть): может быть ложным",
+    "可疑解码（神经网络）：可能是错误的", "可疑解碼（神經網絡）：可能是錯誤的", "Decodificación sospechosa (red neuronal): puede ser falsa",
+    "Descodificació sospitosa (xarxa neuronal): pot ser falsa", "Descodificação suspeita (rede neuronal): pode ser falsa",
+    "Decodare suspectă (rețea neuronală): poate fi falsă", "Mistænkelig afkodning (neuralt netværk): den kan være falsk",
+    "Podejrzane dekodowanie (sieć neuronowa): może być fałszywe", "Décodage suspect (réseau neuronal) : il peut être faux",
+    "Decodificação suspeita (rede neural): pode ser falsa", "Mistenkelig dekoding (nevralt nettverk): den kan være falsk",
+    "Decodifica sospetta (rete neurale): potrebbe essere falsa", "Podezřelé dekódování (neuronová síť): může být falešné")),
+("DecodeList", "Suspicious decode (low Deep Search quality): it may be false", T(
+    "Съмнително декодиране (ниско качество на Deep Search): може да е грешно", "Сомнительное декодирование (низкое качество Deep Search): может быть ложным",
+    "可疑解码（Deep Search 质量低）：可能是错误的", "可疑解碼（Deep Search 質量低）：可能是錯誤的", "Decodificación sospechosa (calidad Deep Search baja): puede ser falsa",
+    "Descodificació sospitosa (qualitat Deep Search baixa): pot ser falsa", "Descodificação suspeita (qualidade Deep Search baixa): pode ser falsa",
+    "Decodare suspectă (calitate Deep Search scăzută): poate fi falsă", "Mistænkelig afkodning (lav Deep Search-kvalitet): den kan være falsk",
+    "Podejrzane dekodowanie (niska jakość Deep Search): może być fałszywe", "Décodage suspect (qualité Deep Search faible) : il peut être faux",
+    "Decodificação suspeita (qualidade Deep Search baixa): pode ser falsa", "Mistenkelig dekoding (lav Deep Search-kvalitet): den kan være falsk",
+    "Decodifica sospetta (qualità Deep Search bassa): potrebbe essere falsa", "Podezřelé dekódování (nízká kvalita Deep Search): může být falešné")),
 ]

@@ -1227,6 +1227,13 @@ private:
     int apsymbols_jt65[8][14];
     void hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QString hiscall,
                 QString hisgrid,double &qual,QString &decoded);
+    double nn_ds_u1;//IC8TEM v38 deep search, last hint65(): best and second best score, list index, list size, smoothing
+    double nn_ds_u2;
+    int nn_ds_ipk;
+    int nn_ds_nused;
+    int nn_ds_nadd;
+    int Jt65DsSuspicious(double qual,int nflip,int nsync,int nsnr,double dt,double df,double sync1,double sync2,
+                         const double *ds,const QString &msg);//IC8TEM v38 0=no 1=quality 2=network
     void subtract65(double *dd,int npts,double f0,double dt);
     void getpp_(int *workdat,float &p);
     void ftrsd2_ap(int *mrsym, int *mrprob, int *mr2sym, int *mr2prob,

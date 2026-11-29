@@ -1,0 +1,116 @@
+// nnrun: decodes recordings through DecoderMs (a priori decoding and deep search on) and prints every decode.
+// usage: nnrun jobs.txt out.txt [dslist.txt]
+//   jobs.txt lines: wav|mycall|hiscall|hisgrid|qsoprogress(0-6)|nfqso|hhmmss[|depth[|mode]]  mode: ft8 jt65b q65a q65b q65c q65a30
+// out.txt lines: "== wav" then "  time|snr|dt|df|message|type|qual|freq"
+#include <QCoreApplication>
+#include <QEventLoop>
+#include <QTimer>
+#include <QFile>
+#include <QTextStream>
+#include <QStringList>
+#include <QElapsedTimer>
+#include <cstdio>
+#include <vector>
+#include <complex.h>
+#include "HvDecoderMs/decoderms.h"
+#ifdef NN_EXPERIMENT
+extern double g_nnx_syncmin;
+extern double g_nnx_qmin;
+#endif
+
+static bool read_wav(const QString &fn, std::vector<int> &out)
+{
+    QFile f(fn);
+    if (!f.open(QIODevice::ReadOnly)) return false;
+    QByteArray b = f.readAll();
+    if (b.size() < 44) return false;
+    const qint16 *p = (const qint16*)(b.constData() + 44);
+    int n = (b.size() - 44)/2;
+    out.assign(n, 0);
+    for (int i = 0; i < n; ++i) out[i] = (int)p[i]*256;
+    return true;
+}
+int main(int argc, char **argv)
+{
+    QCoreApplication app(argc, argv);
+    if (argc < 3) return 1;
+    QFile fj(argv[1]);
+    if (!fj.open(QIODevice::ReadOnly)) return 2;
+    QStringList jobs = QString(fj.readAll()).split("\n", QString::SkipEmptyParts);
+    QFile fo(argv[2]); fo.open(QIODevice::WriteOnly); QTextStream ts(&fo);
+    DecoderMs *dm = new DecoderMs(".");
+    QObject::connect(dm, &DecoderMs::EmitDecodetText, &app, [&](QStringList l, bool, bool) { ts << "  " << l.join("|") << "\n"; });
+    bool done = false;
+    QObject::connect(dm, &DecoderMs::EmitDecode, &app, [&](bool active, int) { if (!active) done = true; });
+    dm->SetApDecode(true);
+    dm->SetVhfUhfFeatures(true);
+    dm->DeepSearchChanged(true);
+    dm->AvgDecodeChanged(getenv("AVG") && atoi(getenv("AVG")));
+    dm->SetThrLevel(1);
+    if (argc > 3) { QFile fd(argv[3]); if (fd.open(QIODevice::ReadOnly)) dm->Set65DeepSearchDb(QString(fd.readAll()).split("\n", QString::SkipEmptyParts)); }
+    QString mode_prev;
+    const bool three = getenv("THREESTAGE") && atoi(getenv("THREESTAGE"));
+    if (three) dm->Decode3intFt(true);
+#ifdef NN_EXPERIMENT
+    if (getenv("NNX_SYNCMIN")) g_nnx_syncmin = atof(getenv("NNX_SYNCMIN"));
+    if (getenv("NNX_QMIN")) g_nnx_qmin = atof(getenv("NNX_QMIN"));
+#endif
+    double dec_time = 0.0;
+    dm->SetPerodTime(15);
+    QElapsedTimer tot; tot.start();
+    QString prev_ctx;
+    int depth_prev = -1;
+    for (const QString &jl : jobs)
+    {
+        QStringList f = jl.split("|");
+        if (f.count() < 7) continue;
+        const int depth = (f.count() > 7) ? f.at(7).toInt() : 3;
+        const QString mode = (f.count() > 8) ? f.at(8) : QString("ft8");
+        if (mode != mode_prev)
+        {
+            int id = 11, per = 15;
+            if (mode == "jt65b") { id = 8; per = 60; }
+            else if (mode == "q65a") { id = 14; per = 60; }
+            else if (mode == "q65b") { id = 15; per = 60; }
+            else if (mode == "q65c") { id = 16; per = 60; }
+            else if (mode == "q65a30") { id = 14; per = 30; }
+            dm->setMode(id); dm->SetPerodTime(per); mode_prev = mode;
+        }
+        if (depth != depth_prev) { dm->SetDecoderDeep(depth); depth_prev = depth; }
+        QString ctx = f.mid(1, 5).join("|");
+        if (ctx != prev_ctx)
+        {
+            dm->SetWords(QStringList() << f.at(1) << f.at(1) << "CQ", 0, 0);
+            dm->SetCalsHash(QStringList() << f.at(1) << f.at(2) << "" << "" << f.at(3) << f.at(2));
+            dm->SetQSOProgress(f.at(4).toInt());
+            const double nfqso = f.at(5).toDouble();
+            dm->SetRxFreqF0F1(nfqso, 200.0, 3000.0);
+            dm->SetTxFreq(nfqso);
+            prev_ctx = ctx;
+        }
+        std::vector<int> raw;
+        if (!read_wav(f.at(0), raw)) { ts << "skip " << f.at(0) << "\n"; continue; }
+        ts << "== " << f.at(0) << "\n";
+        const bool three_m = three && mode == "ft8";
+        const int stages = three_m ? 3 : 1;
+        const int cnt[3] = {141840, 162720, 174720};
+        for (int st = 0; st < stages; ++st)
+        {
+            done = false;
+            QElapsedTimer et; et.start();
+            if (three_m) dm->SetDecode(raw.data(), qMin((int)raw.size(), cnt[st]), f.at(6), 0, 4 + st, false, true, false);
+            else dm->SetDecode(raw.data(), (int)raw.size(), f.at(6), 0, 0, false, true, false);
+            QEventLoop loop;
+            QTimer poll; QObject::connect(&poll, &QTimer::timeout, [&]() { if (done) loop.quit(); });
+            poll.start(2);
+            QTimer::singleShot(300000, &loop, &QEventLoop::quit);
+            loop.exec();
+            dec_time += et.elapsed()/1000.0;
+            if (!done) ts << "  TIMEOUT\n";
+            QEventLoop settle; QTimer::singleShot(20, &settle, &QEventLoop::quit); settle.exec();
+        }
+        ts.flush();
+    }
+    fprintf(stderr, "jobs=%d time=%.1f s decode=%.1f s\n", jobs.size(), tot.elapsed()/1000.0, dec_time);
+    return 0;
+}

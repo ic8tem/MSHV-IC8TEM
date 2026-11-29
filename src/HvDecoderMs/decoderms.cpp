@@ -86,6 +86,11 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
     //ft8 3 dec
     fromBufFt = false;
     id3decFt = 0;
+    nn_ds_u1 = 0.0;//IC8TEM v38
+    nn_ds_u2 = 0.0;
+    nn_ds_ipk = 0;
+    nn_ds_nused = 0;
+    nn_ds_nadd = 1;
     c_stat_ftb[0] = 0;
     c_stat_ftb[1] = 0;
     is_stat_ftb[0] = false;

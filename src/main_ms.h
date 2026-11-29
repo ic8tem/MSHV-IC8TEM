@@ -371,6 +371,7 @@ private:
     QAction *ac_show_freqc;
     QAction *ac_show_mskwidthc;//IC8TEM
     QAction *ac_nodec_lines;//IC8TEM v27 dashed line for periods with no decodes
+    QAction *ac_nn_susp;//IC8TEM v38 suspicious decodes marked by the neural network
     QAction *ac_colw_reset;//IC8TEM v27
     bool s_show_lc[COUNT_MODE][4];
     QAction *ac_filter_list;

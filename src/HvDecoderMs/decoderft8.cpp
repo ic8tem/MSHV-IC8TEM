@@ -16,6 +16,11 @@
 #include "../HvMsPlayer/libsound/genpom.h"
 #include "ft_all_ap_def.h"
 //#include <QtGui>
+#ifdef NN_EXPERIMENT
+#include <QElapsedTimer>
+double g_nnx_syncmin = 0.0;//IC8TEM v38 test builds only
+void NnxLog(const char *tag, const float *x, int n, const QString &text);
+#endif
 
 /*
 static const int KK=87;              //!Information bits (75 + CRC12)
@@ -2709,6 +2714,9 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
 
         int ncand = 0;
         //qDebug()<<"sync8  Start=========xxxxxxxxxx"<<ipass<<nfa<<nfb<<syncmin;
+#ifdef NN_EXPERIMENT
+        if (g_nnx_syncmin > 0.0) syncmin = g_nnx_syncmin;
+#endif
 
         sync8(dd,nfa,nfb,syncmin,nfqso2,s_,candidate,ncand,sbase);
         //if (sbase[800]==0.0) qDebug()<<"sync8 "<<decid<<ipass<<ncand<<sbase[200];
@@ -2739,6 +2747,10 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                 }*/
             }
         }
+#ifdef NN_EXPERIMENT
+        QElapsedTimer nnx_t; nnx_t.start();
+        const int nnx_dec0 = s_ndecodes;
+#endif
 
         for (int icand = 0; icand < ncand; ++icand)
         {//do icand=1,ncand
@@ -2813,6 +2825,12 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                 }             
             }//c4: //if (icand < ncand) continue;
         }
+#ifdef NN_EXPERIMENT
+        {
+            float nx[5] = {(float)id3dec, (float)ipass, (float)ncand, (float)(s_ndecodes-nnx_dec0), (float)(nnx_t.nsecsElapsed()/1e6)};
+            NnxLog("FT8PASS",nx,5,s_time8);
+        }
+#endif
     }
     //c900: //2.66
     //qDebug()<<"id3dec="<<id3dec<<fl_lapon;

@@ -73,6 +73,7 @@ HEADERS = src/main_ms.h \
  src/HvDecoderMs/decoderms.h \
  src/HvDecoderMs/decoderpom.h \
  src/HvDecoderMs/decoderq65.h \
+ src/HvDecoderMs/nn_ic8tem.h \
  src/HvRigControl/hvrigcontrol.h \
  src/HvRigControl/qexsp_1_2rc/qextserialport.h \
  src/HvRigControl/qexsp_1_2rc/qextserialenumerator.h \
@@ -198,6 +199,7 @@ SOURCES = src/main.cpp \
  src/HvDecoderMs/decoderft4.cpp \
  src/HvDecoderMs/decoderft2.cpp \
  src/HvDecoderMs/decoderq65.cpp \
+ src/HvDecoderMs/nn_ic8tem.cpp \
  src/HvRigControl/hvrigcontrol.cpp \
  src/HvRigControl/qexsp_1_2rc/qextserialport.cpp \
  src/HvRigControl/qexsp_1_2rc/qextserialenumerator.cpp \
