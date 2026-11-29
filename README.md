@@ -24,6 +24,7 @@ Modified version of **MSHV 2.76.7** by Hrisimir Hristov, LZ2HV, with additions b
 | MSK144 noise | Decode menu (MSK144): **Noise Blanker** — impulses (QRN, sparks, switching supplies) blanked on the audio after the radio, pings never touched; two methods: NR0V NB2 style (recommended) or DL2FW linear prediction — and **Carrier Notch (ZAP)**: steady carriers/birdies removed with 10 Hz notches, never on a continuous MSK signal. Off by default. |
 | MSK144 ping duration | Decode List menu → **Show/Hide Width (Ping Duration) Column MSK144**: duration of each ping in ms (20 ms steps), as in MSK144ms. FSK441, JTMS and JT6M already have the Width column. |
 | Mode switcher | Default mode buttons: FT8, FT4, Q65B, Q65C, Q65A, MSK144, JT65B. |
+| Frequency box | **Mouse wheel** on the frequency box of the main window: a notch = ±1 kHz (the Hz stay), shown at once, one CAT command 150 ms after the last notch; nothing while transmitting; with Doppler tracking it moves the sked frequency. |
 | Fix | `astro()` used a non-initialized local array for the DX Doppler (`xdop[2]`); now `static`. |
 
 Documentation (Italian): **[Wiki](../../wiki)** — the pages are also in the [wiki/](wiki/) folder.

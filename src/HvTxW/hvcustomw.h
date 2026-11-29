@@ -103,9 +103,12 @@ public:
     void SetMode(QString);
     void SetFont(QFont f);
     void SetTxActive(int);
+    void SetWheelFreq(QString);//IC8TEM v37 mouse wheel: frequency shown at once, CAT read-back held
+    void EndWheelHold();
 
 signals:
     void EmitSetDefFreqGlobal(int,QString);
+    void EmitWheelKhz(int);//IC8TEM v37 notches of the mouse wheel, + = up
 
 private slots:
     void SetDefFreqGlobal();
@@ -127,6 +130,12 @@ private:
     HvLeFreq *le_freq;
     void SetEditAndBackColor(int);
     //void mousePressEvent(QMouseEvent *event);
+    int wheel_acc;//IC8TEM v37
+    bool wheel_hold;
+    QString FormatFreqDots(QString);
+
+protected:
+    void wheelEvent(QWheelEvent *event);//IC8TEM v37 kHz up/down with the mouse wheel
 
 };
 #endif

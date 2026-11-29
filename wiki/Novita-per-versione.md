@@ -1,5 +1,11 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.37
+* **Rotella del mouse sulla casella della frequenza** della finestra principale: ogni scatto verso l'alto aumenta la frequenza di 1 kHz, verso il basso la diminuisce; le cifre degli Hz restano uguali. Funziona su tutta la casella, anche sopra il modo (DIGU) e sopra la **F**.
+* Il numero cambia subito; alla radio parte un solo comando CAT 150 ms dopo l'ultimo scatto (tre scatti veloci = un comando).
+* In trasmissione la rotella non fa niente. Senza radio collegata cambia solo la frequenza del programma. Se stavi scrivendo una frequenza a mano, la scrittura si annulla.
+* Con il **Doppler tracking** attivo la rotella sposta la frequenza di Sked, come una frequenza scritta nella casella.
+
 ## 2.76.7-ic8tem.36
 * **Decodifica Q65 come in WSJT-X 3.3.0-beta8**: gli spettri coprono tutto il periodo T/R, così gli ultimi simboli di un segnale in ritardo (delay EME) non vanno più persi. Nelle prove, Q65-60A con 2,5–3,5 s di ritardo a −31 dB: 4 decodifiche su 12 (la .35: 1 su 12).
 * Di nuovo decodificati i **segnali in anticipo di 0,8 s o più** (Q65-30): 12 su 12 a −22 dB, la .35 nessuno. Era un difetto del porting: tutti i simboli finivano spostati di un posto.

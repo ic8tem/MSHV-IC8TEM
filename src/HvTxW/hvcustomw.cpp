@@ -224,6 +224,8 @@ HvCatDispW::HvCatDispW(bool f,QWidget * parent )
     dsty = f;
     f_edit_mod = false;
     g_block_set_frq = false;
+    wheel_acc = 0;//IC8TEM v37
+    wheel_hold = false;
 
     //QSpacerItem *space = new QSpacerItem(1,1,QSizePolicy::Expanding);
     QPixmap pixmap23(":pic/def_press.png");
@@ -377,9 +379,8 @@ void HvCatDispW::SetDefFreqGlobal()
     else emit EmitSetDefFreqGlobal(2,frq);//0=mybe frq,no mod, 1=mybe frq,mod, 2=frq,mod, 3=frq,no mod //true only from button F
     c_timer = 5;
 }
-void HvCatDispW::SetFreq(QString frq)
+QString HvCatDispW::FormatFreqDots(QString frq)//IC8TEM v37 dots for Hz and kHz, taken out of SetFreq()
 {
-    //frq.append(lfrq_mod.at(x));
     int k = frq.count();
     k -= 3;
     if (k>0)
@@ -387,12 +388,51 @@ void HvCatDispW::SetFreq(QString frq)
     k -= 3;
     if (k>0)
         frq.insert(k,".");//KHz 1.44
+    return frq;
+}
+void HvCatDispW::SetFreq(QString frq)
+{
+    //frq.append(lfrq_mod.at(x));
+    frq = FormatFreqDots(frq);//IC8TEM v37 same formatting, shared with the mouse wheel
 
     s_prev_freq_global = frq;
-    if (f_edit_mod)
+    if (f_edit_mod || wheel_hold)//IC8TEM v37 while the wheel turns, the radio is still reporting the old frequency
         return;
 
     le_freq->setText(frq);
+}
+#include <QWheelEvent>
+void HvCatDispW::wheelEvent(QWheelEvent *event)//IC8TEM v37 mouse wheel on the frequency box: 1 kHz a notch
+{
+    event->accept();
+    if (g_block_set_frq)//TX
+    {
+        wheel_acc = 0;
+        return;
+    }
+    wheel_acc += event->angleDelta().y();
+    int steps = wheel_acc/120;//one notch = 120, high resolution wheels and touch pads send smaller parts
+    if (steps==0) return;
+    wheel_acc -= steps*120;
+    if (f_edit_mod)//leave the typing mode, the wheel starts from the frequency of the radio
+    {
+        timer_edit->stop();
+        c_timer = 0;
+        f_edit_mod = false;
+        le_freq->clearFocus();
+        SetEditAndBackColor(0);
+    }
+    emit EmitWheelKhz(steps);
+}
+void HvCatDispW::SetWheelFreq(QString frq)
+{
+    wheel_hold = true;
+    le_freq->setText(FormatFreqDots(frq));
+}
+void HvCatDispW::EndWheelHold()
+{
+    wheel_hold = false;
+    if (!f_edit_mod) le_freq->setText(s_prev_freq_global);//the frequency read from the radio
 }
 void HvCatDispW::SetMode(QString s)
 {

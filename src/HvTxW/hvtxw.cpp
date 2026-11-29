@@ -896,6 +896,16 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     FREQ_GLOBAL = "70230000";
     THvCatDispW = new HvCatDispW(dsty);
     connect(THvCatDispW, SIGNAL(EmitSetDefFreqGlobal(int,QString)), this, SLOT(SetDefFreqGlobal(int,QString)));
+    //IC8TEM v37 mouse wheel on the frequency box: 1 kHz a notch, one command to the radio after the last notch
+    wheel_frq = 0;
+    wheel_frq_hold = false;
+    timer_wheel_send = new QTimer(this);
+    timer_wheel_send->setSingleShot(true);
+    connect(timer_wheel_send, SIGNAL(timeout()), this, SLOT(WheelSendFreq()));
+    timer_wheel_hold = new QTimer(this);
+    timer_wheel_hold->setSingleShot(true);
+    connect(timer_wheel_hold, SIGNAL(timeout()), this, SLOT(WheelHoldEnd()));
+    connect(THvCatDispW, SIGNAL(EmitWheelKhz(int)), this, SLOT(CatDispWheelKhz(int)));
     //QPushButton *pb_set_def_freq_to_rig = new QPushButton("DEF");
     //pb_set_def_freq_to_rig->set
 
@@ -3273,6 +3283,41 @@ void HvTxW::SetDefFreqGlobal(int id,QString user_frq)
         RefreshLRestrict(); //emit EmitFreqGlobalToDec(tfrq);
     } 
     THvAstroDataW->SetAppSetFreq(tfrq);//Doppler tracking (IC8TEM mod) new sked frequency
+}
+
+//IC8TEM v37 mouse wheel on the frequency box of the main window: the kHz go up or down by 1 a notch
+//(the Hz stay), the new frequency is shown at once and sent to the radio 150 ms after the last notch
+//as a frequency typed in the box (id 3: frequency only, no mode). With Doppler tracking active the
+//wheel moves the sked frequency, as a typed frequency does.
+void HvTxW::CatDispWheelKhz(int steps)
+{
+    if (steps==0) return;
+    long long int base = 0;
+    if (wheel_frq_hold && wheel_frq>0) base = wheel_frq;//the radio may still report the previous one
+    else
+    {
+        double sked = THvAstroDataW->GetTrackingSkedHz();
+        if (sked>0.0) base = (long long int)(sked+0.5);
+        else base = FREQ_GLOBAL.toLongLong();
+    }
+    if (base<=0) return;
+    long long int frq = base + (long long int)steps*1000;
+    if (frq<1000) return;
+    wheel_frq = frq;
+    wheel_frq_hold = true;
+    THvCatDispW->SetWheelFreq(QString("%1").arg(wheel_frq));
+    timer_wheel_send->start(150);
+    timer_wheel_hold->start(2000);
+}
+void HvTxW::WheelSendFreq()
+{
+    if (wheel_frq<=0) return;
+    SetDefFreqGlobal(3,QString("%1").arg(wheel_frq));//3=frq,no mod
+}
+void HvTxW::WheelHoldEnd()
+{
+    wheel_frq_hold = false;
+    THvCatDispW->EndWheelHold();
 }
 
 // Native Flex VITA-49 backend (network.cpp): live TX metering off the radio.

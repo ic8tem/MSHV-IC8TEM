@@ -461,12 +461,19 @@ private slots:
     void MshfChanget(bool);//2.76
     void UpdateFlexMeter(bool,bool,double,double,bool);
     void LocWebTimer();//IC8TEM v28 locator lookup
+    void CatDispWheelKhz(int);//IC8TEM v37 mouse wheel on the frequency box
+    void WheelSendFreq();
+    void WheelHoldEnd();
     void SetOnlineLoc(QString,QString);
     void LocSourcesChanged();
 
 private:
     HvLocSrc *TLocSrc;//IC8TEM v28 locator lookup: decodes, CALL3, grid_data.bin, online
     HvPskHeard *TPskHeard;//IC8TEM v32 calls that heard me (PSKReporter)
+    long long int wheel_frq;//IC8TEM v37 frequency set with the mouse wheel (Hz)
+    bool wheel_frq_hold;
+    QTimer *timer_wheel_send;
+    QTimer *timer_wheel_hold;
     QString q65_copied_call;//IC8TEM v34 Q65 Pileup: his call (base) decoded in the last period
     qint64 q65_copied_ms;
     bool q65_last_flag;//IC8TEM v34 decision of the transmission in progress

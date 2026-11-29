@@ -53,6 +53,10 @@ public:
     // Doppler tracking (IC8TEM mod)
     void SetRigFreq(QString hz);     // dial frequency read back from the rig via CAT (Hz, app side)
     void SetAppSetFreq(QString hz);  // dial frequency commanded by MSHV (band / frequency list)
+    double GetTrackingSkedHz()       // IC8TEM v37 sked frequency while tracking moves the dial, else 0
+    {
+        return dop_emit_active ? sked_hz : 0.0;
+    }
     QString GetDopplerSettings();
     void SetDopplerSettings(QString);
 
