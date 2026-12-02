@@ -711,6 +711,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     connect(b_add_to_log,SIGNAL(lclicked()),this,SLOT(AddToLogButton()));
     connect(b_add_to_log,SIGNAL(rclicked()),this,SLOT(SetAutoLogInfo()));
     connect(THvLogW,SIGNAL(EmitCBEnableAliChanged(bool)),this,SLOT(CBEnableAliChanged(bool)));
+    connect(THvLogW,SIGNAL(EmitAutoLogDupe(QString)),this,SLOT(AutoLogDupe(QString)));//IC8TEM V11
 
     le_his_call = new HvInLe("call", tr("TO RADIO")+":",dsty);
     //le_his_call->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
@@ -1790,14 +1791,41 @@ void HvTxW::SetAutoLogInfo()//2.75
 {
     THvLogW->SetAutoLogInfo();
 }
+//IC8TEM V11 (idea of VU2CPL, JTDX-VU): an automatic log was not repeated, because the same call, band and
+//mode is already in the log from the last 10 minutes (a caller who missed the RR73 and sends R+report again).
+//The ADD TO LOG button says so for 8 s; a click on it still logs the QSO by hand.
+void HvTxW::AutoLogDupe(QString call)
+{
+    if (!b_add_to_log->property("ic8tem_style").isValid())  //normal look, given back after 8 s
+        b_add_to_log->setProperty("ic8tem_style",b_add_to_log->styleSheet());
+    b_add_to_log->setText(tr("ALREADY IN LOG")+": "+call);
+    if (dsty) b_add_to_log->setStyleSheet("QPushButton{background-color:rgb(160,105,30);}");
+    else b_add_to_log->setStyleSheet("QPushButton{background-color:rgb(255,190,90);}");
+    b_add_to_log->setToolTip(tr("Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes")+
+                             "\n"+tr("Left Click, ADD TO LOG")+"\n"+tr("Right Click, Logging Settings"));
+    static int ic8tem_dupe_gen = 0;
+    const int gen = ++ic8tem_dupe_gen;
+    QTimer::singleShot(8000, this, [this,gen]()
+    {
+        if (gen != ic8tem_dupe_gen) return;               //a newer notice is on
+        b_add_to_log->setText(tr("ADD TO LOG"));
+        b_add_to_log->setStyleSheet(b_add_to_log->property("ic8tem_style").toString());
+        b_add_to_log->setProperty("ic8tem_style",QVariant());
+        b_add_to_log->setToolTip(tr("Left Click, ADD TO LOG")+"\n"+tr("Right Click, Logging Settings"));
+    });
+}
 void HvTxW::CBEnableAliChanged(bool f)//2.75
 {
+    QString st;
     if (f)
     {
-        if (dsty) b_add_to_log->setStyleSheet("QPushButton{background-color:rgb(155,90,90);}");
-        else b_add_to_log->setStyleSheet("QPushButton{background-color:rgb(255,190,190);}");
+        if (dsty) st = "QPushButton{background-color:rgb(155,90,90);}";
+        else st = "QPushButton{background-color:rgb(255,190,190);}";
     }
-    else b_add_to_log->setStyleSheet("QPushButton{background-color:palette(Button);}");
+    else st = "QPushButton{background-color:palette(Button);}";
+    //IC8TEM V11: while the "ALREADY IN LOG" notice is on, the new look waits for its end
+    if (b_add_to_log->property("ic8tem_style").isValid()) b_add_to_log->setProperty("ic8tem_style",st);
+    else b_add_to_log->setStyleSheet(st);
 }
 void HvTxW::AddToLogButton()
 {

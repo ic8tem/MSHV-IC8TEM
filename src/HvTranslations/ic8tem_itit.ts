@@ -654,4 +654,69 @@
         <translation>Decodifica sospetta (qualità Deep Search bassa): potrebbe essere falsa</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Errore UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Riconnetti</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inattivo</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>connesso</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>non connesso</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>inviato</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>non connesso — ultimo QSO non inviato</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>GIÀ NEL LOG</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Registrazione automatica non ripetuta: stesso nominativo, banda e modo già nel log degli ultimi 10 minuti</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Collegamento perso</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>nuovo tentativo ogni 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>Audio TCI tornato</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Nessun audio dal programma SDR da 20 s: controllate le sue impostazioni audio, oppure disconnettete e riconnettete</translation>
+    </message>
+</context>
 </TS>

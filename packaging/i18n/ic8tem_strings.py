@@ -953,4 +953,81 @@ MESSAGES = [
     "Podejrzane dekodowanie (niska jakość Deep Search): może być fałszywe", "Décodage suspect (qualité Deep Search faible) : il peut être faux",
     "Decodificação suspeita (qualidade Deep Search baixa): pode ser falsa", "Mistenkelig dekoding (lav Deep Search-kvalitet): den kan være falsk",
     "Decodifica sospetta (qualità Deep Search bassa): potrebbe essere falsa", "Podezřelé dekódování (nízká kvalita Deep Search): může být falešné")),
+# IC8TEM base from VU2CPL's ideas (2026-12-02): V4 network status, V11 automatic log, V12/V5 TCI
+("RadioAndNetW", "UDP error", T(
+    "Грешка UDP", "Ошибка UDP", "UDP 错误", "UDP 錯誤", "Error UDP", "Error UDP", "Erro UDP", "Eroare UDP",
+    "UDP-fejl", "Błąd UDP", "Erreur UDP", "Erro UDP", "UDP-feil", "Errore UDP", "Chyba UDP")),
+("RadioAndNetW", "Reconnect", T(
+    "Свържи отново", "Переподключить", "重新连接", "重新連接", "Reconectar", "Reconnecta", "Religar", "Reconectare",
+    "Genopret forbindelse", "Połącz ponownie", "Reconnecter", "Reconectar", "Koble til igjen", "Riconnetti", "Znovu připojit")),
+("RadioAndNetW", "Status", T(
+    "Състояние", "Состояние", "状态", "狀態", "Estado", "Estat", "Estado", "Stare",
+    "Status", "Stan", "État", "Status", "Status", "Stato", "Stav")),
+("RadioAndNetW", "idle", T(
+    "в покой", "ожидание", "空闲", "閒置", "inactivo", "inactiu", "inativo", "inactiv",
+    "inaktiv", "bezczynny", "inactif", "ocioso", "inaktiv", "inattivo", "nečinný")),
+("RadioAndNetW", "connected", T(
+    "свързан", "подключено", "已连接", "已連接", "conectado", "connectat", "ligado", "conectat",
+    "forbundet", "połączono", "connecté", "conectado", "tilkoblet", "connesso", "připojeno")),
+("RadioAndNetW", "not connected", T(
+    "не е свързан", "не подключено", "未连接", "未連接", "no conectado", "no connectat", "não ligado", "neconectat",
+    "ikke forbundet", "brak połączenia", "non connecté", "não conectado", "ikke tilkoblet", "non connesso", "nepřipojeno")),
+("RadioAndNetW", "sent", T(
+    "изпратено", "отправлено", "已发送", "已發送", "enviado", "enviat", "enviado", "trimis",
+    "sendt", "wysłano", "envoyé", "enviado", "sendt", "inviato", "odesláno")),
+("RadioAndNetW", "not connected — last QSO not sent", T(
+    "не е свързан — последното QSO не е изпратено", "не подключено — последнее QSO не отправлено",
+    "未连接 — 最后一个 QSO 未发送", "未連接 — 最後一個 QSO 未發送", "no conectado — último QSO no enviado",
+    "no connectat — darrer QSO no enviat", "não ligado — último QSO não enviado", "neconectat — ultimul QSO nu a fost trimis",
+    "ikke forbundet — sidste QSO ikke sendt", "brak połączenia — ostatnie QSO nie zostało wysłane",
+    "non connecté — dernier QSO non envoyé", "não conectado — último QSO não enviado", "ikke tilkoblet — siste QSO ikke sendt",
+    "non connesso — ultimo QSO non inviato", "nepřipojeno — poslední QSO neodesláno")),
+("HvTxW", "ALREADY IN LOG", T(
+    "ВЕЧЕ В ЛОГА", "УЖЕ В ЖУРНАЛЕ", "已在日志中", "已在日誌中", "YA EN EL LOG", "JA AL LOG", "JÁ NO LOG", "DEJA ÎN LOG",
+    "ALLEREDE I LOGGEN", "JUŻ W LOGU", "DÉJÀ DANS LE LOG", "JÁ NO LOG", "ALLEREDE I LOGGEN", "GIÀ NEL LOG", "UŽ V DENÍKU")),
+("HvTxW", "Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes", T(
+    "Автоматичното записване не се повтаря: същият позивен, обхват и вид работа вече са в лога от последните 10 минути",
+    "Автоматическая запись не повторена: тот же позывной, диапазон и вид связи уже есть в журнале за последние 10 минут",
+    "未重复自动记录：相同的呼号、波段和模式在最近 10 分钟内已记录在日志中",
+    "未重複自動記錄：相同的呼號、波段和模式在最近 10 分鐘內已記錄在日誌中",
+    "Registro automático no repetido: el mismo indicativo, banda y modo ya está en el log de los últimos 10 minutos",
+    "Registre automàtic no repetit: el mateix indicatiu, banda i mode ja és al log dels darrers 10 minuts",
+    "Registo automático não repetido: o mesmo indicativo, banda e modo já está no log dos últimos 10 minutos",
+    "Înregistrarea automată nu se repetă: același indicativ, bandă și mod sunt deja în log din ultimele 10 minute",
+    "Automatisk logning ikke gentaget: samme kaldesignal, bånd og mode er allerede i loggen fra de sidste 10 minutter",
+    "Automatyczny wpis nie został powtórzony: ten sam znak, pasmo i emisja są już w logu z ostatnich 10 minut",
+    "Enregistrement automatique non répété : le même indicatif, la même bande et le même mode sont déjà dans le log des 10 dernières minutes",
+    "Registro automático não repetido: o mesmo indicativo, banda e modo já está no log dos últimos 10 minutos",
+    "Automatisk logging ikke gjentatt: samme kallesignal, bånd og modus er allerede i loggen fra de siste 10 minuttene",
+    "Registrazione automatica non ripetuta: stesso nominativo, banda e modo già nel log degli ultimi 10 minuti",
+    "Automatický zápis se neopakuje: stejná značka, pásmo a druh provozu už jsou v deníku z posledních 10 minut")),
+("Network", "Connection lost", T(
+    "Връзката е прекъсната", "Связь потеряна", "连接已断开", "連接已中斷", "Conexión perdida", "Connexió perduda",
+    "Ligação perdida", "Conexiune pierdută", "Forbindelsen er tabt", "Utracono połączenie", "Connexion perdue",
+    "Conexão perdida", "Forbindelsen er brutt", "Collegamento perso", "Spojení ztraceno")),
+("Network", "reconnecting every 5 s", T(
+    "ново свързване на всеки 5 s", "переподключение каждые 5 с", "每 5 秒重新连接", "每 5 秒重新連接",
+    "reconectando cada 5 s", "reconnectant cada 5 s", "a religar a cada 5 s", "reconectare la fiecare 5 s",
+    "genopretter forbindelse hvert 5. s", "ponowne łączenie co 5 s", "reconnexion toutes les 5 s",
+    "reconectando a cada 5 s", "kobler til igjen hvert 5. s", "nuovo tentativo ogni 5 s", "nové připojení každých 5 s")),
+("Network", "TCI audio is back", T(
+    "TCI аудиото се върна", "Звук TCI восстановлен", "TCI 音频已恢复", "TCI 音訊已恢復", "El audio TCI ha vuelto",
+    "L'àudio TCI ha tornat", "O áudio TCI voltou", "Audio TCI a revenit", "TCI-lyden er tilbage", "Dźwięk TCI powrócił",
+    "L'audio TCI est revenu", "O áudio TCI voltou", "TCI-lyden er tilbake", "Audio TCI tornato", "Zvuk TCI je zpět")),
+("Network", "No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again", T(
+    "Няма аудио от SDR програмата от 20 s: проверете аудио настройките ѝ или прекъснете и свържете отново",
+    "Нет звука от программы SDR уже 20 с: проверьте её настройки звука или отключитесь и подключитесь снова",
+    "20 秒内没有来自 SDR 程序的音频：请检查其音频设置，或断开后重新连接",
+    "20 秒內沒有來自 SDR 程式的音訊：請檢查其音訊設定，或中斷後重新連接",
+    "Sin audio del programa SDR durante 20 s: revise sus ajustes de audio, o desconecte y vuelva a conectar",
+    "Sense àudio del programa SDR durant 20 s: reviseu-ne els ajustos d'àudio, o desconnecteu i torneu a connectar",
+    "Sem áudio do programa SDR há 20 s: verifique as definições de áudio, ou desligue e volte a ligar",
+    "Fără audio de la programul SDR de 20 s: verificați setările audio sau deconectați și conectați din nou",
+    "Ingen lyd fra SDR-programmet i 20 s: kontroller dets lydindstillinger, eller afbryd og forbind igen",
+    "Brak dźwięku z programu SDR od 20 s: sprawdź jego ustawienia audio albo rozłącz i połącz ponownie",
+    "Aucun audio du programme SDR depuis 20 s : vérifiez ses réglages audio, ou déconnectez et reconnectez",
+    "Sem áudio do programa SDR há 20 s: verifique as configurações de áudio, ou desconecte e conecte de novo",
+    "Ingen lyd fra SDR-programmet på 20 s: sjekk lydinnstillingene, eller koble fra og til igjen",
+    "Nessun audio dal programma SDR da 20 s: controllate le sue impostazioni audio, oppure disconnettete e riconnettete",
+    "Žádný zvuk z programu SDR po 20 s: zkontrolujte jeho nastavení zvuku, nebo se odpojte a znovu připojte")),
 ]

@@ -654,4 +654,69 @@
         <translation>Mistænkelig afkodning (lav Deep Search-kvalitet): den kan være falsk</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>UDP-fejl</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Genopret forbindelse</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inaktiv</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>forbundet</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>ikke forbundet</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>sendt</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>ikke forbundet — sidste QSO ikke sendt</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>ALLEREDE I LOGGEN</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Automatisk logning ikke gentaget: samme kaldesignal, bånd og mode er allerede i loggen fra de sidste 10 minutter</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Forbindelsen er tabt</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>genopretter forbindelse hvert 5. s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>TCI-lyden er tilbage</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Ingen lyd fra SDR-programmet i 20 s: kontroller dets lydindstillinger, eller afbryd og forbind igen</translation>
+    </message>
+</context>
 </TS>

@@ -87,6 +87,11 @@ void HvCty::ReadCtyDat()
         if (iclst<8) continue; //{c_lines++; continue;}
         recordd trec;
         //QList<recordd>tall_c;//2.69
+        //IC8TEM V10 (idea of VU2CPL, JTDX-VU): an entry whose prefix starts with '*' is on the DARC WAE
+        //list only (IT9 Sicily, IG9/IH9 African Italy, GM/s Shetland, TA1 European Turkey, JW/b Bear Island,
+        //4U1V Vienna...). It is not a DXCC entity: skipped, so these calls take the DXCC of their parent
+        //(Italy, Scotland, Turkey, Svalbard...) for "new DXCC", filters and colours
+        if (lst.at(7).trimmed().startsWith('*')) continue;
         QString sppfx = lst.at(7).trimmed().toUpper();
         sppfx.remove("*");//*TA1 *4U1V ... ???
         QString scoun = lst.at(0).trimmed();

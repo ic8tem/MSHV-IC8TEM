@@ -654,4 +654,69 @@
         <translation>Descodificació sospitosa (qualitat Deep Search baixa): pot ser falsa</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Error UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconnecta</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inactiu</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>connectat</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>no connectat</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>enviat</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>no connectat — darrer QSO no enviat</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>JA AL LOG</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Registre automàtic no repetit: el mateix indicatiu, banda i mode ja és al log dels darrers 10 minuts</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Connexió perduda</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>reconnectant cada 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>L'àudio TCI ha tornat</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Sense àudio del programa SDR durant 20 s: reviseu-ne els ajustos d'àudio, o desconnecteu i torneu a connectar</translation>
+    </message>
+</context>
 </TS>

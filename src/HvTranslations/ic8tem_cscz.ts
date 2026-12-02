@@ -654,4 +654,69 @@
         <translation>Podezřelé dekódování (nízká kvalita Deep Search): může být falešné</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Chyba UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Znovu připojit</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>nečinný</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>připojeno</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>nepřipojeno</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>odesláno</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>nepřipojeno — poslední QSO neodesláno</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>UŽ V DENÍKU</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Automatický zápis se neopakuje: stejná značka, pásmo a druh provozu už jsou v deníku z posledních 10 minut</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Spojení ztraceno</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>nové připojení každých 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>Zvuk TCI je zpět</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Žádný zvuk z programu SDR po 20 s: zkontrolujte jeho nastavení zvuku, nebo se odpojte a znovu připojte</translation>
+    </message>
+</context>
 </TS>

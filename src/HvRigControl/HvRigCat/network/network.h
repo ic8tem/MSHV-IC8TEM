@@ -228,6 +228,8 @@ private slots:
 #if defined _MACOS_
     void MacConnectPoll();//Qt 5.15 CFSocket workaround, see network.cpp
 #endif
+    void Ic8Reconnect();//IC8TEM V12 (idea of VU2CPL, JTDX-VU): automatic reconnection every 5 s
+    void Ic8AudioWatchdog();//IC8TEM V5 (idea of VU2CPL, JTDX-VU): TCI received audio watchdog
 	   
     //void onError(QAbstractSocket::SocketError errorCode);//tci
 
@@ -245,6 +247,16 @@ private:
     
 	QTcpSocket *socket;
 	bool is_wsocket;//tci
+	//IC8TEM V12: the link dropped without the user asking -> a new try every 5 s until it is back
+	QTimer *ic8_recon_timer;
+	bool ic8_user_disc;   //true after Disconnect or CAT off: no automatic reconnection
+	int ic8_recon_n;      //tries since the drop
+	bool Ic8LinkUp(bool *in_progress);
+	//IC8TEM V5: 10 s without TCI received audio (not in TX) -> the stream is asked again once, then a warning
+	QTimer *ic8_audio_wd;
+	int ic8_wd_state;     //0 = audio fine, 1 = asked again, 2 = warning shown
+	qint64 ic8_wd_t;
+	bool ic8_ptt_on;
 	QThread mThread;//tci
 	HvWebSocket *wsocket;//tci
 	void connectToHost();

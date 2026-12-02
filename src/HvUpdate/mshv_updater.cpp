@@ -33,6 +33,7 @@
 #define UPD_PAGE        "https://github.com/" UPD_REPO "/releases/latest"
 #define UPD_INTERVAL_MS (6*3600*1000)       // every 6 hours
 #define UPD_FIRST_MS    (90*1000)           // first check 90 s after start
+#define UPD_RETRY_MS    (3600*1000)         // IC8TEM V2: an automatic check that got no answer is tried again after 1 hour
 
 #if !defined Q_OS_WIN
 static QString ShQ(const QString &s)
@@ -105,11 +106,31 @@ QString MshvUpdater::CurrentVersion()
 {
     return QString(MSHV_IC8TEM_VERSION);
 }
+//IC8TEM V2 (idea of VU2CPL): a pre-release comes before its release
+//(2.76.7-ic8tem.39-rc1 < 2.76.7-ic8tem.39-rc2 < 2.76.7-ic8tem.39); dev < alpha < beta < rc
+static void SplitPreRelease(QString &v,int &kind,int &num)
+{
+    kind = 0;                                       // 0 = release
+    num = 0;
+    QRegExp rp("(dev|alpha|beta|rc)(\\d*)");
+    const int p = rp.indexIn(v);
+    if (p < 0) return;
+    const QString k = rp.cap(1);
+    if (k=="dev") kind = -4;
+    else if (k=="alpha") kind = -3;
+    else if (k=="beta") kind = -2;
+    else kind = -1;
+    num = rp.cap(2).toInt();
+    v = v.left(p);
+}
 int MshvUpdater::CompareVersions(const QString &a0,const QString &b0)
 {
     QString a = a0.toLower(), b = b0.toLower();
     a.remove("ic8tem");
     b.remove("ic8tem");
+    int ka, na, kb, nb;
+    SplitPreRelease(a,ka,na);
+    SplitPreRelease(b,kb,nb);
     QRegExp rx("(\\d+)");
     QList<int> la, lb;
     int p = 0;
@@ -130,6 +151,8 @@ int MshvUpdater::CompareVersions(const QString &a0,const QString &b0)
         int x = la.value(i,0), y = lb.value(i,0);
         if (x != y) return x < y ? -1 : 1;
     }
+    if (ka != kb) return ka < kb ? -1 : 1;          // IC8TEM V2: release after its candidates
+    if (na != nb) return na < nb ? -1 : 1;
     return 0;
 }
 void MshvUpdater::ReadSettings()
@@ -221,6 +244,8 @@ QString MshvUpdater::PackageAssetName(const QString &V,QString *kind)
 void MshvUpdater::CheckAuto()
 {
     if (!f_auto || busy) return;
+    //IC8TEM V2 (idea of VU2CPL): a development build never checks by itself (Help > Check for Updates still works)
+    if (CurrentVersion().contains("dev",Qt::CaseInsensitive)) return;
     manual = false;
     busy = true;
     step = 1;
@@ -304,7 +329,12 @@ void MshvUpdater::StepDone(bool ok,const QString &err)
     if (!ok)
     {
         if (manual) Fail(tr("Update check failed")+": "+err);
-        else busy = false;           // silent in automatic mode, next try in 6 hours
+        else
+        {
+            busy = false;            // silent in automatic mode
+            //IC8TEM V2 (idea of VU2CPL): GitHub did not answer (offline, timeout): try again in 1 hour
+            if (step==1) QTimer::singleShot(UPD_RETRY_MS, this, SLOT(CheckAuto()));
+        }
         return;
     }
     if (step==1) ReleaseInfo();
@@ -329,7 +359,11 @@ void MshvUpdater::ReleaseInfo()
     if (tag.isEmpty())
     {
         if (manual) Fail(tr("Update check failed")+": "+tr("no release information"));
-        else busy = false;
+        else
+        {
+            busy = false;
+            QTimer::singleShot(UPD_RETRY_MS, this, SLOT(CheckAuto()));//IC8TEM V2: try again in 1 hour
+        }
         return;
     }
     r_version = tag.startsWith("v") ? tag.mid(1) : tag;
@@ -376,7 +410,11 @@ void MshvUpdater::AskUser()
 #endif
     QString notes = r_notes;
     if (notes.length() > 1500) notes = notes.left(1500)+" ...";
-    QMessageBox mb(s_main);
+    //IC8TEM V2 (idea of VU2CPL): the window opened by the automatic check does not take the keyboard
+    //(a call being typed in MSHV keeps it) and Return is "Later", never "Update now"
+    QMessageBox *mbp = new QMessageBox(s_main);
+    QMessageBox &mb = *mbp;
+    mb.setAttribute(Qt::WA_DeleteOnClose);
     mb.setWindowTitle("MSHV-IC8TEM");
     mb.setIcon(QMessageBox::Information);
     mb.setText("<b>MSHV-IC8TEM "+r_version+"</b> "+tr("is available")+".<br>"+tr("Installed version")+": "+CurrentVersion()+
@@ -397,31 +435,52 @@ void MshvUpdater::AskUser()
     QPushButton *b_later = mb.addButton(tr("Later"),QMessageBox::RejectRole);
     QPushButton *b_skip = mb.addButton(tr("Skip this version"),QMessageBox::DestructiveRole);
     mb.setDefaultButton(b_later);
-    mb.exec();
-    QAbstractButton *c = mb.clickedButton();
-    if (c==b_skip)
+    mb.setEscapeButton(b_later);
+    connect(mbp, &QMessageBox::buttonClicked, this, [this,b_up,b_page,b_skip,kind,asset](QAbstractButton *c)
     {
-        s_skip = r_version;
-        SaveSettings();
-        busy = false;
-        return;
-    }
-    if (b_page && c==b_page)
+        if (c==b_skip)
+        {
+            s_skip = r_version;
+            SaveSettings();
+            busy = false;
+            return;
+        }
+        if (b_page && c==b_page)
+        {
+            OpenReleasePage();
+            busy = false;
+            return;
+        }
+        if (!b_up || c!=b_up)
+        {
+            busy = false;
+            return;
+        }
+        manual = true;      // IC8TEM: from here the user waits for the download, a failure is shown
+        d_kind = kind;
+        d_asset = asset;
+        d_sums = s_tmpdir+"/SHA256SUMS.txt";
+        step = 2;
+        Fetch(r_assets.value("SHA256SUMS.txt"), d_sums);
+    });
+    //closed with the title bar X (no button clicked): the next automatic check can run again
+    connect(mbp, &QDialog::finished, this, [this](int)
     {
-        OpenReleasePage();
-        busy = false;
-        return;
-    }
-    if (!b_up || c!=b_up)
+        if (step==1) busy = false;
+    });
+    if (manual)
     {
-        busy = false;
-        return;
+        mb.setWindowModality(Qt::ApplicationModal);
+        mb.show();
+        mb.raise();
+        mb.activateWindow();
     }
-    d_kind = kind;
-    d_asset = asset;
-    d_sums = s_tmpdir+"/SHA256SUMS.txt";
-    step = 2;
-    Fetch(r_assets.value("SHA256SUMS.txt"), d_sums);
+    else
+    {
+        mb.setWindowModality(Qt::NonModal);
+        mb.setAttribute(Qt::WA_ShowWithoutActivating);
+        mb.show();
+    }
 }
 void MshvUpdater::VerifyAndApply()
 {

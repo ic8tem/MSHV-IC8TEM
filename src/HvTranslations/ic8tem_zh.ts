@@ -654,4 +654,69 @@
         <translation>可疑解码（Deep Search 质量低）：可能是错误的</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>UDP 错误</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>重新连接</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>空闲</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>未连接</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>已发送</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>未连接 — 最后一个 QSO 未发送</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>已在日志中</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>未重复自动记录：相同的呼号、波段和模式在最近 10 分钟内已记录在日志中</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>连接已断开</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>每 5 秒重新连接</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>TCI 音频已恢复</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>20 秒内没有来自 SDR 程序的音频：请检查其音频设置，或断开后重新连接</translation>
+    </message>
+</context>
 </TS>

@@ -371,6 +371,7 @@ public slots:
     void SetMAFirstTX(bool);
     void SetMaManAdding(bool);
     void CBEnableAliChanged(bool);//2.75
+    void AutoLogDupe(QString);//IC8TEM V11 automatic log skipped: same QSO in the last 10 minutes
     void SetAutoLogInfo();//2.75
     void ShowFlexPanel(); //2.76.7
 

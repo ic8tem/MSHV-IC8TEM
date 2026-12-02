@@ -654,4 +654,69 @@
         <translation>Съмнително декодиране (ниско качество на Deep Search): може да е грешно</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Грешка UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Свържи отново</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Състояние</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>в покой</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>свързан</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>не е свързан</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>изпратено</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>не е свързан — последното QSO не е изпратено</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>ВЕЧЕ В ЛОГА</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Автоматичното записване не се повтаря: същият позивен, обхват и вид работа вече са в лога от последните 10 минути</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Връзката е прекъсната</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>ново свързване на всеки 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>TCI аудиото се върна</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Няма аудио от SDR програмата от 20 s: проверете аудио настройките ѝ или прекъснете и свържете отново</translation>
+    </message>
+</context>
 </TS>

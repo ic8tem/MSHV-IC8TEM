@@ -654,4 +654,69 @@
         <translation>Décodage suspect (qualité Deep Search faible) : il peut être faux</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Erreur UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconnecter</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>État</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inactif</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>connecté</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>non connecté</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>envoyé</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>non connecté — dernier QSO non envoyé</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>DÉJÀ DANS LE LOG</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Enregistrement automatique non répété : le même indicatif, la même bande et le même mode sont déjà dans le log des 10 dernières minutes</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Connexion perdue</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>reconnexion toutes les 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>L'audio TCI est revenu</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Aucun audio du programme SDR depuis 20 s : vérifiez ses réglages audio, ou déconnectez et reconnectez</translation>
+    </message>
+</context>
 </TS>

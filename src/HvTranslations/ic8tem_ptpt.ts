@@ -654,4 +654,69 @@
         <translation>Descodificação suspeita (qualidade Deep Search baixa): pode ser falsa</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Erro UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Religar</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inativo</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>ligado</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>não ligado</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>enviado</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>não ligado — último QSO não enviado</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>JÁ NO LOG</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Registo automático não repetido: o mesmo indicativo, banda e modo já está no log dos últimos 10 minutos</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Ligação perdida</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>a religar a cada 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>O áudio TCI voltou</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Sem áudio do programa SDR há 20 s: verifique as definições de áudio, ou desligue e volte a ligar</translation>
+    </message>
+</context>
 </TS>

@@ -15,6 +15,7 @@
 #define _FREQTOBAND_H_
 #define _BANDTOFREQ_H_
 #include "../../config_band_all.h"
+#include "../../mshv_ic8tem_base.h"//IC8TEM V9 QO-100
 #include "../../config_str_all.h"
 
 //#include <QtGui>
@@ -3657,7 +3658,12 @@ QString HvLogW::MakeAdifString(int l_row)
     s = THvLogList->model.item(l_row,23)->text();
     if (!s.isEmpty()) out.append("<SAT_MODE:"+QString("%1").arg(s.count())+">"+s);
     s = THvLogList->model.item(l_row,24)->text();
-    if (!s.isEmpty()) out.append("<FREQ_RX:"+QString("%1").arg(s.count())+">"+s);
+    if (!s.isEmpty())
+    {
+        out.append("<FREQ_RX:"+QString("%1").arg(s.count())+">"+s);
+        const QString brx = LambdaFromMHz(s);//IC8TEM V9: BAND_RX (LoTW satellite QSOs, e.g. 3cm for QO-100)
+        if (!brx.isEmpty()) out.append("<BAND_RX:"+QString("%1").arg(brx.count())+">"+brx);
+    }
 
     //sn = THvLogList->model.item(l_row, 14)->text().toInt();//TXSn
     s = THvLogList->model.item(l_row, 14)->text();//QString("%1").arg(sn);
@@ -3817,9 +3823,72 @@ QString HvLogW::CalcDistance(QString hloc)
 
     return res;
 }
+//IC8TEM V9 (idea of VU2CPL, JTDX-VU): a QSO through QO-100 (narrow band transponder) is logged as LoTW
+//wants it: BAND and FREQ = uplink (13cm, 2400 MHz), FREQ_RX = downlink (10489 MHz, BAND_RX 3cm in the
+//ADIF), PROP_MODE SAT, SAT_NAME QO-100. Whatever frequency MSHV shows (uplink or downlink), the result is
+//the same; another satellite chosen by the user is left as it is.
+void HvLogW::ApplyQo100(QStringList &lst)
+{
+    if (lst.count() < 25) return;
+    bool ok = false;
+    const double f_khz = lst.at(10).toDouble(&ok);//kHz, as the frequency column of the log
+    if (!ok || f_khz <= 0.0) return;
+    double up = 0.0, down = 0.0;
+    if (!MshvQo100Freqs(f_khz/1000.0,up,down)) return;
+    if (!lst.at(22).isEmpty() && lst.at(22).toUpper() != "QO-100") return;
+    lst[10] = QString("%1").arg(qRound64(up*1000.0));
+    lst[9]  = "2320 MHz";                           //13cm in the band list
+    lst[24] = QString::number(down,'f',6);          //FREQ_RX in MHz
+    if (lst.at(11).isEmpty() || lst.at(11) == "NONE") lst[11] = "SAT";
+    lst[22] = "QO-100";
+}
+QString HvLogW::LambdaFromMHz(const QString &mhz)
+{
+    bool ok = false;
+    const double f = mhz.toDouble(&ok);
+    if (!ok || f <= 0.0) return "";
+    const unsigned long long hz = (unsigned long long)(f*1000000.0 + 0.5);
+    for (int i = 0; i < COUNT_BANDS; ++i)
+    {
+        if (hz >= freq_min_max[i].min && hz <= freq_min_max[i].max) return lst_lambda[i];
+    }
+    return "";
+}
+//IC8TEM V11 (idea of VU2CPL, JTDX-VU): the same call, band and mode with a start or an end within 'minutes'
+//of a QSO already in the log. Used for the automatic logs only: a caller who missed the RR73 and keeps
+//sending R+report is not logged again; ADD TO LOG by hand always logs.
+bool HvLogW::IsRecentSameQso(const QStringList &lst0,int minutes)
+{
+    if (lst0.count() < MIN_CCOUNT) return false;
+    QStringList lst = lst0;
+    ApplyQo100(lst);                                //same band as the one that will be written
+    const QString call = lst.at(4).trimmed().toUpper();
+    if (call.isEmpty()) return false;
+    const QDateTime s1 = QDateTime::fromString(lst.at(0)+lst.at(1),"yyyyMMddhh:mm");
+    const QDateTime e1 = QDateTime::fromString(lst.at(2)+lst.at(3),"yyyyMMddhh:mm");
+    if (!s1.isValid() && !e1.isValid()) return false;
+    const qint64 lim = (qint64)minutes*60;
+    for (int r = THvLogList->model.rowCount()-1; r >= 0; --r)
+    {
+        if (THvLogList->model.item(r,4)->text().trimmed().toUpper() != call) continue;
+        if (THvLogList->model.item(r,9)->text() != lst.at(9)) continue;
+        if (THvLogList->model.item(r,8)->text() != lst.at(8)) continue;
+        const QDateTime s0 = QDateTime::fromString(THvLogList->model.item(r,0)->text()+THvLogList->model.item(r,1)->text(),"yyyyMMddhh:mm");
+        const QDateTime e0 = QDateTime::fromString(THvLogList->model.item(r,2)->text()+THvLogList->model.item(r,3)->text(),"yyyyMMddhh:mm");
+        if (s0.isValid() && s1.isValid() && qAbs(s0.secsTo(s1)) <= lim) return true;
+        if (e0.isValid() && e1.isValid() && qAbs(e0.secsTo(e1)) <= lim) return true;
+    }
+    return false;
+}
 bool HvLogW::Insert(QStringList lst, bool save_changes,bool warning_msg,int show_cont_id,bool f_maxqsoc,bool add_prop_info)
 {
     if (lst.count() < MIN_CCOUNT) return false;//2.73 21to25 w10 protection    		    	
+    if (save_changes && !warning_msg && add_prop_info && IsRecentSameQso(lst,10))//IC8TEM V11 automatic logs only
+    {
+        emit EmitAutoLogDupe(lst.at(4));
+        return false;
+    }
+    if (save_changes) ApplyQo100(lst);//IC8TEM V9 (before the ADD TO LOG window, so it shows the QO-100 fields)
     if (!lst.empty() && warning_msg)
     {
         if (show_cont_id==0)//show_cont_id 0=no, 1=sn, 2=exch 3=sn+exch
@@ -3906,6 +3975,7 @@ bool HvLogW::Insert(QStringList lst, bool save_changes,bool warning_msg,int show
         if (f_off_auto_comm) lst[12] = add_to_log_le->text();//2.76.3         
     }
 
+    if (save_changes) ApplyQo100(lst);//IC8TEM V9 again, after the automatic log information
     if (lst.at(21).isEmpty())//readEDI readADIF ....
     {
         QString distt = CalcDistance(lst.at(5)); //qDebug()<<s_my_grid<<lst.at(5)<<distt;

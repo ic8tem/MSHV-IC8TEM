@@ -11,25 +11,27 @@
 #define STR0(x) #x
 #define TOSTR0(x) STR0(x)
 #define VER_MS TOSTR0(VERSION_MAJOR) "." TOSTR0(VERSION_MINOR) "." TOSTR0(VERSION_PATCH)
+//IC8TEM V3 (idea of VU2CPL): the title, the About box and the exports name the exact MSHV-IC8TEM build
+#include "mshv_ic8tem_version.h"
 //#define VER_MS "2.65"
 
 #if defined _WIN64_
 #define _WIN32_
 #endif
 #if defined(_WIN32_) && !defined(_WIN64_)  // r008 Only For Testers SP9HWY
-#define APP_NAME "MSHV-IC8TEM version " VER_MS " 32-bit"// r006 Only For Testers  r008
+#define APP_NAME "MSHV-IC8TEM version " MSHV_IC8TEM_VERSION " 32-bit"// r006 Only For Testers  r008
 #define UNICODE //HV FOR WCHAR* LPCSTR
 #endif
 #if defined _WIN64_
-#define APP_NAME "MSHV-IC8TEM version " VER_MS " 64-bit"// r002 For Test
+#define APP_NAME "MSHV-IC8TEM version " MSHV_IC8TEM_VERSION " 64-bit"// r002 For Test
 #define UNICODE //HV FOR WCHAR* LPCSTR
 #endif
 
 #if defined _LINUX_
-#define APP_NAME "MSHV-IC8TEM version " VER_MS    //c11++ intervaly -> "MSHV version " VER_MS
+#define APP_NAME "MSHV-IC8TEM version " MSHV_IC8TEM_VERSION    //c11++ intervaly -> "MSHV version " VER_MS
 #endif
 #if defined _MACOS_ //IC8TEM mod
-#define APP_NAME "MSHV-IC8TEM version " VER_MS " macOS"
+#define APP_NAME "MSHV-IC8TEM version " MSHV_IC8TEM_VERSION " macOS"
 #endif
 
 #define DATA_HEIGHT         150

@@ -654,4 +654,69 @@
         <translation>Сомнительное декодирование (низкое качество Deep Search): может быть ложным</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Ошибка UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Переподключить</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>ожидание</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>подключено</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>не подключено</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>отправлено</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>не подключено — последнее QSO не отправлено</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>УЖЕ В ЖУРНАЛЕ</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Автоматическая запись не повторена: тот же позывной, диапазон и вид связи уже есть в журнале за последние 10 минут</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Связь потеряна</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>переподключение каждые 5 с</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>Звук TCI восстановлен</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Нет звука от программы SDR уже 20 с: проверьте её настройки звука или отключитесь и подключитесь снова</translation>
+    </message>
+</context>
 </TS>

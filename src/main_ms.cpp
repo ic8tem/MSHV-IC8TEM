@@ -14,6 +14,7 @@
 #include "HvUpdate/mshv_updater.h"//MSHV-IC8TEM automatic updates
 #include "HvPowerSwr/hvpowerswrw.h"//MSHV-IC8TEM Power & SWR
 #include "HvDecoderMs/nn_ic8tem.h"//IC8TEM v38 neural networks
+#include "mshv_ic8tem_base.h"//IC8TEM V1 V6 V9 common base (ideas of VU2CPL)
 
 #include <QScreen>
 #include <QWindow>
@@ -1129,6 +1130,8 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     Help_m->addSeparator();
     Help_m->addAction(TMshvUpdater->ActionCheck());
     Help_m->addAction(TMshvUpdater->ActionAuto());
+    //IC8TEM V6 (idea of VU2CPL, JTDX-VU): in the option windows the wheel changes a box only after a click on it
+    qApp->installEventFilter(new MshvWheelGuard(this));
 
     for (int i = 0; i < COUNT_MODE; ++i) decoder_depth_all[i] = 1;
     decoder_depth_all[0]  = 2;  //MSK144 and MSK40
@@ -4983,10 +4986,8 @@ void Main_Ms::SaveSettings()
 }
 void Main_Ms::Save_Settings(QString path)
 {
-    QFile file(path);
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
-        return;
-    QTextStream out(&file);
+    QString buf;                    //IC8TEM V1: text first, then the keys of other versions are kept
+    QTextStream out(&buf);
     out << "[ms_settings]" << "\n";
 
     if (windowState() == Qt::WindowMaximized)
@@ -5205,6 +5206,15 @@ void Main_Ms::Save_Settings(QString path)
     if (TQ65PileupW) out << "def_q65_pileup_w=" << TQ65PileupW->GetPosXYWH() << "\n";//IC8TEM v34
     out << "def_nn_susp=" << QString("%1").arg(ac_nn_susp->isChecked()) << "\n";//IC8TEM v38
 
+    out.flush();
+    //IC8TEM V1 (idea of VU2CPL): an older or newer MSHV-IC8TEM does not lose the options it does not know
+    buf = MshvKeepUnknownSettingLines(path,buf);
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+        return;
+    QTextStream fo(&file);
+    fo << buf;
+    fo.flush();
     file.close();
 }
 void Main_Ms::SetBS1Text(QString s)

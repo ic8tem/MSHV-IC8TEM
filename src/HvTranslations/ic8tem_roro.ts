@@ -654,4 +654,69 @@
         <translation>Decodare suspectă (calitate Deep Search scăzută): poate fi falsă</translation>
     </message>
 </context>
+<context>
+    <name>RadioAndNetW</name>
+    <message>
+        <source>UDP error</source>
+        <translation>Eroare UDP</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconectare</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stare</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>inactiv</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>conectat</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>neconectat</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>trimis</translation>
+    </message>
+    <message>
+        <source>not connected — last QSO not sent</source>
+        <translation>neconectat — ultimul QSO nu a fost trimis</translation>
+    </message>
+</context>
+<context>
+    <name>HvTxW</name>
+    <message>
+        <source>ALREADY IN LOG</source>
+        <translation>DEJA ÎN LOG</translation>
+    </message>
+    <message>
+        <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
+        <translation>Înregistrarea automată nu se repetă: același indicativ, bandă și mod sunt deja în log din ultimele 10 minute</translation>
+    </message>
+</context>
+<context>
+    <name>Network</name>
+    <message>
+        <source>Connection lost</source>
+        <translation>Conexiune pierdută</translation>
+    </message>
+    <message>
+        <source>reconnecting every 5 s</source>
+        <translation>reconectare la fiecare 5 s</translation>
+    </message>
+    <message>
+        <source>TCI audio is back</source>
+        <translation>Audio TCI a revenit</translation>
+    </message>
+    <message>
+        <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
+        <translation>Fără audio de la programul SDR de 20 s: verificați setările audio sau deconectați și conectați din nou</translation>
+    </message>
+</context>
 </TS>

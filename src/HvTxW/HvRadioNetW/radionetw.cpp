@@ -17,6 +17,7 @@
 
 #include "radionetw.h"
 #include "hvlotwusers.h"//IC8TEM mod
+#include "../../mshv_ic8tem_base.h"//IC8TEM V1 keep the keys of other versions
 
 //#include <QHostInfo>//HV is here QtGui
 //#include <QTimer>
@@ -1111,16 +1112,10 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     GB_spot_settings->setLayout(V_spot);
     V_l->addWidget(GB_spot_settings);
     connect(pb_tcp_conect, SIGNAL(clicked(bool)), this, SLOT(ConDiscon()));
-#if defined _MACOS_
-    // Defer DX-cluster reconnect until the user finishes editing the host/port
-    // so a partial entry like "d" or "db0" isn't pushed to the telnet client
-    // on every keystroke.
+    //IC8TEM V4 (VU2CPL, macOS port): on every system the DX-cluster host/port is taken when the
+    //user finishes editing it, so a partial entry like "d" or "db0" is never pushed to the telnet client
     connect(TCPServer, &QLineEdit::editingFinished, this, [this]() { TCPServPortChanged(TCPServer->text()); });
     connect(TCPPort,   &QLineEdit::editingFinished, this, [this]() { TCPServPortChanged(TCPPort->text()); });
-#else
-    connect(TCPServer, SIGNAL(textChanged(QString)), this, SLOT(TCPServPortChanged(QString)));
-    connect(TCPPort, SIGNAL(textChanged(QString)), this, SLOT(TCPServPortChanged(QString)));
-#endif
     connect(Cb_telnet, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbTelnetChanged(QString)));
     /////////////END TCP///////////////////////////////////////////
     QGroupBox *GB_udp_broad_settings = new QGroupBox(tr("UDP Broadcast Settings")+":");   //Network Services:
@@ -1202,15 +1197,13 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     h_udp2b->setSpacing(5);
     h_udp2b->addWidget(l_udp2);
     h_udp2b->addWidget(cb_udp2adif);
-#if defined _MACOS_
     // F4 — a Reconnect button, mirroring the WSJT-X UDP path above. The
-    // Simplified UDP path uses a connected socket; on macOS an ICMP
-    // port-unreachable from a listener that isn't running knocks it out of
-    // ConnectedState, and until now nothing let the operator force it back or
-    // even see it happen. Mac-only per Rule 2 (err toward _MACOS_-guarded).
+    // Simplified UDP path uses a connected socket; an ICMP port-unreachable
+    // from a listener that isn't running knocks it out of ConnectedState, and
+    // until now nothing let the operator force it back or even see it happen.
+    // (VU2CPL, macOS port; IC8TEM V4: now on every system, not only on macOS)
     pb_re_conect_udp2 = new QPushButton(tr("Reconnect"));
     pb_re_conect_udp2->setFixedHeight(20);
-#endif
     QHBoxLayout *h_udp2c = new QHBoxLayout();
     h_udp2c->setContentsMargins(5,5,5,0);
     h_udp2c->setSpacing(5);
@@ -1218,7 +1211,6 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     h_udp2c->addWidget(udp2_Server);
     h_udp2c->addWidget(l_udp2_p);
     h_udp2c->addWidget(udp2_Port);
-#if defined _MACOS_
     h_udp2c->addWidget(pb_re_conect_udp2);
     // F4 — delivery status for the Simplified UDP path. Without it a QSO that
     // fails to send (socket not connected) is silently lost, with no Status
@@ -1226,12 +1218,9 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     l_udp2_info = new QLabel(tr("Status")+": "+tr("idle"));
     l_udp2_info->setFont(f_t);
     l_udp2_info->setContentsMargins(5,0,5,0);
-#endif
     socet_udp2_broad = new QUdpSocket(this);
     connect(cb_udp2adif, SIGNAL(toggled(bool)), this, SLOT(StartStopUdp2Broad(bool)));
-#if defined _MACOS_
     connect(pb_re_conect_udp2, SIGNAL(clicked(bool)), this, SLOT(ReconnectUdp2Broad()));//F4
-#endif
     ///////////END 2ndUDP/////////////////////////////////////////////
 
     V_udp->addLayout(h_qsoadif);
@@ -1241,9 +1230,7 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     V_udp->addLayout(h_udp2a);
     V_udp->addLayout(h_udp2b);
     V_udp->addLayout(h_udp2c);
-#if defined _MACOS_
     V_udp->addWidget(l_udp2_info);
-#endif
     GB_udp_broad_settings->setLayout(V_udp);
     V_l->addWidget(GB_udp_broad_settings);
 
@@ -1625,14 +1612,8 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
                                    }
                                    .simplified (),"",4739);
     connect(cb_start_stop_psk_rpt, SIGNAL(toggled(bool)), this, SLOT(StartStopReport(bool)));
-#if defined _MACOS_
-    // Don't push the PSK Reporter host on every keystroke — wait until the
-    // user finishes editing so partial input like "1" or "192.168" isn't
-    // treated as the active server.
+    //IC8TEM V4 (VU2CPL): the PSK Reporter host is taken when the user finishes editing it, on every system
     connect(UDPServer, &QLineEdit::editingFinished, this, [this]() { ServTextChanged(UDPServer->text()); });
-#else
-    connect(UDPServer, SIGNAL(textChanged(QString)), this, SLOT(ServTextChanged(QString)));
-#endif
     connect(pb_re_conect, SIGNAL(clicked(bool)), this, SLOT(Reconnect()));
     connect(UDPPort, SIGNAL(textChanged(QString)), this, SLOT(PortTextChanged(QString)));
     connect(cb_udp_tcp_psk_rpt, SIGNAL(toggled(bool)), this, SLOT(UdpTcpChangedPsk(bool)));
@@ -1665,17 +1646,10 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     connect(cb_udp_broad_log_adif, SIGNAL(toggled(bool)), this, SLOT(StartStopUdpBroad(bool)));
     connect(cb_udp_broad_decod, SIGNAL(toggled(bool)), this, SLOT(StartStopUdpBroad(bool)));
     connect(pb_re_conect_udp_broad, SIGNAL(clicked(bool)), this, SLOT(ReconnectUdpBroad()));
-#if defined _MACOS_
-    // UDPSrvPortBroadChanged drives MessageClient::set_server → QHostInfo::
-    // lookupHost, which would otherwise fire (and surface a red "UDP server
-    // lookup failed" status) on the very first keystroke of an IP address.
-    // Fire only when the user is done editing the field.
+    //IC8TEM V4 (VU2CPL): on every system the UDP server is looked up when the user finishes editing it,
+    //not on the first keystroke of an IP address (no red "lookup failed" while typing)
     connect(UDPServerBroad, &QLineEdit::editingFinished, this, [this]() { UDPSrvPortBroadChanged(UDPServerBroad->text()); });
     connect(UDPPortBroad,   &QLineEdit::editingFinished, this, [this]() { UDPSrvPortBroadChanged(UDPPortBroad->text()); });
-#else
-    connect(UDPServerBroad, SIGNAL(textChanged(QString)), this, SLOT(UDPSrvPortBroadChanged(QString)));
-    connect(UDPPortBroad, SIGNAL(textChanged(QString)), this, SLOT(UDPSrvPortBroadChanged(QString)));
-#endif
 
     sr_path = path+"/settings/ms_stinfonet";
     ReadSettings();
@@ -2723,8 +2697,11 @@ void RadioAndNetW::StartStopTCPBroad(bool)
 }
 void RadioAndNetW::networkErrorUDPBrodcast(QString const& s)
 {
-    QString infoc = "Error: "+s+"\nUDP server  "+UDPServerBroad->text()+" port "+UDPPortBroad->text();
-    QMessageBox::warning(w_parent, "MSHV UDP Brodcast Error",(infoc),QMessageBox::Close);
+    //IC8TEM V4 (idea of VU2CPL, JTDX-VU): a UDP error goes on the status line with its time,
+    //no more a window to close at every send; Reconnect is beside it
+    l_udp_broad_info->setText(tr("Status")+": <font color='red'>"+tr("UDP error")+" "+
+                              QDateTime::currentDateTimeUtc().toString("hh:mm:ss")+" UTC: "+s.toHtmlEscaped()+
+                              " ("+UDPServerBroad->text().toHtmlEscaped()+":"+UDPPortBroad->text().toHtmlEscaped()+")</font>");
 }
 void RadioAndNetW::SetDefaultFreqsActType(int id)
 {
@@ -3507,7 +3484,6 @@ void RadioAndNetW::StartStopUdp2Broad(bool)
 {
     RefreshUdpOrTcpBroadLoggedAll();
 }
-#if defined _MACOS_
 void RadioAndNetW::ReconnectUdp2Broad()
 {
     // F4 — force a fresh connect for the Simplified UDP path. The socket also
@@ -3526,7 +3502,6 @@ void RadioAndNetW::ReconnectUdp2Broad()
         l_udp2_info->setText(tr("Status")+": <font color='red'>"
             + tr("not connected")+"</font>");
 }
-#endif
 void RadioAndNetW::SendAdifRecord(QString s)
 {
     QString srem_lf = s.mid(0,s.count()-1); //remove -> \n
@@ -3572,15 +3547,12 @@ void RadioAndNetW::SendAdifRecord(QString s)
             QString sendd_ = "<PROGRAMID:4>MSHV<EOH>"+srem_lf;
             QByteArray data = sendd_.toUtf8();
             socet_udp2_broad->write(data); //qDebug()<<sendd_; qDebug()<<s;
-#if defined _MACOS_
             // F4 — confirm delivery so a dropped QSO isn't silent. Green for
             // a good send, matching the WSJT-X path's "Connected" convention.
             l_udp2_info->setText(tr("Status")+": <font color='green'>"
                 + tr("sent")+" "
                 + QDateTime::currentDateTime().toString("hh:mm:ss")+"</font>");
-#endif
         }
-#if defined _MACOS_
         else
         {
             // The reconnect above failed — the record did NOT reach the
@@ -3588,7 +3560,6 @@ void RadioAndNetW::SendAdifRecord(QString s)
             l_udp2_info->setText(tr("Status")+": <font color='red'>"
                 + tr("not connected — last QSO not sent")+"</font>");
         }
-#endif
         //No good idea slow down App spead -> The socket is bound to an address and port.
         //socet_udp2_broad->writeDatagram(data,QHostAddress(udp2_Server->text()),p1);
     }
@@ -3785,9 +3756,8 @@ void RadioAndNetW::DecodUpdTimer()
 }
 void RadioAndNetW::SaveSettings()
 {
-    QFile file(sr_path);
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) return;
-    QTextStream out(&file);
+    QString buf;                    //IC8TEM V1: text first, then the keys of other versions are kept
+    QTextStream out(&buf);
 
     out << "udp_server=" << UDPServer->text() << "\n";
     out << "udp_port=" << UDPPort->text() << "\n";
@@ -3842,7 +3812,15 @@ void RadioAndNetW::SaveSettings()
    	}
     out<<"otp_servers_list="<<sada<<"\n";
     out << "tcp_pass=" << TCPPass->text() << "\n";
-    
+
+    out.flush();
+    //IC8TEM V1 (VU2CPL, macOS port mac6): an older or newer MSHV-IC8TEM does not lose the network options it does not know
+    buf = MshvKeepUnknownSettingLines(sr_path,buf);
+    QFile file(sr_path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) return;
+    QTextStream fo(&file);
+    fo << buf;
+    fo.flush();
     file.close();
 }
 bool RadioAndNetW::isFindId(QString id,QString line,QString &res)

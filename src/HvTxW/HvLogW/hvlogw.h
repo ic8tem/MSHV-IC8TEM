@@ -200,6 +200,7 @@ public:
     virtual ~HvLogW();
 
    	bool Insert(QStringList,bool,bool,int,bool,bool);
+   	bool IsRecentSameQso(const QStringList &lst,int minutes);//IC8TEM V11 (idea of VU2CPL, JTDX-VU)
    	void SetMyCallGridExchAllCont(QString,QString,QString);	
    	void IsCallDupeInLog(QString,QString,QString,int,bool &);
    	void SetFont(QFont f);
@@ -252,6 +253,7 @@ signals:
    void EmitMarkTextLogAll(QStringList,int);
    void EmitUploadSelected(QByteArray);
    void EmitCBEnableAliChanged(bool);
+   void EmitAutoLogDupe(QString);//IC8TEM V11: an automatic log skipped (same QSO in the last 10 minutes)
 
 private slots:
     void FictResetChanged();//IC8TEM mod
@@ -287,6 +289,8 @@ private slots:
     void PropChanged(QString);
 
 private:
+    void ApplyQo100(QStringList &lst);//IC8TEM V9 (idea of VU2CPL, JTDX-VU): QO-100 logged as LoTW wants it
+    QString LambdaFromMHz(const QString &mhz);//IC8TEM V9: BAND_RX from FREQ_RX
     //IC8TEM mod: fictitious log reset, QSOs before this UTC time are ignored for worked-before calls/locators
     QCheckBox *cb_fict_reset;
     QLineEdit *le_fict_reset;

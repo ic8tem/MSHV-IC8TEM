@@ -280,10 +280,15 @@ bool _SetTxAudioTci_(int *raw)//, int size
 #include "../../../HvMsCore/mscore.h"
 static constexpr quint32 IqHeaderSize = 16u*sizeof(quint32); //tci
 static bool tci_190 = false;
+#include <atomic>
+#include <QDateTime>
+static std::atomic<qint64> ic8_tci_rx_audio_ms(0);//IC8TEM V5: last TCI received audio block (ms since epoch)
+static std::atomic<bool> ic8_tci_audio_on(false); //IC8TEM V5: audio_start sent and not stopped
 void HvWebSocket::mBinaryMessageReceived(const QByteArray &ba)
 {
     DataStream *pStream = (DataStream*)(ba.data()); //qDebug()<<ba.size()<<pStream->length;
     if (pStream->receiver != tci_trx) return; //if (pStream->receiver != (quint32)tci_trx.toInt()) return;
+    if (pStream->type == RxAudioStream) ic8_tci_rx_audio_ms = QDateTime::currentMSecsSinceEpoch();//IC8TEM V5
 
     int fmt = pStream->format;
     int bit_s = 4;
@@ -583,6 +588,19 @@ Network::Network(int ModelID,QWidget *parent)
 
     timer_init = new QTimer();
     connect(timer_init, SIGNAL(timeout()), this, SLOT(initAll()));
+    //IC8TEM V12 (idea of VU2CPL, JTDX-VU): automatic reconnection of the network radio (TCI, TCP)
+    ic8_user_disc = false;
+    ic8_recon_n = 0;
+    ic8_recon_timer = new QTimer(this);
+    ic8_recon_timer->setSingleShot(true);
+    connect(ic8_recon_timer, SIGNAL(timeout()), this, SLOT(Ic8Reconnect()));
+    //IC8TEM V5 (idea of VU2CPL, JTDX-VU): TCI received audio watchdog, every 2 s
+    ic8_wd_state = 0;
+    ic8_wd_t = 0;
+    ic8_ptt_on = false;
+    ic8_audio_wd = new QTimer(this);
+    connect(ic8_audio_wd, SIGNAL(timeout()), this, SLOT(Ic8AudioWatchdog()));
+    if (ModelID==3 || ModelID==4) ic8_audio_wd->start(2000);
 #if defined _MACOS_
     mac_cfd = -1;
     mac_cfor_tci = false;
@@ -646,6 +664,11 @@ Network::~Network()
 void Network::SetOnOffCatCommand(bool f, int model_id, int fact_id)//tci
 {
     if (model_id!=s_ModelID || fact_id!=NETWORK_ID) return;
+    if (!f)                                         //IC8TEM V12: CAT off -> no automatic reconnection
+    {
+        ic8_user_disc = true;
+        ic8_recon_timer->stop();
+    }
 
     //----- vita49 ---------------------------------------------------
     if (!f && fsdrs) VitaStop(true);//flex native vita-49: CAT off -> release the radio
@@ -668,7 +691,8 @@ void Network::SetTciStrtStopAudio(bool f)
 {
     static bool start_stop_audio = false; //qDebug()<<"audio_???"<<f;
     if (start_stop_audio == f) return;
-#if defined _MACOS_
+    //IC8TEM V12: VU2CPL's macOS fix below is used on every system (the same latch kept the TCI audio
+    //stream off after a drop or at start-up, until Interface Control > Disconnect / Connect)
     /* Never latch a state we could not actually transmit.
      *
      * writeData() DROPS every command below when the TCI WebSocket is not
@@ -694,12 +718,15 @@ void Network::SetTciStrtStopAudio(bool f)
      */
     if (f && !(is_wsocket && wsocket->state() == QAbstractSocket::ConnectedState))
     {
+#if defined _MACOS_
         fprintf(stderr, "[MSHV TCI] audio_start deferred: socket not up yet "
                         "(will be sent at init-complete)\n");
+#endif
         return;
     }
-#endif
     start_stop_audio = f;
+    ic8_tci_audio_on = f;                           //IC8TEM V5
+    if (f) ic8_tci_rx_audio_ms = QDateTime::currentMSecsSinceEpoch();//the 10 s count from the request
     if (f)
     {
         //qDebug()<<"audio_start--------------------"<<tci_protocol;
@@ -2020,7 +2047,104 @@ void Network::ConnectNet(QString all)
     s_tcityp = l.at(4);
     s_tcisamprate = l.at(5);
     s_tcitxbuff = l.at(6);
+    //IC8TEM V12: the Connect/Disconnect button (and the start) tell what the user wants
+    bool in_prog = false;
+    if (Ic8LinkUp(&in_prog))
+    {
+        ic8_user_disc = true;                       //Disconnect: stays off
+        ic8_recon_timer->stop();
+    }
+    else
+    {
+        ic8_user_disc = false;                      //Connect: tried again every 5 s if it does not succeed
+        ic8_recon_n = 0;
+        ic8_recon_timer->start(5000);
+    }
     connectToHost(); //qDebug()<<l.at(0)<<l.at(1)<<l.at(2)<<l.at(3)<<l.at(4)<<l.at(5);
+}
+//IC8TEM V5 (idea of VU2CPL, JTDX-VU): with the TCI audio stream on and the link up, 10 s without
+//received audio (transmission aside) -> the stream is asked again once (audio_stop + audio_start); if it
+//still does not come, the Interface Control status line says so. Fine again as soon as audio arrives.
+void Network::Ic8AudioWatchdog()
+{
+    if (!(s_ModelID==3 || s_ModelID==4) || s_ModelID!=n_ModelID) return;
+    if (!(tci_select==1 || tci_select==3) || !ic8_tci_audio_on) { ic8_wd_state = 0; return; }//TCI audio not used for RX
+    bool in_prog = false;
+    if (!Ic8LinkUp(&in_prog) || ic8_ptt_on) { ic8_wd_state = 0; return; }
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    const qint64 last = ic8_tci_rx_audio_ms;
+    if (now - last < 10000)
+    {
+        if (ic8_wd_state==2)
+            emit EmitNetConnInfo("<font color='green'>"+tr("TCI audio is back")+"</font>",true,true);
+        ic8_wd_state = 0;
+        return;
+    }
+    if (ic8_wd_state==0)
+    {
+        ic8_wd_state = 1;
+        ic8_wd_t = now;
+        SetTciStrtStopAudio(false);
+        SetTciStrtStopAudio(true);
+    }
+    else if (ic8_wd_state==1 && now - ic8_wd_t >= 10000)
+    {
+        ic8_wd_state = 2;
+        emit EmitNetConnInfo("<font color='red'>"+tr("No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again")+"</font>",true,true);
+    }
+}
+//IC8TEM V12: link up (or a connection under way)
+bool Network::Ic8LinkUp(bool *in_progress)
+{
+    QAbstractSocket::SocketState st = QAbstractSocket::UnconnectedState;
+    if (s_ModelID==3 || s_ModelID==4)//tci
+    {
+        if (is_wsocket && wsocket) st = wsocket->state();
+    }
+    else if (socket) st = socket->state();
+    if (in_progress) *in_progress = (st==QAbstractSocket::HostLookupState || st==QAbstractSocket::ConnectingState);
+    return st==QAbstractSocket::ConnectedState;
+}
+//IC8TEM V12 (idea of VU2CPL, JTDX-VU): the SDR program or the radio closed the link (or was not running
+//yet at start-up): a new try every 5 s, with the count on the Interface Control status line, until the
+//link is back. Disconnect or CAT off stops it.
+void Network::Ic8Reconnect()
+{
+    if (ic8_user_disc || s_ModelID!=n_ModelID) return;
+    bool in_prog = false;
+    if (Ic8LinkUp(&in_prog))
+    {
+        ic8_recon_n = 0;
+        return;
+    }
+    if (in_prog)                                    //still trying: look again later
+    {
+        ic8_recon_timer->start(5000);
+        return;
+    }
+    if ((s_ModelID==3 || s_ModelID==4) && is_wsocket)
+    {
+        //a WebSocket of a try that never connected: dropped as disconnected_s() drops a closed one
+        SetTciStrtStopAudio(false);
+        mThread.exit();
+#if defined _MACOS_
+        is_wsocket = false;
+        HvWebSocket *dying = wsocket;
+        wsocket = NULL;
+        dying->deleteLater();
+#else
+        usleep(22000);
+        delete wsocket;
+        is_wsocket = false;
+#endif
+    }
+    else if (!(s_ModelID==3 || s_ModelID==4) && socket && socket->state()!=QAbstractSocket::UnconnectedState)
+        socket->abort();
+    ic8_recon_n++;
+    emit EmitNetConnInfo("<font color='red'>"+tr("Connection lost")+": "+tr("reconnecting every 5 s")+
+                         " ("+QString::number(ic8_recon_n)+")</font>",false,false);
+    connectToHost();
+    ic8_recon_timer->start(5000);                   //next try if this one does not connect
 }
 #if defined _MACOS_
 //Qt 5.15 CFSocket workaround (2026-10-02). Qt 5.15's qcfsocketnotifier.cpp,
@@ -2153,6 +2277,8 @@ void Network::connected_s()
             qPrintable(s_nethost), qPrintable(s_netport));
 #endif
     emit EmitNetConnInfo("<font color='red'>"+tr("Connecting to")+" "+s_nethost+" "+tr("Port")+" "+s_netport+"</font>",true,false);
+    ic8_recon_timer->stop();                        //IC8TEM V12: link back
+    ic8_recon_n = 0;
     cretr_nt = -1;
     cinit_id_nt = -1;
     wdevice = "NONE";  //tci
@@ -2168,6 +2294,8 @@ void Network::disconnected_s()
 {
 #if defined _MACOS_
     fprintf(stderr, "[MSHV TCI] disconnected_s fired\n");
+#endif
+    //IC8TEM V12: on every system (VU2CPL's macOS fix)
     /* Clear the audio-stream latch on ANY drop, not just the operator's own
      * Disconnect (connectToHost() already does it on that path). Without
      * this, a socket the radio or ExpertSDR closed leaves start_stop_audio
@@ -2176,8 +2304,7 @@ void Network::disconnected_s()
      * "no IQ stream" as the start-up case above. The socket is already
      * gone, so the audio_stop write is a no-op; clearing the latch is the
      * whole point. Mirrors what the vita49 block below does for Flex. */
-    SetTciStrtStopAudio(false);
-#endif
+    if (s_ModelID==3 || s_ModelID==4) SetTciStrtStopAudio(false);
     //----- vita49 ---------------------------------------------------
     //flex native vita-49: the control socket is gone, so there is nobody to
     //tell; drop the streams locally and forget the handle.  A reconnect runs
@@ -2207,6 +2334,12 @@ void Network::disconnected_s()
         is_wsocket = false;
 #endif
     } //qDebug()<<"----------------------------------disconnected_s";
+    //IC8TEM V12 (idea of VU2CPL, JTDX-VU): a drop the user did not ask for -> reconnection every 5 s
+    if (!ic8_user_disc && s_ModelID==n_ModelID)
+    {
+        emit EmitNetConnInfo("<font color='red'>"+tr("Connection lost")+": "+tr("reconnecting every 5 s")+"</font>",false,false);
+        ic8_recon_timer->start(5000);
+    }
 }
 /*#include <iostream>
 void Network::onError(QAbstractSocket::SocketError errorCode)
@@ -3347,6 +3480,7 @@ void Network::SetTciTxOnRX2()
 }
 void Network::set_ptt(ptt_t ptt)
 {
+    ic8_ptt_on = (ptt==RIG_PTT_ON);                 //IC8TEM V5: no audio watchdog while transmitting
     char *a = (char*)"1221";
     emit EmitWriteCmd(a,4);//fictive stop poping timer
     if (s_ModelID==0)
