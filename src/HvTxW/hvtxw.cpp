@@ -5,6 +5,8 @@
 #define _BANDS_H_
 #define _FREQTOBAND_H_
 #include "hvtxw.h"
+#include "ic8tem_rotator.h"//IC8TEM v41 antenna rotator (PstRotator)
+#include "../ic8tem_station_tools.h"//IC8TEM v41 trail of the last operations
 #include "../config_str_color.h"
 #include "config_rpt_all.h"
 //#include <QtGui>
@@ -984,6 +986,16 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     H_lc->addWidget(l_haz);
     H_lc->addWidget(l_bea);
     H_lc->addWidget(l_beam);
+    rotator_ = new Ic8temRotator(AppPath);//IC8TEM v41 antenna rotator (PstRotator)
+    pb_rot = new QPushButton(tr("TURN"));
+    pb_rot->setFixedHeight(19);
+    pb_rot->setMaximumWidth(50);
+    pb_rot->setToolTip(tr("Turn the antenna with PstRotator"));
+    if (dsty) pb_rot->setStyleSheet("QPushButton{color:rgb(255,200,0)}");
+    else pb_rot->setStyleSheet("QPushButton{color:"+ColorStr_[1]+"}");
+    pb_rot->setHidden(!rotator_->cfg.enabled);
+    connect(pb_rot, &QPushButton::clicked, this, [this](){ RotatorTurn(true); });
+    H_lc->addWidget(pb_rot);
     H_lc->addWidget(l_e);
     H_lc->addWidget(l_el);
     H_lc->addWidget(l_dst);
@@ -5902,5 +5914,52 @@ void HvTxW::ExternalFindLocFromDB(QString call)
     QString loc = TMsDb->CheckBD(call); //emit EmitLocFromDB(loc);
     TRadioAndNetW->SetLocFromDB(loc);
 }
-
-
+//IC8TEM v41: antenna rotator through PstRotator (see ic8tem_rotator.h)
+void HvTxW::RotatorSettings()
+{
+    if (!rotator_->Dialog(this)) return;
+    pb_rot->setHidden(!rotator_->cfg.enabled);
+    rotator_->last_auto_call.clear();
+}
+void HvTxW::RotatorTurn(bool manual)
+{
+    if (!rotator_->cfg.enabled) return;
+    int az = -1;
+    if (rotator_->cfg.target == 1)//meteor scatter hot spot, as shown in this window
+    {
+        QRegExp rx("(\\d+)");
+        const QString t = l_haz->text();
+        int pos = 0, last = -1;
+        while ((pos = rx.indexIn(t, pos)) != -1) { last = rx.cap(1).toInt(); pos += rx.matchedLength(); }
+        if (t.contains("NA")) last = -1;
+        az = last;
+    }
+    else
+    {
+        bool ok = false;
+        const int a = s_beam.toInt(&ok);
+        if (ok) az = a;
+    }
+    if (az < 0)
+    {
+        if (manual) QMessageBox::information(this, "MSHV", tr("No azimuth: enter the locator of the DX."), QMessageBox::Close);
+        return;
+    }
+    QString err;
+    if (!rotator_->Send(az, FREQ_GLOBAL.toLongLong(), err))
+    {
+        if (manual) QMessageBox::warning(this, "MSHV", tr("PstRotator") + ": " + err, QMessageBox::Close);
+        return;
+    }
+    pb_rot->setToolTip(tr("Turn the antenna with PstRotator")+"\n"+tr("Last sent")+": "+QString::number(rotator_->LastAz())+QChar(0xB0)+
+                       " ("+rotator_->cfg.host+":"+QString::number(rotator_->cfg.port)+")");
+    Ic8temTools::Note("rotator "+QString::number(rotator_->LastAz()));
+}
+void HvTxW::RotatorAutoTurn()
+{
+    if (!rotator_->cfg.enabled || !rotator_->cfg.auto_tx) return;
+    const QString his = GetHisCall().trimmed();
+    if (his.count() < 3 || his == rotator_->last_auto_call) return;
+    rotator_->last_auto_call = his;
+    RotatorTurn(false);
+}

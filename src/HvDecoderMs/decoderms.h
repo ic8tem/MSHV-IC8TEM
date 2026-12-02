@@ -199,12 +199,21 @@ public:
     int ft8_even_odd(QString);//2.76sf
     void SetVarDecodeFtPar(bool,int,int);
     void SetFreqGlobal(QString);//2.76.5
+    void SetStDriftRx(bool);//IC8TEM FT8 drift recovery (MadModem method)
 
 signals:
     void EmitDecodetTextFt(QStringList);
     void EmitBackColor();
 
 private:
+    QString drift_call8_;           //IC8TEM station followed by the drift recovery
+    double drift_f8_;
+    double drift_rate8_;
+    double drift_marker8_;
+    int drift_tsec8_;
+    long long drift_dial8_;
+    void TryDriftFt8(double *dd,int c_dd,double nfqso,bool lqsothread,int id3dec,int cont_id,int cont_type,
+                     int *apsym2,double *sbase,bool &have_dec);
     static QString s_MyBaseCall8;
     static int s_id_cont_ft8_28;
     static int s_ty_cont_ft8_28;
@@ -296,7 +305,7 @@ private:
     void sync8(double *dd,double nfa,double nfb,double syncmin,double nfqso,double s_[402][1970],double candidate[2][620],int &ncand,double *sbase);
     void ft8apset(QString mycall12,QString hiscall12,int *apsym2);//int &iaptype ,QString hisgrid6,bool bcontest,QString mygrid6,
 
-    void PrintMsg(QString,int,double,double,QString,int,float,float,bool &,bool,bool,bool);
+    void PrintMsg(QString,int,double,double,QString,int,float,float,bool &,bool,bool,bool,bool fdrift=false);
     QString nutc0;
     int c_zerop;
     QString msg0[2][2][MAXDEC+50];
@@ -513,6 +522,14 @@ signals:
     void EmitBackColor();
 
 private:
+    bool drift_pass4_;              //IC8TEM decoding audio corrected by the drift recovery
+    QString drift_call4_;           //IC8TEM station followed by the drift recovery
+    double drift_f4_;
+    double drift_rate4_;
+    double drift_marker4_;
+    int drift_tsec4_;
+    long long drift_dial4_;
+    void TryDriftFt4(double *dd,double f0a,double f0b,double f0a1,double f0b1,double fqso,bool &have_dec);
     int decid;
     F2a f2a;
     PomAll pomAll;
@@ -803,6 +820,7 @@ public slots:
     ///  FT8 and JT65 ////////////////////////
     void SetQSOProgress(int);
     void SetFreqGlobal(QString);//2.76.5
+    void SetDriftRecovery(bool);//IC8TEM FT8 drift recovery from 144 MHz (MadModem method)
     void SetMAMCalls(QStringList);//2.00 mam hash
     void AutoClrAvgChanged(bool f);
     void SetSingleDecQ65(bool);

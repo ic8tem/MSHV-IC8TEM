@@ -9,6 +9,8 @@
 #include "config.h"
 
 #include <QWidget>
+#include <QToolButton>//IC8TEM v41
+#include <QDateTime>
 #include "DisplayMs/display_ms.h"
 #include "DisplayMs/HvCustomPalW/custompalw.h"
 #include "HvStylePlastique/hvstyleplastique.h"
@@ -49,6 +51,7 @@ typedef void (WINAPI *PGNSI)(LPSYSTEM_INFO);
 void _ReadSSAndSet_();
 
 #include "config_str_sk.h" 
+namespace Ic8temTools { class ClockCheck; }//IC8TEM v41 (ic8tem_station_tools.h)
 class Main_Ms : public QWidget
 {
     Q_OBJECT
@@ -372,6 +375,26 @@ private:
     QAction *ac_show_mskwidthc;//IC8TEM
     QAction *ac_nodec_lines;//IC8TEM v27 dashed line for periods with no decodes
     QAction *ac_nn_susp;//IC8TEM v38 suspicious decodes marked by the neural network
+    QAction *ac_ft_drift;//IC8TEM v41 FT8/FT4 drift recovery (MadModem method)
+    QAction *ac_clock_chk;//IC8TEM v41 clock check (NTP) at start and every hour
+    QAction *ac_log_daily;//IC8TEM v41 daily copy of the log
+    QAction *ac_wav_keep[5];//IC8TEM v41 old RX WAV files: never deleted, 30, 14, 7, 3 days
+    QToolButton *tb_clock;//IC8TEM v41
+    Ic8temTools::ClockCheck *clock_;
+    QList<double> dt_hist_;
+    bool clock_ok_;
+    double clock_off_;
+    int clock_rtt_;
+    QString clock_srv_;
+    QDateTime clock_when_;
+    bool clock_warned_;
+    void ClockCheckNow();
+    void ClockShow();
+    int WavKeepDays();
+    void StationHousekeeping(bool wav);
+    void ExportSettingsFile();
+    void ImportSettingsFile();
+    void NoticeAtStart();
     QAction *ac_colw_reset;//IC8TEM v27
     bool s_show_lc[COUNT_MODE][4];
     QAction *ac_filter_list;

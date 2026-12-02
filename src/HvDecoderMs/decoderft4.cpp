@@ -15,6 +15,7 @@
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include "../HvMsPlayer/libsound/genpom.h"
 #include "ft_all_ap_def.h"
+#include "hvftdrift_ic8tem.h"//IC8TEM drift recovery (MadModem method)
 //#include <QtGui>
 
 /*static const int nappasses_4[6]=
@@ -39,6 +40,12 @@ DecoderFt4::DecoderFt4(int id)
     pomFt.initPomFt();
     pomAll.initPomAll();//2.66 for pctile_shell
     decid = id;
+    drift_pass4_ = false;//IC8TEM drift recovery
+    drift_f4_ = 0.0;
+    drift_rate4_ = 0.0;
+    drift_marker4_ = 0.0;
+    drift_tsec4_ = 0;
+    drift_dial4_ = 0;
     TGenFt4 = new GenFt4(true);//f_dec_gen = dec=true gen=false
     gen_pulse_gfsk_(pulse_ft4_rx,864.0,1.0,576);  //576
     first_ft4_ds = true;
@@ -1234,6 +1241,7 @@ void DecoderFt4::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
 {
     if (fshow)
     {
+        if (drift_pass4_ && ic8tem_drift::Shown(ic8tem_drift::Ft4Log(),tmm.toStdString(),message.toStdString())) return;//IC8TEM
         if (f_only_one_color)
         {
             f_only_one_color = false;
@@ -1245,6 +1253,8 @@ void DecoderFt4::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
         if (qual<0.17) str_iaptype = "? ";
         if (iaptype!=0) str_iaptype.append("AP");
         str_iaptype.append(QString("%1").arg(iaptype));
+        if (drift_pass4_) str_iaptype.append("d");//IC8TEM recovered by the drift recovery
+        ic8tem_drift::LogShown(ic8tem_drift::Ft4Log(),tmm.toStdString(),message.toStdString(),f1);//IC8TEM
 
         int df_hv = f1-s_nftx4;//2.12
         QString sdtx = QString("%1").arg(xdt,0,'f',1);
@@ -1259,7 +1269,7 @@ void DecoderFt4::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
         emit EmitDecodetTextFt(list);//1.27 psk rep   fopen bool true    false no file open
         have_dec = true; //if (do_avg) ft4_clravg(jseq_a);
     }
-    if (!s_fopen4 && message.count()>2) ft4_a7_save(s_time4,xdt,f1,message);
+    if (!s_fopen4 && !drift_pass4_ && message.count()>2) ft4_a7_save(s_time4,xdt,f1,message);
 }
 void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double f0b1,double fqso,bool &have_dec)//,int /*npts no need*/)
 {
@@ -1516,7 +1526,7 @@ c10:
         hiscall0_ft4=hiscall;
     }
 
-    if (nagain)
+    if (nagain && !drift_pass4_)//IC8TEM
     {
         nfa = nfqso-50;//50 //ntol = 50;// +/-10 hv +/-25
         nfb = nfqso+50;//50
@@ -1551,6 +1561,11 @@ c10:
         nsp=1;
         dosubtract=false;
         doosd=false;
+    }
+    if (drift_pass4_)//IC8TEM one pass on the corrected audio
+    {
+        nsp=1;
+        dosubtract=false;
     }
     //qDebug()<<"new==============================================";
     double xibest=0.0;//                    //!Sub-sample ibest (fractional sample)
@@ -1841,7 +1856,7 @@ c10:
         }          //!Candidate list
     }              //!Subtraction loop
 
-    if (/*fl_lapon && */ndec[0][jseqr]>0 && !s_fopen4)////2.69 for ap7 s_fopen8 260r5=+fl_lapon
+    if (/*fl_lapon && */ndec[0][jseqr]>0 && !s_fopen4 && !drift_pass4_)////2.69 for ap7 s_fopen8 260r5=+fl_lapon
     {
         bool newdat = true;
         for (int i = 0; i<ndec[0][jseqr]; ++i)
@@ -1899,5 +1914,72 @@ c10:
             }
         }
     }
+    if (!drift_pass4_) TryDriftFt4(dd,f0a,f0b,f0a1,f0b1,fqso,have_dec);//IC8TEM
 }
-
+// IC8TEM: FT4 drift recovery, method of MadModem by IZ6NNH (see hvftdrift_ic8tem.h).
+// From 144 MHz, once per period, in the decoder that holds the RX frequency, when the DX
+// (or, with no DX call, any station within 35 Hz of the RX frequency) was not decoded:
+// the audio corrected for the best drift lines is decoded again in a narrow window.
+void DecoderFt4::TryDriftFt4(double *dd,double f0a,double f0b,double f0a1,double f0b1,double fqso,bool &have_dec)
+{
+    const long long dial = ic8tem_drift::DialHz();
+    if (!ic8tem_drift::Enabled() || dial < 144000000LL) return;
+    if (fqso < f0a || fqso > f0b) return;
+    const int n = 21*3456;
+    const ic8tem_drift::Mode m = ic8tem_drift::Ft4Mode();
+    const double max_rate = 2.0;
+    const QString his = (s_HisCall4.count()>2 && s_HisCall4!="NA" && s_HisCall4!="NOCALL") ? s_HisCall4 : QString();
+    const std::string his_s = his.toStdString();
+    const std::string per = s_time4.toStdString();
+    const int tsec = s_time4.midRef(0,2).toInt()*3600 + s_time4.midRef(2,2).toInt()*60 + s_time4.midRef(4,2).toInt();
+    int since = tsec - drift_tsec4_;
+    if (since < 0) since += 86400;
+    const bool track = !his.isEmpty() && his == drift_call4_ && since <= 60 &&
+                       llabs(dial - drift_dial4_) < 1000 && fabs(fqso - drift_marker4_) <= 3.0;
+    double marker = fqso;
+    if (track) marker = fmax(200.0,fmin(3000.0,drift_f4_ + drift_rate4_*(double)since));
+    double dx_f = 0.0;
+    const int st = ic8tem_drift::Claim(ic8tem_drift::Ft4Log(),per,his_s,marker,35.0,dx_f);
+    if (st == 1 && track)
+    {
+        drift_f4_ = dx_f;
+        drift_tsec4_ = tsec;
+    }
+    if (st != 0) return;
+    std::vector<ic8tem_drift::Hyp> hyps = ic8tem_drift::SearchTracked(dd,n,m,marker,drift_f4_,track,max_rate);
+    const bool dbg = getenv("MSHV_DRIFT_DEBUG") != NULL;
+    if (dbg) for (size_t i = 0; i < hyps.size(); ++i)
+        fprintf(stderr,"drift4 %s hyp %d start=%.3f f=%.1f rate=%.2f score=%.3f\n",per.c_str(),(int)i,hyps[i].start,hyps[i].freq,hyps[i].drift,hyps[i].score);
+    if (hyps.empty()) return;
+    std::vector<ic8tem_drift::cplx> an;
+    ic8tem_drift::Analytic(dd,n,an);
+    std::vector<double> corr(n+4000,0.00000001);
+    int attempts = 0;
+    for (size_t ih = 0; ih < hyps.size() && attempts < 3; ++ih)
+    {
+        const ic8tem_drift::Hyp &h = hyps[ih];
+        ic8tem_drift::Dechirp(an,n,h,m,corr.data());
+        ++attempts;
+        bool hd = false;
+        drift_pass4_ = true;
+        ft4_decode(corr.data(),h.freq-100.0,h.freq+100.0,f0a1,f0b1,fqso,hd);
+        drift_pass4_ = false;
+        if (dbg) fprintf(stderr,"drift4 %s try %d decoded=%d\n",per.c_str(),(int)ih,(int)hd);
+        if (!hd) continue;
+        have_dec = true;
+        if (!his.isEmpty())
+        {
+            double f_dx = 0.0;
+            if (ic8tem_drift::Claim(ic8tem_drift::Ft4Log(),per,his_s,marker,35.0,f_dx) == 1)
+            {
+                drift_call4_ = his;
+                drift_f4_ = f_dx;
+                drift_rate4_ = h.drift;
+                drift_marker4_ = fqso;
+                drift_tsec4_ = tsec;
+                drift_dial4_ = dial;
+            }
+        }
+        break;
+    }
+}

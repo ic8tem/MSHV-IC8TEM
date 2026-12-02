@@ -1,5 +1,12 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.41
+* **Recupero del drift FT8 e FT4** da 144 MHz (metodo di **IZ6NNH**, MadModem): se il DX non viene decodificato, il suo segnale che scivola (fino a ±2 Hz/s) viene cercato, corretto e decodificato di nuovo dal decodificatore normale; queste decodifiche hanno la **d** nella colonna AP. Vedi [[Recupero del drift|Recupero-del-drift]].
+* **Controllo dell'orologio** (NTP) all'avvio e ogni ora, accanto al misuratore della CPU, con avviso oltre mezzo secondo; **copia giornaliera del log** (ultimi 14 giorni) e salvataggio del log tramite file temporaneo; **pulizia dei vecchi WAV** dopo i giorni scelti (mai, di serie). Vedi [[Orologio, copie del log, WAV, impostazioni|Strumenti-di-stazione]].
+* **Rotore d'antenna**: il pulsante TURN manda a **PstRotator** l'azimut del DX o dell'hot spot meteor scatter (N1MM+ porta 12040 o UDP Control porta 12000). Vedi [[Rotore con PstRotator|Rotore-PstRotator]].
+* **Rapporto degli arresti** nella cartella CrashReports, segnalato al successivo avvio; *File* › **Export/Import Settings** per passare a un nuovo PC.
+* Ogni compilazione prova i decodificatori sulle registrazioni FT8, FT4 e MSK144 di [MadModem-test-recordings](https://gh.hhj520.top/ic8tem/MadModem-test-recordings): con meno decodifiche la versione non viene pubblicata.
+
 ## 2.76.7-ic8tem.40
 * **Multi Answer, RR73 non copiato**: una stazione registrata da poco (ultimi 10 periodi, stessa banda e stesso modo) che manda di nuovo *R+rapporto* o *RRR* non ha copiato il mio RR73: torna nelle liste e **riceve di nuovo l'RR73**, anche con il filtro dei doppioni (*Max QSOs per call*) acceso, e **non viene registrata una seconda volta**. Il doppio clic dell'operatore apre sempre un QSO nuovo.
 * **Club Log, QRZ Logbook ed eQSL non perdono più QSO in silenzio**: la coda di invio non è più limitata a 11 QSO (si compatta e ne tiene 60); quello che non si riesce a inviare (nessun collegamento, nessuna risposta, coda piena) finisce nella cartella del log di MSHV (`mshvlog_clublog_error.adi`, `mshvlog_qrz_error.adi`, `mshvlog_eqsl_error.adi`) con un avviso, da caricare poi a mano.

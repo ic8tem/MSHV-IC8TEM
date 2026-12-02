@@ -1,6 +1,7 @@
 // nnrun: decodes recordings through DecoderMs (a priori decoding and deep search on) and prints every decode.
 // usage: nnrun jobs.txt out.txt [dslist.txt]
-//   jobs.txt lines: wav|mycall|hiscall|hisgrid|qsoprogress(0-6)|nfqso|hhmmss[|depth[|mode]]  mode: ft8 jt65b q65a q65b q65c q65a30
+//   jobs.txt lines: wav|mycall|hiscall|hisgrid|qsoprogress(0-6)|nfqso|hhmmss[|depth[|mode]]  mode: ft8 ft4 msk144 jt65b q65a q65b q65c q65a30
+// environment: FREQ=dial frequency in Hz (drift recovery from 144 MHz), DRIFT=0 drift recovery off
 // out.txt lines: "== wav" then "  time|snr|dt|df|message|type|qual|freq"
 #include <QCoreApplication>
 #include <QEventLoop>
@@ -18,16 +19,36 @@ extern double g_nnx_syncmin;
 extern double g_nnx_qmin;
 #endif
 
+// 16 bit PCM WAV, any chunk layout (LIST and other chunks before "data" are skipped).
 static bool read_wav(const QString &fn, std::vector<int> &out)
 {
     QFile f(fn);
     if (!f.open(QIODevice::ReadOnly)) return false;
     QByteArray b = f.readAll();
-    if (b.size() < 44) return false;
-    const qint16 *p = (const qint16*)(b.constData() + 44);
-    int n = (b.size() - 44)/2;
+    if (b.size() < 44 || b.mid(0, 4) != "RIFF" || b.mid(8, 4) != "WAVE") return false;
+    int pos = 12, data_at = -1, data_len = 0, bits = 16, chans = 1;
+    while (pos + 8 <= b.size())
+    {
+        const QByteArray id = b.mid(pos, 4);
+        const quint32 len = (quint8)b[pos+4] | ((quint8)b[pos+5] << 8) | ((quint8)b[pos+6] << 16) | ((quint32)(quint8)b[pos+7] << 24);
+        if (id == "fmt " && pos + 24 <= b.size())
+        {
+            chans = (quint8)b[pos+10] | ((quint8)b[pos+11] << 8);
+            bits = (quint8)b[pos+22] | ((quint8)b[pos+23] << 8);
+        }
+        if (id == "data")
+        {
+            data_at = pos + 8;
+            data_len = (int)qMin<qint64>(len, b.size() - data_at);
+            break;
+        }
+        pos += 8 + (int)len + (len & 1);
+    }
+    if (data_at < 0 || bits != 16 || chans < 1) return false;
+    const qint16 *p = (const qint16*)(b.constData() + data_at);
+    const int n = data_len/2/chans;
     out.assign(n, 0);
-    for (int i = 0; i < n; ++i) out[i] = (int)p[i]*256;
+    for (int i = 0; i < n; ++i) out[i] = (int)p[i*chans]*256;
     return true;
 }
 int main(int argc, char **argv)
@@ -47,6 +68,8 @@ int main(int argc, char **argv)
     dm->DeepSearchChanged(true);
     dm->AvgDecodeChanged(getenv("AVG") && atoi(getenv("AVG")));
     dm->SetThrLevel(1);
+    if (getenv("FREQ")) dm->SetFreqGlobal(QString(getenv("FREQ")));
+    if (getenv("DRIFT")) dm->SetDriftRecovery(atoi(getenv("DRIFT")) != 0);
     if (argc > 3) { QFile fd(argv[3]); if (fd.open(QIODevice::ReadOnly)) dm->Set65DeepSearchDb(QString(fd.readAll()).split("\n", QString::SkipEmptyParts)); }
     QString mode_prev;
     const bool three = getenv("THREESTAGE") && atoi(getenv("THREESTAGE"));
@@ -70,6 +93,8 @@ int main(int argc, char **argv)
         {
             int id = 11, per = 15;
             if (mode == "jt65b") { id = 8; per = 60; }
+            else if (mode == "ft4") { id = 13; per = 7; }
+            else if (mode == "msk144") { id = 0; per = 30; }
             else if (mode == "q65a") { id = 14; per = 60; }
             else if (mode == "q65b") { id = 15; per = 60; }
             else if (mode == "q65c") { id = 16; per = 60; }

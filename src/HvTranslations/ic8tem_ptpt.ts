@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>Marcar descodificações suspeitas (rede neuronal)</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>Recuperação de deriva FT8 e FT4 (desde 144 MHz, método MadModem)</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>Relógio, cópias do log, ficheiros WAV e rotor</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>Verificar o relógio (NTP) ao iniciar e a cada hora</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>Verificar o relógio agora</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>Cópia diária do log (últimos 14 dias)</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>Apagar os ficheiros WAV de RX com mais de</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>Nunca (manter todos)</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 dias</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor da antena (PstRotator)</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>Exportar as definições para um ficheiro</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>Importar as definições de um ficheiro</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Relógio</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>Relógio deste PC comparado com um servidor NTP (clique para verificar agora)</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>O relógio deste PC está adiantado</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>O relógio deste PC está atrasado</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8, FT4, MSK144 e Q65 precisam do relógio certo a menos de meio segundo: sincronize o relógio do PC.</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>sem NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>Nenhum servidor NTP respondeu (porta UDP 123 fechada?).</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>Mediana do DT das últimas descodificações</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>Clique para verificar agora</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>Definições do MSHV</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>As definições não foram guardadas</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>ficheiros de definições guardados em</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>O log não está neste ficheiro: copie a pasta log ou exporte o log em ADIF.</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>As definições não foram importadas</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>ficheiros de definições lidos de</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>Serão usadas no próximo arranque do MSHV; as definições atuais ficam numa pasta de cópia.</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>Feche o MSHV e inicie-o de novo.</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>Definições importadas de</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>As definições anteriores estão em</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>O MSHV fechou inesperadamente da última vez que foi usado.</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>Foi guardado um relatório em:</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Pode enviá-lo a IC8TEM com algumas palavras sobre o que estava a fazer.</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>Abrir a pasta</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>Registo automático não repetido: o mesmo indicativo, banda e modo já está no log dos últimos 10 minutos</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>RODAR</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>Rodar a antena com o PstRotator</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>Sem azimute: introduza o locator do DX.</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>Último enviado</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor da antena (PstRotator)</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>O MSHV envia o azimute ao PstRotator por UDP. No PstRotator ative o mesmo protocolo: N1MM+ (Communication &gt; N1MM+ Rotor, porta 12040) ou UDP Control (porta 12000).</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>Usar o rotor</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>Opcional (protocolo N1MM+)</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>Azimute do DX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>Ponto quente de meteor scatter</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>Rodar ao transmitir para um DX novo</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocolo</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>Endereço do PstRotator</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>Porta UDP</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>Nome do rotor</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>Rodar para</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>Desvio adicional</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>Anfitrião desconhecido</translation>
     </message>
 </context>
 <context>

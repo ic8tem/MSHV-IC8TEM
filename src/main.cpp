@@ -14,6 +14,8 @@
 #include <QSplashScreen>
 #include "main_ms.h"
 #include "config.h"
+#include "mshv_ic8tem_path.h"//IC8TEM data folder
+#include "ic8tem_crash.h"//IC8TEM v41 crash report
 #if defined HAVE_HAMLIB
 #include <QCoreApplication>
 #include <QLibrary>
@@ -91,6 +93,11 @@ int main(int argc, char ** argv)
 #endif
     //QApplication::setDesktopSettingsAware(false); remove desktop settings
     QApplication app(argc,argv);
+    {//IC8TEM v41: crash report, and the settings imported in the last session (before they are read)
+        const QString ic8_path = MshvAppPath();
+        Ic8temCrash::Install(ic8_path,QString(MSHV_IC8TEM_VERSION));
+        Ic8temTools::ApplyStagedImport(ic8_path);
+    }
     /* no used just test
     ExceptionCatchingApplication app(argc, argv);
     try

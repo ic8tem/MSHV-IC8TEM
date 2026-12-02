@@ -11,6 +11,7 @@
 #include "mshv_app_path.h"
 #include "mshv_txtrace.h"
 #include "mshv_ic8tem_path.h"//MSHV-IC8TEM data folder
+#include "ic8tem_station_tools.h"//IC8TEM v41 clock, log copies, WAV files, settings file, crash notice
 #include "HvUpdate/mshv_updater.h"//MSHV-IC8TEM automatic updates
 #include "HvPowerSwr/hvpowerswrw.h"//MSHV-IC8TEM Power & SWR
 #include "HvDecoderMs/nn_ic8tem.h"//IC8TEM v38 neural networks
@@ -525,6 +526,38 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
 #if defined _WIN32_
     Option_m->addAction(SyncTime_m);
 #endif
+    QMenu *Station_m = new QMenu(tr("Clock, Log Copies, WAV Files And Rotator"));//IC8TEM v41
+    Station_m->setIcon(QPixmap(":pic/smenu.png"));
+    Option_m->addMenu(Station_m);
+    ac_clock_chk = new QAction(tr("Check The Clock (NTP) At Start And Every Hour"),this);
+    ac_clock_chk->setCheckable(true);
+    ac_clock_chk->setChecked(true);
+    Station_m->addAction(ac_clock_chk);
+    QAction *ac_clock_now = new QAction(tr("Check The Clock Now"),this);
+    Station_m->addAction(ac_clock_now);
+    connect(ac_clock_now, &QAction::triggered, this, [this](){ ClockCheckNow(); });
+    Station_m->addSeparator();
+    ac_log_daily = new QAction(tr("Daily Copy Of The Log (Last 14 Days)"),this);
+    ac_log_daily->setCheckable(true);
+    ac_log_daily->setChecked(true);
+    Station_m->addAction(ac_log_daily);
+    QMenu *WavKeep_m = new QMenu(tr("Delete The RX WAV Files Older Than"));
+    QActionGroup *ag_wav = new QActionGroup(this);
+    const int wav_days_m[5] = {0,30,14,7,3};
+    for (int i = 0; i < 5; ++i)
+    {
+        ac_wav_keep[i] = new QAction(i == 0 ? tr("Never (Keep Them All)") : tr("%1 Days").arg(wav_days_m[i]),this);
+        ac_wav_keep[i]->setCheckable(true);
+        ag_wav->addAction(ac_wav_keep[i]);
+        WavKeep_m->addAction(ac_wav_keep[i]);
+        connect(ac_wav_keep[i], &QAction::triggered, this, [this](){ StationHousekeeping(true); });
+    }
+    ac_wav_keep[0]->setChecked(true);
+    Station_m->addMenu(WavKeep_m);
+    Station_m->addSeparator();
+    QAction *ac_rotator = new QAction(tr("Antenna Rotator (PstRotator)"),this);
+    Station_m->addAction(ac_rotator);
+    connect(ac_rotator, &QAction::triggered, this, [this](){ THvTxW->RotatorSettings(); });
 
     //Option_m->addSeparator();
     QMenu *Dlf_m = new QMenu(tr("Decode Lists Options"));
@@ -968,6 +1001,14 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     QAction *SetDb = new QAction(QPixmap(":pic/setdb.png"),tr("Overwrite Locator Database"),this);
     File_m->addAction(SetDb);
     connect(SetDb, SIGNAL(triggered()), THvTxW, SLOT(SetNewDb()));
+    File_m->addSeparator();//IC8TEM v41 settings file
+    QAction *ac_exp_set = new QAction(tr("Export Settings To A File"),this);
+    QAction *ac_imp_set = new QAction(tr("Import Settings From A File"),this);
+    File_m->addAction(ac_exp_set);
+    File_m->addAction(ac_imp_set);
+    connect(ac_exp_set, &QAction::triggered, this, [this](){ ExportSettingsFile(); });
+    connect(ac_imp_set, &QAction::triggered, this, [this](){ ImportSettingsFile(); });
+    File_m->addSeparator();
 
     File_m->addAction(QPixmap(":pic/exit.png"),ShKey[lid][3][1], this, SLOT(close()),QKeySequence(tr(ShKey[lid][3][0],ShKey[lid][3][1])));
 
@@ -1388,6 +1429,11 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     ac_nn_susp->setChecked(true);
     Decode_m->addAction(ac_nn_susp);
     connect(ac_nn_susp, &QAction::toggled, [](bool f){ NnSetMarkSuspicious(f); });
+    ac_ft_drift = new QAction(tr("FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)"),this);//IC8TEM v41
+    ac_ft_drift->setCheckable(true);
+    ac_ft_drift->setChecked(true);
+    Decode_m->addAction(ac_ft_drift);
+    connect(ac_ft_drift, &QAction::toggled, TDecoderMs, &DecoderMs::SetDriftRecovery);
 
     for (int i = 0; i < 3; ++i) connect(rb_dec_depth[i], SIGNAL(toggled(bool)), this, SLOT(DecodeDeept(bool)));
     rb_dec_depth[0]->setChecked(true);//fast dec=0
@@ -1454,6 +1500,13 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     H_l->addWidget(pb_flex_panel);
     H_l->setAlignment(pb_flex_panel,Qt::AlignRight | Qt::AlignHCenter);*/  
          
+    tb_clock = new QToolButton();//IC8TEM v41 clock check
+    tb_clock->setAutoRaise(true);
+    tb_clock->setText(tr("Clock")+": ...");
+    tb_clock->setToolTip(tr("Clock of this PC compared with an NTP server (click to check now)"));
+    connect(tb_clock, &QToolButton::clicked, this, [this](){ ClockCheckNow(); });
+    H_l->addWidget(tb_clock);
+    H_l->setAlignment(tb_clock,Qt::AlignRight | Qt::AlignHCenter);
     H_l->addWidget(TCpuWudget);    
     H_l->setAlignment(TCpuWudget,Qt::AlignRight | Qt::AlignHCenter);
     //H_l->setAlignment(TPicW,Qt::AlignHCenter);
@@ -1926,6 +1979,46 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     f_decoder_busy = false;
     f_tx_busy = false;
     f_de_active = false;//special flag not same as f_decoder_busy
+
+    //IC8TEM v41: clock check, daily copy of the log, old RX WAV files, notices of the last session
+    clock_ok_ = false;
+    clock_off_ = 0.0;
+    clock_rtt_ = 0;
+    clock_warned_ = false;
+    clock_ = new Ic8temTools::ClockCheck();
+    clock_->done = [this](bool ok, double off, const QString &srv, int rtt)
+    {
+        clock_when_ = QDateTime::currentDateTimeUtc();
+        clock_ok_ = ok;
+        if (ok)
+        {
+            clock_off_ = off;
+            clock_srv_ = srv;
+            clock_rtt_ = rtt;
+            Ic8temTools::Note(QString("clock check %1 s (%2)").arg(-off,0,'f',3).arg(srv));
+        }
+        ClockShow();
+    };
+    connect(TDecoderMs, &DecoderMs::EmitDecodetText, this, [this](QStringList l, bool, bool)
+    {
+        if ((s_mode != 11 && s_mode != 13) || l.count() < 5) return;
+        bool ok = false;
+        const double dt = l.at(2).toDouble(&ok);
+        if (!ok || fabs(dt) > 5.0) return;
+        dt_hist_ << dt;
+        while (dt_hist_.count() > 60) dt_hist_.removeFirst();
+        if ((dt_hist_.count() % 5) == 0) ClockShow();
+    });
+    QTimer *tm_clock = new QTimer(this);
+    connect(tm_clock, &QTimer::timeout, this, [this](){ if (ac_clock_chk->isChecked()) ClockCheckNow(); });
+    tm_clock->start(3600*1000);
+    QTimer *tm_house = new QTimer(this);
+    connect(tm_house, &QTimer::timeout, this, [this](){ StationHousekeeping(true); });
+    tm_house->start(6*3600*1000);
+    if (ac_log_daily->isChecked()) Ic8temTools::DailyLogCopy(App_Path);
+    QTimer::singleShot(8000, this, [this](){ if (ac_clock_chk->isChecked()) ClockCheckNow(); else ClockShow(); });
+    QTimer::singleShot(60000, this, [this](){ StationHousekeeping(true); });
+    QTimer::singleShot(4000, this, [this](){ NoticeAtStart(); });
     //qDebug()<<"W_MAIN START";
 }
 Main_Ms::~Main_Ms()
@@ -2950,6 +3043,8 @@ void Main_Ms::SetRigTxRx(bool f)
 #endif
 	if (f_tx_busy == f) return;//2.76.7 Protection MAC and PC from bad Machine Clock
     f_tx_busy = f;//2.47  //if (f_tx_busy == f) return;
+    Ic8temTools::Note(f ? "TX on" : "TX off");//IC8TEM v41
+    if (f) THvTxW->RotatorAutoTurn();//IC8TEM v41 antenna rotator: new DX
     if (THvPowerSwrW) THvPowerSwrW->SetTx(f);//IC8TEM Power & SWR
     THvTxW->PskHeard()->NoteTx(f);//IC8TEM v32 PSKReporter is asked while transmitting
     THvRigControl->SetPtt(f,0);//id 0=All 1=p1 2=p2
@@ -3948,6 +4043,7 @@ void Main_Ms::RbThrSetEnabled(bool f)
 void Main_Ms::ModeChanged(bool fg)
 {
     if (!fg) return; //qDebug()<<"Mode"<<fg;
+    Ic8temTools::Note("mode changed");//IC8TEM v41
     if (THvPowerSwrW)//IC8TEM Power & SWR
     {
         for (int i = 0; i < COUNT_MODE; ++i)
@@ -4467,7 +4563,7 @@ void Main_Ms::SetQActionCb(QString s, bool idp, QAction *ac)//idp priority of pr
 }
 void Main_Ms::Read_Settings(QString path)
 {
-    const int c_st_id = 117;//dopalva se tuk v kraia  IC8TEM 111=def_msk_nb_zap 112=def_dl_colw 113=def_nodec_lines 114=def_auto_restart_tx 115=def_q65_pileup_w 116=def_nn_susp
+    const int c_st_id = 121;//dopalva se tuk v kraia  IC8TEM 111=def_msk_nb_zap 112=def_dl_colw 113=def_nodec_lines 114=def_auto_restart_tx 115=def_q65_pileup_w 116=def_nn_susp 117=def_ft_drift 118=def_clock_chk 119=def_wav_keep 120=def_log_daily
     const QString st_id[c_st_id]=
         {
             "default_w","default_h","default_device_alsa","default_bitpersample","default_card_latency",
@@ -4494,7 +4590,7 @@ void Main_Ms::Read_Settings(QString path)
             "def_auto_clr_avg_afdec","def_dec_aft_eme_delay","def_max_drift","def_use_queue_cont","def_filter_list6",
             "use_aseq_max_dist","def_mod_bt_sw","def_show_lcols","vd_bw_lines_draw","def_band_bt_sw",
             "def_show_hide_wf_tx","def_var_dec_parr","def_msk_width_col","def_msk_nb_zap","def_dl_colw","def_nodec_lines","def_auto_restart_tx",
-            "def_q65_pileup_w","def_nn_susp"
+            "def_q65_pileup_w","def_nn_susp","def_ft_drift","def_clock_chk","def_wav_keep","def_log_daily"
         };
 
     QString st_res[c_st_id];
@@ -4973,6 +5069,15 @@ void Main_Ms::Read_Settings(QString path)
     SetQActionCb(st_res[114], true, ac_auto_restart_tx);//IC8TEM v28 def false
     if (!st_res[115].isEmpty()) TQ65PileupW->SetPosXYWH(st_res[115]);//IC8TEM v34 Q65 Pileup callers window
     SetQActionCb(st_res[116], false, ac_nn_susp);//IC8TEM v38 def true
+    SetQActionCb(st_res[117], false, ac_ft_drift);//IC8TEM v41 def true
+    TDecoderMs->SetDriftRecovery(ac_ft_drift->isChecked());
+    SetQActionCb(st_res[118], false, ac_clock_chk);//IC8TEM v41 def true
+    if (!st_res[119].isEmpty())//IC8TEM v41 days, 0 = never
+    {
+        const int wav_days[5] = {0,30,14,7,3};
+        for (int i = 0; i < 5; ++i) if (st_res[119].toInt() == wav_days[i]) ac_wav_keep[i]->setChecked(true);
+    }
+    SetQActionCb(st_res[120], false, ac_log_daily);//IC8TEM v41 def true
     ActivityIdChanged(THvTxW->GetActivityId());//IC8TEM v34 Q65 Pileup menu and decoder
 
     THvTxW->SetBlockEmitFreqToRig(false);
@@ -5205,6 +5310,10 @@ void Main_Ms::Save_Settings(QString path)
     out << "def_auto_restart_tx=" << QString("%1").arg(ac_auto_restart_tx->isChecked()) << "\n";//IC8TEM v28
     if (TQ65PileupW) out << "def_q65_pileup_w=" << TQ65PileupW->GetPosXYWH() << "\n";//IC8TEM v34
     out << "def_nn_susp=" << QString("%1").arg(ac_nn_susp->isChecked()) << "\n";//IC8TEM v38
+    out << "def_ft_drift=" << QString("%1").arg(ac_ft_drift->isChecked()) << "\n";//IC8TEM v41
+    out << "def_clock_chk=" << QString("%1").arg(ac_clock_chk->isChecked()) << "\n";//IC8TEM v41
+    out << "def_wav_keep=" << QString("%1").arg(WavKeepDays()) << "\n";//IC8TEM v41
+    out << "def_log_daily=" << QString("%1").arg(ac_log_daily->isChecked()) << "\n";//IC8TEM v41
 
     out.flush();
     //IC8TEM V1 (idea of VU2CPL): an older or newer MSHV-IC8TEM does not lose the options it does not know
@@ -5308,6 +5417,7 @@ void Main_Ms::Open()
 }
 void Main_Ms::FileOpen(QString fileName)
 {
+    Ic8temTools::Note("open "+QFileInfo(fileName).fileName());//IC8TEM v41
     if (fileName.isEmpty()) return;
     QString path_rem_space = fileName.replace("%20", " ").toUtf8();//qt4.4.0 zaradi " i kirilica
     QFileInfo fi(path_rem_space);
@@ -5796,4 +5906,120 @@ void Main_Ms::UpdateTxBar()
     l_tx_text->setStyleSheet(QString("QLabel{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
                                      "stop:0 %1,stop:%2 %1,stop:%3 %4,stop:1 %4);}")
                              .arg(fill).arg(p,0,'f',4).arg(p2,0,'f',4).arg(rest));
+}
+
+//IC8TEM v41: clock check, daily copy of the log, old RX WAV files, settings file
+void Main_Ms::ClockCheckNow()
+{
+    if (!clock_->Busy())
+    {
+        tb_clock->setText(tr("Clock")+": ...");
+        clock_->Start(this);
+    }
+}
+void Main_Ms::ClockShow()
+{
+    QString dt_txt;
+    const bool has_dt = dt_hist_.count() >= 8;
+    if (has_dt)
+    {
+        QList<double> v = dt_hist_;
+        std::sort(v.begin(), v.end());
+        const double med = v.at(v.count()/2);
+        dt_txt = QString("DT %1%2").arg(med >= 0.0 ? "+" : "").arg(med,0,'f',1);
+    }
+    QString txt, col, tip;
+    if (clock_ok_)
+    {
+        const double err = -clock_off_;//PC time minus the real time
+        const double a = fabs(err);
+        txt = tr("Clock")+QString(" %1%2 s").arg(err >= 0.0 ? "+" : "").arg(err,0,'f',2);
+        col = (a <= 0.2) ? "rgb(0,170,0)" : (a <= 0.5) ? "rgb(230,140,0)" : "rgb(230,0,0)";
+        if (err >= 0.0) tip = tr("The clock of this PC is ahead by")+QString(" %1 s").arg(a,0,'f',2);
+        else tip = tr("The clock of this PC is behind by")+QString(" %1 s").arg(a,0,'f',2);
+        tip += "\n"+tr("Server")+": "+clock_srv_+QString(" (%1 ms)").arg(clock_rtt_)+", "+clock_when_.toString("HH:mm")+" UTC";
+        if (a > 0.5 && !clock_warned_)
+        {
+            clock_warned_ = true;
+            QMessageBox *mb = new QMessageBox(QMessageBox::Warning, "MSHV",
+                                              tip+"\n\n"+tr("FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC."),
+                                              QMessageBox::Close, this);
+            mb->setAttribute(Qt::WA_DeleteOnClose);
+            mb->setModal(false);
+            mb->show();
+        }
+    }
+    else if (clock_when_.isValid())
+    {
+        txt = tr("Clock")+": "+tr("no NTP");
+        col = "palette(text)";
+        tip = tr("No NTP server answered (UDP port 123 closed?).");
+    }
+    else
+    {
+        txt = tr("Clock")+": ...";
+        col = "palette(text)";
+        tip = tr("Clock of this PC compared with an NTP server (click to check now)");
+    }
+    if (has_dt)
+    {
+        if (!clock_ok_) txt += ", "+dt_txt;
+        tip += "\n"+tr("Median DT of the last decodes")+": "+dt_txt.mid(3)+" s ("+QString::number(dt_hist_.count())+")";
+    }
+    tb_clock->setText(txt);
+    tb_clock->setStyleSheet("QToolButton{color:"+col+";}");
+    tb_clock->setToolTip(tip+"\n"+tr("Click to check now"));
+}
+int Main_Ms::WavKeepDays()
+{
+    const int wav_days[5] = {0,30,14,7,3};
+    for (int i = 0; i < 5; ++i) if (ac_wav_keep[i]->isChecked()) return wav_days[i];
+    return 0;
+}
+void Main_Ms::StationHousekeeping(bool wav)
+{
+    if (ac_log_daily->isChecked()) Ic8temTools::DailyLogCopy(App_Path);
+    if (wav && WavKeepDays() > 0) Ic8temTools::CleanOldWavs(App_Path+"/RxWavs", WavKeepDays());
+}
+void Main_Ms::ExportSettingsFile()
+{
+    SaveSettings();//what is shown now
+    const QString def = QDir::homePath()+"/MSHV-IC8TEM-settings-"+QDateTime::currentDateTime().toString("yyyyMMdd")+".mshvset";
+    const QString fn = QFileDialog::getSaveFileName(this, tr("Export Settings To A File"), def, tr("MSHV settings")+" (*.mshvset)");
+    if (fn.isEmpty()) return;
+    int n = 0;
+    QString err;
+    if (!Ic8temTools::ExportSettings(App_Path, fn, QString(MSHV_IC8TEM_VERSION), n, err))
+    {
+        QMessageBox::critical(this, "MSHV", tr("The settings were not saved")+":\n"+err, QMessageBox::Close);
+        return;
+    }
+    QMessageBox::information(this, "MSHV", QString::number(n)+" "+tr("settings files saved in")+":\n"+QDir::toNativeSeparators(fn)+"\n\n"+
+                             tr("The log is not in this file: copy the log folder or export the log in ADIF."), QMessageBox::Close);
+}
+void Main_Ms::ImportSettingsFile()
+{
+    const QString fn = QFileDialog::getOpenFileName(this, tr("Import Settings From A File"), QDir::homePath(), tr("MSHV settings")+" (*.mshvset)");
+    if (fn.isEmpty()) return;
+    QString ver, err;
+    QDateTime made;
+    int n = 0;
+    if (!Ic8temTools::StageImport(App_Path, fn, ver, made, n, err))
+    {
+        QMessageBox::critical(this, "MSHV", tr("The settings were not imported")+":\n"+err, QMessageBox::Close);
+        return;
+    }
+    QMessageBox::information(this, "MSHV", QString::number(n)+" "+tr("settings files read from")+" "+ver+" ("+made.toString("yyyy-MM-dd HH:mm")+" UTC).\n\n"+
+                             tr("They will be used at the next start of MSHV; the present settings will be kept in a backup folder.")+"\n\n"+
+                             tr("Close MSHV and start it again."), QMessageBox::Close);
+}
+void Main_Ms::NoticeAtStart()
+{
+    Ic8temTools::NoticePreviousCrash(this, App_Path);
+    const QString rep = Ic8temTools::ImportReport();
+    if (rep.isEmpty()) return;
+    Ic8temTools::ImportReport().clear();
+    const QStringList l = rep.split("\n");
+    QMessageBox::information(this, "MSHV", tr("Settings imported from")+":\n"+QDir::toNativeSeparators(l.value(0))+"\n\n"+
+                             tr("The previous settings are in")+":\n"+QDir::toNativeSeparators(l.value(1)), QMessageBox::Close);
 }

@@ -31,6 +31,14 @@ Modified version of **MSHV 2.76.7** by Hrisimir Hristov, LZ2HV, with additions b
 | Automatic log | The same call, band and mode within 10 minutes is not logged again automatically (ADD TO LOG says *ALREADY IN LOG*). |
 | TCI and network radios | Reconnection every 5 s when the link drops or the SDR program starts later; TCI audio no longer off after a drop; warning when no TCI audio arrives. |
 | Common base | Exact version in the title, settings of other versions kept, update check retried after 1 hour without taking the keyboard, Simplified UDP status and Reconnect on every system, UDP errors on the status line, mouse wheel only after a click in the option windows (ideas of VU2CPL). |
+| FT8/FT4 drift recovery | Decode → **FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)** (on by default, from 144 MHz): when the DX (or, with no DX call, any station within 35 Hz of the RX frequency) is not decoded, its sync tones are searched along drifting lines (up to ±2 Hz/s), the audio is corrected for the best lines and decoded again by the normal decoder (LDPC + CRC). A decode found this way has **d** in the AP column. Method of **IZ6NNH** (MadModem). |
+| Clock check | Options → **Clock, Log Copies, WAV Files And Rotator**: the PC clock is compared with an NTP server at start and every hour; the result is next to the CPU meter (green within 0.2 s, orange within 0.5 s, red beyond, with a warning once); with no NTP answer the median DT of the last FT8/FT4 decodes is shown. Click it to check now. |
+| Log safety | The full save of the log goes to a temporary file that replaces the log only when complete; a **daily copy** of the log (`log/daily/yyyy-MM-dd`, last 14 days) besides the manual backup. |
+| RX WAV files | Options → Clock, Log Copies, WAV Files And Rotator → **Delete The RX WAV Files Older Than** never (default), 30, 14, 7 or 3 days. |
+| Antenna rotator | Options → Clock, Log Copies, WAV Files And Rotator → **Antenna Rotator (PstRotator)**: **TURN** button next to the azimuth sends the azimuth of the DX (or of the meteor scatter hot spot, plus an offset) to **PstRotator** by UDP, protocol N1MM+ (port 12040) or PstRotator UDP Control (port 12000); optionally when transmitting to a new DX. |
+| Crash report | If MSHV closes because of a crash, a report (Windows: also a minidump) with the version and the last operations is written in `CrashReports`; at the next start MSHV says where it is. |
+| Settings file | File → **Export Settings To A File** / **Import Settings From A File** (`.mshvset`, for a new PC or another installation); the import is used at the next start, the previous settings are kept in `settings_backup_<time>`. |
+| Decoder regression | Every build decodes the recordings of [MadModem-test-recordings](https://gh.hhj520.top/ic8tem/MadModem-test-recordings) (FT8/FT4 40 m, FT8 pile-up, MSK144); fewer decodes than `tools/regression/baseline.txt` stop the release. |
 | Fix | `astro()` used a non-initialized local array for the DX Doppler (`xdop[2]`); now `static`. |
 
 Documentation (Italian): **[Wiki](../../wiki)** — the pages are also in the [wiki/](wiki/) folder.
@@ -84,6 +92,9 @@ MSHV is free software released under the **GNU General Public License v3** (see 
 | Online locator lookup | G7VRD public APIs — <https://g7vrd.co.uk/public-apis> | free hobby service (beta) | asked only when no other source has the locator; answers kept 30 days |
 | "Calls that heard me" (underline of the stations that received you) | idea from WsjtxUtils.Searchlight — KC3PIB — <https://github.com/KC3PIB/WsjtxUtils.Searchlight> | MIT | idea only; the C++ code in `src/HvTxW/hvpskheard.*` is new |
 | Reception reports for "Calls that heard me" | PSKReporter — Philip Gladstone, N1DQ — <https://pskreporter.info> | free service | asked at run time (`retrieve.pskreporter.info`), at most every 5 minutes and only while transmitting |
+| FT8/FT4 drift recovery: search of the sync tones along drifting lines, quadratic phase correction, thresholds, tracking of the DX | MadModem — Lucian-Ioan Papadopol, IZ6NNH — <https://github.com/l-papadopol/MM> (`modems/ft8/Ft8RxDecoder.cpp`, `recoverDriftingSignal`) | GPLv3 | method written again for the MSHV decoders (`src/HvDecoderMs/hvftdrift_ic8tem.h`) |
+| Test recordings of the decoder regression | Costantino Cerrotta, IC8TEM — <https://gh.hhj520.top/ic8tem/MadModem-test-recordings> | free use | downloaded by the build |
+| Rotator control protocols | PstRotator — Codrut Buda, YO3DMU — <https://www.qsl.net/yo3dmu/> (UDP Control); N1MM Logger+ rotor packets — <https://n1mmwp.hamdocs.com> | protocol references | UDP packets sent to PstRotator |
 | Windows installer | Inno Setup — Jordan Russell and Martijn Laan | Inno Setup License | build tool |
 | AppImage | linuxdeploy and Qt plugin — <https://github.com/linuxdeploy> | MIT | build tool |
 

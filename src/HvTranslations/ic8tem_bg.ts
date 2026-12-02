@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>Отбелязване на съмнителни декодирания (невронна мрежа)</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>Възстановяване на дрейф FT8 и FT4 (от 144 MHz, метод MadModem)</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>Часовник, копия на дневника, WAV файлове и ротор</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>Проверка на часовника (NTP) при старт и всеки час</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>Провери часовника сега</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>Дневно копие на дневника (последните 14 дни)</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>Изтрий RX WAV файловете по-стари от</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>Никога (запази всички)</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 дни</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Ротор на антената (PstRotator)</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>Експорт на настройките във файл</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>Импорт на настройките от файл</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Часовник</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>Часовникът на този компютър спрямо NTP сървър (щракнете за проверка сега)</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>Часовникът на този компютър избързва с</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>Часовникът на този компютър изостава с</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Сървър</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8, FT4, MSK144 и Q65 изискват точен часовник до половин секунда: синхронизирайте часовника на компютъра.</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>няма NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>Нито един NTP сървър не отговори (затворен UDP порт 123?).</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>Медиана на DT на последните декодирания</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>Щракнете за проверка сега</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>Настройки на MSHV</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>Настройките не бяха записани</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>файла с настройки записани в</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>Дневникът не е в този файл: копирайте папката log или експортирайте дневника в ADIF.</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>Настройките не бяха импортирани</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>файла с настройки прочетени от</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>Те ще се използват при следващото стартиране на MSHV; сегашните настройки ще се запазят в резервна папка.</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>Затворете MSHV и го стартирайте отново.</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>Настройките са импортирани от</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>Предишните настройки са в</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>MSHV се затвори неочаквано при последното използване.</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>Беше записан доклад в:</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Можете да го изпратите на IC8TEM с няколко думи какво правехте.</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>Отвори папката</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>Автоматичното записване не се повтаря: същият позивен, обхват и вид работа вече са в лога от последните 10 минути</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>ЗАВЪРТИ</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>Завърти антената с PstRotator</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>Няма азимут: въведете локатора на DX.</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>Последно изпратено</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Ротор на антената (PstRotator)</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>MSHV изпраща азимута към PstRotator по UDP. В PstRotator включете същия протокол: N1MM+ (Communication &gt; N1MM+ Rotor, порт 12040) или UDP Control (порт 12000).</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>Използвай ротора</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>По избор (протокол N1MM+)</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>Азимут на DX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>Гореща точка за meteor scatter</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>Завърти при предаване към нов DX</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Протокол</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>Адрес на PstRotator</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>UDP порт</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>Име на ротора</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>Завърти към</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>Допълнително отместване</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>Неизвестен хост</translation>
     </message>
 </context>
 <context>

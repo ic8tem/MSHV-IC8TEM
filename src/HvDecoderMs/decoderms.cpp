@@ -15,6 +15,7 @@
 
 
 #include <numeric>
+#include "hvftdrift_ic8tem.h"//IC8TEM drift recovery (shared state)
 using namespace std; // zaradi max(
 static const double DEC_SAMPLE_RATE_11025 = 11025.0;
 static const double DEC_SAMPLE_RATE_12000 = 12000.0;
@@ -409,6 +410,11 @@ void DecoderMs::SetQSOProgress(int i)
 void DecoderMs::SetFreqGlobal(QString s)//2.76.5
 {
 	DecFt8_0->SetFreqGlobal(s); //qDebug()<<s;
+    ic8tem_drift::SetDialHz(s.toLongLong());//IC8TEM drift recovery from 144 MHz
+}
+void DecoderMs::SetDriftRecovery(bool f)//IC8TEM FT8 and FT4, all the decoder threads
+{
+    ic8tem_drift::Enabled() = f;
 }
 void DecoderMs::SetMultiAnswerMod(bool f)
 {

@@ -204,6 +204,9 @@ public:
     {
         return le_his_call->getText();
     };
+    void RotatorSettings();//IC8TEM v41 antenna rotator (PstRotator)
+    void RotatorTurn(bool manual);
+    void RotatorAutoTurn();
     int GetActivityId()//IC8TEM v34 activity of the Macros window (14 = Q65 Pileup)
     {
         return s_cont_id;
@@ -635,6 +638,8 @@ private:
     HvInLe *LeHisLoc;
     QLabel *l_dist;
     QLabel *l_beam;
+    class Ic8temRotator *rotator_;//IC8TEM v41
+    QPushButton *pb_rot;
     QLabel *l_el;
     QLabel *l_haz;
     QLabel *l_loc_from_db;

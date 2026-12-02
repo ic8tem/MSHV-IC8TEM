@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>Marca les descodificacions sospitoses (xarxa neuronal)</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>Recuperació de deriva FT8 i FT4 (des de 144 MHz, mètode MadModem)</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>Rellotge, còpies del registre, fitxers WAV i rotor</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>Comprova el rellotge (NTP) en iniciar i cada hora</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>Comprova el rellotge ara</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>Còpia diària del registre (últims 14 dies)</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>Esborra els fitxers WAV de RX de més de</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>Mai (conservar-los tots)</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 dies</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor d'antena (PstRotator)</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>Exporta els ajustos a un fitxer</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>Importa els ajustos d'un fitxer</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Rellotge</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>Rellotge d'aquest PC comparat amb un servidor NTP (clic per comprovar ara)</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>El rellotge d'aquest PC va avançat</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>El rellotge d'aquest PC va endarrerit</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8, FT4, MSK144 i Q65 necessiten el rellotge exacte a menys de mig segon: sincronitzeu el rellotge del PC.</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>sense NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>Cap servidor NTP no ha respost (port UDP 123 tancat?).</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>Mediana de DT de les darreres descodificacions</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>Feu clic per comprovar ara</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>Ajustos de MSHV</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>No s'han desat els ajustos</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>fitxers d'ajustos desats a</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>El registre no és en aquest fitxer: copieu la carpeta log o exporteu el registre en ADIF.</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>No s'han importat els ajustos</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>fitxers d'ajustos llegits de</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>S'usaran en el proper inici de MSHV; els ajustos actuals es desaran en una carpeta de còpia.</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>Tanqueu MSHV i torneu-lo a iniciar.</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>Ajustos importats de</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>Els ajustos anteriors són a</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>MSHV es va tancar inesperadament l'última vegada que es va fer servir.</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>S'ha desat un informe a:</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Podeu enviar-lo a IC8TEM amb unes paraules sobre què estàveu fent.</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>Obre la carpeta</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>Registre automàtic no repetit: el mateix indicatiu, banda i mode ja és al log dels darrers 10 minuts</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>GIRA</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>Gira l'antena amb PstRotator</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>Sense azimut: introduïu el locator del DX.</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>Últim enviat</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor d'antena (PstRotator)</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>MSHV envia l'azimut a PstRotator per UDP. A PstRotator activeu el mateix protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) o UDP Control (port 12000).</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>Fes servir el rotor</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>Opcional (protocol N1MM+)</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>Azimut del DX</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>Punt calent de meteor scatter</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>Gira en transmetre a un DX nou</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocol</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>Adreça de PstRotator</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>Port UDP</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>Nom del rotor</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>Gira cap a</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>Desplaçament addicional</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>Amfitrió desconegut</translation>
     </message>
 </context>
 <context>

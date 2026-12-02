@@ -3,6 +3,7 @@
  * May be used under the terms of the GNU General Public License (GPL)
  */
 #include "hvlogw.h"
+#include <QSaveFile>//IC8TEM v41
 #include "../../HvDecodeList/hvworked.h"//IC8TEM
 #include <QSet>
 #if defined _MACOS_
@@ -4142,15 +4143,24 @@ void HvLogW::SaveEDI(QString path,bool fappend)
     }
 
     QFile file(path);
+    QSaveFile sfile(path);//IC8TEM v41: a full rewrite goes to a temporary file that replaces the log only when complete
+    QIODevice *dev = &file;
     if (fappend)
     {
         if (!file.open(QIODevice::Append | QIODevice::Text))
+        {
+            fsave_busy = false;//IC8TEM v41 the next save can try again
             return;
+        }
     }
     else
     {
-        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+        if (!sfile.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            fsave_busy = false;
             return;
+        }
+        dev = &sfile;
     }
 
     QStringList out;
@@ -4254,13 +4264,25 @@ void HvLogW::SaveEDI(QString path,bool fappend)
         out<<"\n";
     }
     //out << "[END; LOG FILE " << APP_NAME << "]" << "\n";
-    QTextStream out_s(&file);
+    QTextStream out_s(dev);
     for (QStringList::iterator it =  out.begin(); it != out.end(); ++it)
     {
         QString sss = (*it);
         out_s<<sss;
     }
-    file.close();
+    out_s.flush();
+    if (fappend) file.close();
+    else if (!sfile.commit())//IC8TEM v41 the old log stays as it was if the program or the PC stops while writing
+    {
+        QFile filed(path);//the log could not be replaced (in use?): written in place as before
+        if (filed.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QTextStream out_d(&filed);
+            for (QStringList::iterator it =  out.begin(); it != out.end(); ++it) out_d<<(*it);
+            out_d.flush();
+            filed.close();
+        }
+    }
     fsave_busy = false;
     //qDebug()<<ppp.elapsed();
 }

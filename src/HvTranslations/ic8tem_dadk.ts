@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>Markér mistænkelige afkodninger (neuralt netværk)</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>FT8- og FT4-driftgendannelse (fra 144 MHz, MadModem-metoden)</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>Ur, kopier af loggen, WAV-filer og rotor</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>Kontrollér uret (NTP) ved start og hver time</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>Kontrollér uret nu</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>Daglig kopi af loggen (sidste 14 dage)</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>Slet RX WAV-filer ældre end</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>Aldrig (behold dem alle)</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 dage</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Antennerotor (PstRotator)</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>Eksportér indstillingerne til en fil</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>Importér indstillinger fra en fil</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Ur</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>Denne pc's ur sammenlignet med en NTP-server (klik for at kontrollere nu)</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>Denne pc's ur går for hurtigt med</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>Denne pc's ur går for langsomt med</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8, FT4, MSK144 og Q65 kræver uret korrekt inden for et halvt sekund: synkroniser pc'ens ur.</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>ingen NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>Ingen NTP-server svarede (UDP-port 123 lukket?).</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>Median-DT for de seneste afkodninger</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>Klik for at kontrollere nu</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>MSHV-indstillinger</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>Indstillingerne blev ikke gemt</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>indstillingsfiler gemt i</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>Loggen er ikke i denne fil: kopiér log-mappen eller eksportér loggen i ADIF.</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>Indstillingerne blev ikke importeret</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>indstillingsfiler læst fra</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>De bruges ved næste start af MSHV; de nuværende indstillinger gemmes i en backupmappe.</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>Luk MSHV og start det igen.</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>Indstillinger importeret fra</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>De tidligere indstillinger er i</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>MSHV lukkede uventet sidste gang, det blev brugt.</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>En rapport blev gemt i:</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Du kan sende den til IC8TEM med et par ord om, hvad du lavede.</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>Åbn mappen</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>Automatisk logning ikke gentaget: samme kaldesignal, bånd og mode er allerede i loggen fra de sidste 10 minutter</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>DREJ</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>Drej antennen med PstRotator</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>Ingen azimut: indtast DX'ens lokator.</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>Sidst sendt</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Antennerotor (PstRotator)</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>MSHV sender azimut til PstRotator via UDP. Aktivér samme protokol i PstRotator: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) eller UDP Control (port 12000).</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>Brug rotoren</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>Valgfrit (N1MM+-protokol)</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>DX'ens azimut</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>Meteor scatter hot spot</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>Drej ved sending til en ny DX</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>PstRotator-adresse</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>UDP-port</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>Rotornavn</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>Drej mod</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>Ekstra forskydning</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>Ukendt vært</translation>
     </message>
 </context>
 <context>

@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>标记可疑解码（神经网络）</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>FT8 和 FT4 漂移恢复（144 MHz 及以上，MadModem 方法）</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>时钟、日志副本、WAV 文件和转台</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>启动时及每小时检查时钟（NTP）</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>立即检查时钟</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>每日日志副本（最近 14 天）</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>删除早于以下时间的接收 WAV 文件</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>从不（全部保留）</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>天线转台（PstRotator）</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>将设置导出到文件</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>从文件导入设置</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>时钟</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>本机时钟与 NTP 服务器的比较（点击立即检查）</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>本机时钟快了</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>本机时钟慢了</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>服务器</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8、FT4、MSK144 和 Q65 要求时钟误差在半秒以内：请同步电脑时钟。</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>无 NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>没有 NTP 服务器响应（UDP 端口 123 被关闭？）。</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>最近解码的 DT 中位数</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>点击立即检查</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>MSHV 设置</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>设置未保存</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>个设置文件已保存到</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>此文件不包含日志：请复制 log 文件夹或将日志导出为 ADIF。</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>设置未导入</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>个设置文件读取自</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>它们将在下次启动 MSHV 时使用；当前设置将保存在备份文件夹中。</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>请关闭 MSHV 并重新启动。</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>设置导入自</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>之前的设置位于</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>MSHV 上次使用时意外关闭。</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>报告已保存到：</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>您可以将其发送给 IC8TEM，并简述当时的操作。</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>打开文件夹</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>未重复自动记录：相同的呼号、波段和模式在最近 10 分钟内已记录在日志中</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>转动</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>用 PstRotator 转动天线</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>没有方位角：请输入 DX 的网格定位。</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>最后发送</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>天线转台（PstRotator）</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>MSHV 通过 UDP 将方位角发送给 PstRotator。请在 PstRotator 中启用相同的协议：N1MM+（Communication &gt; N1MM+ Rotor，端口 12040）或 UDP Control（端口 12000）。</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>使用转台</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>可选（N1MM+ 协议）</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>DX 的方位角</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>流星散射热点</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>向新的 DX 发射时转动</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>协议</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>PstRotator 地址</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>UDP 端口</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>转台名称</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>转向</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>额外偏移</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>未知主机</translation>
     </message>
 </context>
 <context>

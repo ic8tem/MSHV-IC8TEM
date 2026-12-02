@@ -302,6 +302,146 @@
         <source>Mark Suspicious Decodes (Neural Network)</source>
         <translation>Marchează decodările suspecte (rețea neuronală)</translation>
     </message>
+    <message>
+        <source>FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)</source>
+        <translation>Recuperare drift FT8 și FT4 (de la 144 MHz, metoda MadModem)</translation>
+    </message>
+    <message>
+        <source>Clock, Log Copies, WAV Files And Rotator</source>
+        <translation>Ceas, copii ale jurnalului, fișiere WAV și rotor</translation>
+    </message>
+    <message>
+        <source>Check The Clock (NTP) At Start And Every Hour</source>
+        <translation>Verifică ceasul (NTP) la pornire și la fiecare oră</translation>
+    </message>
+    <message>
+        <source>Check The Clock Now</source>
+        <translation>Verifică ceasul acum</translation>
+    </message>
+    <message>
+        <source>Daily Copy Of The Log (Last 14 Days)</source>
+        <translation>Copie zilnică a jurnalului (ultimele 14 zile)</translation>
+    </message>
+    <message>
+        <source>Delete The RX WAV Files Older Than</source>
+        <translation>Șterge fișierele WAV RX mai vechi de</translation>
+    </message>
+    <message>
+        <source>Never (Keep Them All)</source>
+        <translation>Niciodată (păstrează-le pe toate)</translation>
+    </message>
+    <message>
+        <source>%1 Days</source>
+        <translation>%1 zile</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor antenă (PstRotator)</translation>
+    </message>
+    <message>
+        <source>Export Settings To A File</source>
+        <translation>Exportă setările într-un fișier</translation>
+    </message>
+    <message>
+        <source>Import Settings From A File</source>
+        <translation>Importă setările dintr-un fișier</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Ceas</translation>
+    </message>
+    <message>
+        <source>Clock of this PC compared with an NTP server (click to check now)</source>
+        <translation>Ceasul acestui PC comparat cu un server NTP (clic pentru verificare acum)</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is ahead by</source>
+        <translation>Ceasul acestui PC este înainte cu</translation>
+    </message>
+    <message>
+        <source>The clock of this PC is behind by</source>
+        <translation>Ceasul acestui PC este în urmă cu</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, MSK144 and Q65 need the clock right within half a second: synchronize the clock of the PC.</source>
+        <translation>FT8, FT4, MSK144 și Q65 au nevoie de ceasul exact la jumătate de secundă: sincronizați ceasul PC-ului.</translation>
+    </message>
+    <message>
+        <source>no NTP</source>
+        <translation>fără NTP</translation>
+    </message>
+    <message>
+        <source>No NTP server answered (UDP port 123 closed?).</source>
+        <translation>Niciun server NTP nu a răspuns (portul UDP 123 închis?).</translation>
+    </message>
+    <message>
+        <source>Median DT of the last decodes</source>
+        <translation>Mediana DT a ultimelor decodări</translation>
+    </message>
+    <message>
+        <source>Click to check now</source>
+        <translation>Clic pentru verificare acum</translation>
+    </message>
+    <message>
+        <source>MSHV settings</source>
+        <translation>Setări MSHV</translation>
+    </message>
+    <message>
+        <source>The settings were not saved</source>
+        <translation>Setările nu au fost salvate</translation>
+    </message>
+    <message>
+        <source>settings files saved in</source>
+        <translation>fișiere de setări salvate în</translation>
+    </message>
+    <message>
+        <source>The log is not in this file: copy the log folder or export the log in ADIF.</source>
+        <translation>Jurnalul nu este în acest fișier: copiați dosarul log sau exportați jurnalul în ADIF.</translation>
+    </message>
+    <message>
+        <source>The settings were not imported</source>
+        <translation>Setările nu au fost importate</translation>
+    </message>
+    <message>
+        <source>settings files read from</source>
+        <translation>fișiere de setări citite din</translation>
+    </message>
+    <message>
+        <source>They will be used at the next start of MSHV; the present settings will be kept in a backup folder.</source>
+        <translation>Vor fi folosite la următoarea pornire a MSHV; setările actuale vor fi păstrate într-un dosar de rezervă.</translation>
+    </message>
+    <message>
+        <source>Close MSHV and start it again.</source>
+        <translation>Închideți MSHV și porniți-l din nou.</translation>
+    </message>
+    <message>
+        <source>Settings imported from</source>
+        <translation>Setări importate din</translation>
+    </message>
+    <message>
+        <source>The previous settings are in</source>
+        <translation>Setările anterioare sunt în</translation>
+    </message>
+    <message>
+        <source>MSHV closed unexpectedly the last time it was used.</source>
+        <translation>MSHV s-a închis neașteptat ultima dată când a fost folosit.</translation>
+    </message>
+    <message>
+        <source>A report was saved in:</source>
+        <translation>Un raport a fost salvat în:</translation>
+    </message>
+    <message>
+        <source>You can send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Îl puteți trimite lui IC8TEM cu câteva cuvinte despre ce făceați.</translation>
+    </message>
+    <message>
+        <source>Open The Folder</source>
+        <translation>Deschide dosarul</translation>
+    </message>
 </context>
 <context>
     <name>HvPwrLink</name>
@@ -706,6 +846,78 @@
     <message>
         <source>Automatic log not repeated: the same call, band and mode is already in the log from the last 10 minutes</source>
         <translation>Înregistrarea automată nu se repetă: același indicativ, bandă și mod sunt deja în log din ultimele 10 minute</translation>
+    </message>
+    <message>
+        <source>TURN</source>
+        <translation>ROTEȘTE</translation>
+    </message>
+    <message>
+        <source>Turn the antenna with PstRotator</source>
+        <translation>Rotește antena cu PstRotator</translation>
+    </message>
+    <message>
+        <source>No azimuth: enter the locator of the DX.</source>
+        <translation>Fără azimut: introduceți locatorul DX-ului.</translation>
+    </message>
+    <message>
+        <source>Last sent</source>
+        <translation>Ultimul trimis</translation>
+    </message>
+    <message>
+        <source>Antenna Rotator (PstRotator)</source>
+        <translation>Rotor antenă (PstRotator)</translation>
+    </message>
+    <message>
+        <source>MSHV sends the azimuth to PstRotator by UDP. In PstRotator enable the same protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) or UDP Control (port 12000).</source>
+        <translation>MSHV trimite azimutul către PstRotator prin UDP. În PstRotator activați același protocol: N1MM+ (Communication &gt; N1MM+ Rotor, port 12040) sau UDP Control (port 12000).</translation>
+    </message>
+    <message>
+        <source>Use the rotator</source>
+        <translation>Folosește rotorul</translation>
+    </message>
+    <message>
+        <source>Optional (N1MM+ protocol)</source>
+        <translation>Opțional (protocol N1MM+)</translation>
+    </message>
+    <message>
+        <source>Azimuth of the DX</source>
+        <translation>Azimutul DX-ului</translation>
+    </message>
+    <message>
+        <source>Meteor scatter hot spot</source>
+        <translation>Punct fierbinte meteor scatter</translation>
+    </message>
+    <message>
+        <source>Turn when transmitting to a new DX</source>
+        <translation>Rotește la emisia către un DX nou</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocol</translation>
+    </message>
+    <message>
+        <source>PstRotator address</source>
+        <translation>Adresa PstRotator</translation>
+    </message>
+    <message>
+        <source>UDP port</source>
+        <translation>Port UDP</translation>
+    </message>
+    <message>
+        <source>Rotor name</source>
+        <translation>Numele rotorului</translation>
+    </message>
+    <message>
+        <source>Turn towards</source>
+        <translation>Rotește spre</translation>
+    </message>
+    <message>
+        <source>Extra offset</source>
+        <translation>Decalaj suplimentar</translation>
+    </message>
+    <message>
+        <source>Unknown host</source>
+        <translation>Gazdă necunoscută</translation>
     </message>
 </context>
 <context>

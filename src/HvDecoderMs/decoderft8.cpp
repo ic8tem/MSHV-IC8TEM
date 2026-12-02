@@ -15,6 +15,7 @@
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 #include "../HvMsPlayer/libsound/genpom.h"
 #include "ft_all_ap_def.h"
+#include "hvftdrift_ic8tem.h"//IC8TEM drift recovery
 //#include <QtGui>
 #ifdef NN_EXPERIMENT
 #include <QElapsedTimer>
@@ -52,6 +53,11 @@ DecoderFt8::DecoderFt8(int id)
     pomFt.initPomFt();
     pomAll.initPomAll();//2.66 for pctile_shell
     decid = id;
+    drift_f8_ = 0.0;//IC8TEM drift recovery
+    drift_rate8_ = 0.0;
+    drift_marker8_ = 0.0;
+    drift_tsec8_ = 0;
+    drift_dial8_ = 0;
     TGenFt8 = new GenFt8(true);//f_dec_gen = dec=true gen=false
     first_sync8d = true;
     first_ft8_downsample = true;
@@ -130,6 +136,10 @@ DecoderFt8::DecoderFt8(int id)
 DecoderFt8::~DecoderFt8()
 {}
 bool DecoderFt8::f_multi_answer_mod8 = false;
+void DecoderFt8::SetStDriftRx(bool f)//IC8TEM
+{
+    ic8tem_drift::Enabled() = f;
+}
 void DecoderFt8::SetStMultiAnswerMod(bool f)
 {
     f_multi_answer_mod8 = f;
@@ -2367,7 +2377,7 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
     //delete [] cd;
 }
 void DecoderFt8::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString message,
-                          int iaptype,float nhr,float dmi,bool &have_dec,bool fshow,bool qual_eq_dmin,bool fsd)
+                          int iaptype,float nhr,float dmi,bool &have_dec,bool fshow,bool qual_eq_dmin,bool fsd,bool fdrift)
 {
     if (fshow)//2.69
     {
@@ -2385,6 +2395,8 @@ void DecoderFt8::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
         if (iaptype>8) iaptype=9;//2.76.5
         str_iaptype.append(QString("%1").arg(iaptype));
         if (fsd) str_iaptype.append("s");
+        if (fdrift) str_iaptype.append("d");//IC8TEM recovered by the drift recovery
+        ic8tem_drift::LogShown(ic8tem_drift::Ft8Log(),tmm.toStdString(),message.toStdString(),f1);//IC8TEM
         int df_hv = f1-s_nftx8;
         QString sdtx = QString("%1").arg(xdt,0,'f',1);
         if (sdtx=="-0.0") sdtx="0.0";//remove -0.0 exception
@@ -2427,7 +2439,10 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                             int id3dec,double w_f00,double w_f01)//,int /*npts no need*/)
 {
     have_dec = false;
-    if (f_new_p) s_ndecodes=0;
+    if (f_new_p)
+    {
+        s_ndecodes=0;
+    }
 
     double nfqso=fqso; //1500.0; // mybe from waterfull scale
     double nfqso2=fqso;//2.72
@@ -2884,8 +2899,92 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
     //qDebug()<<"DecID="<<decid<<"s_ltry_a8="<<s_ltry_a8<<s_HisCall8<<s_HisGrid8<<id3dec<<nfqso;
     //bool ltry_a8 = true;  /*ncontest!=6 && ncontest!=7 &&*/
     TryAp8(dd,fl_lapon,id3dec,cont_type,nfqso,have_dec);
+    TryDriftFt8(dd,c_dd,nfqso,lqsothread,id3dec,cont_id,cont_type,apsym2,sbase,have_dec);//IC8TEM
     
     delete [] s_;
+}
+// IC8TEM: FT8 drift recovery, method of MadModem by IZ6NNH (see hvftdrift_ic8tem.h).
+// Only from 144 MHz, on the full period, in the decoder holding the RX frequency,
+// when the DX (or, with no DX call, any station within 35 Hz of the RX frequency)
+// was not decoded. At most 3 corrected copies of the audio go to ft8b().
+void DecoderFt8::TryDriftFt8(double *dd,int c_dd,double nfqso,bool lqsothread,int id3dec,int cont_id,int cont_type,
+                             int *apsym2,double *sbase,bool &have_dec)
+{
+    const long long dial = ic8tem_drift::DialHz();
+    if (!ic8tem_drift::Enabled() || dial < 144000000LL || !lqsothread || id3dec<3 || c_dd<162000) return;
+    const ic8tem_drift::Mode m = ic8tem_drift::Ft8Mode();
+    const double max_rate = 2.0;
+    const QString his = (s_HisCall8.count()>2 && s_HisCall8!="NA") ? s_HisCall8 : QString();
+    const std::string his_s = his.toStdString();
+    const std::string per = s_time8.toStdString();
+    const int tsec = s_time8.midRef(0,2).toInt()*3600 + s_time8.midRef(2,2).toInt()*60 + s_time8.midRef(4,2).toInt();
+    int since = tsec - drift_tsec8_;
+    if (since < 0) since += 86400;
+    const bool track = !his.isEmpty() && his == drift_call8_ && since <= 60 &&
+                       llabs(dial - drift_dial8_) < 1000 && fabs(nfqso - drift_marker8_) <= 3.0;
+    double marker = nfqso;
+    if (track) marker = fmax(100.0,fmin(3000.0,drift_f8_ + drift_rate8_*(double)since));
+    double dx_f = 0.0;
+    const int st = ic8tem_drift::Claim(ic8tem_drift::Ft8Log(),per,his_s,marker,35.0,dx_f);
+    if (st == 1 && track)
+    {
+        drift_f8_ = dx_f;//decoded normally: keep following it
+        drift_tsec8_ = tsec;
+    }
+    if (st != 0) return;
+    std::vector<ic8tem_drift::Hyp> hyps = ic8tem_drift::SearchTracked(dd,c_dd,m,marker,drift_f8_,track,max_rate);
+    const bool dbg = getenv("MSHV_DRIFT_DEBUG") != NULL;
+    if (dbg) for (size_t i = 0; i < hyps.size(); ++i)
+        fprintf(stderr,"drift8 %s hyp %d start=%.2f f=%.1f rate=%.2f score=%.3f\n",per.c_str(),(int)i,hyps[i].start,hyps[i].freq,hyps[i].drift,hyps[i].score);
+    if (hyps.empty()) return;
+    std::vector<ic8tem_drift::cplx> an;
+    ic8tem_drift::Analytic(dd,c_dd,an);
+    std::vector<double> corr(182600,0.00000001);
+    const int nq = s_nQSOProgress8;
+    const int ndepth = s_decoder_deep8;
+    int attempts = 0;
+    for (size_t ih = 0; ih < hyps.size() && attempts < 3; ++ih)
+    {
+        const ic8tem_drift::Hyp &h = hyps[ih];
+        ic8tem_drift::Dechirp(an,c_dd,h,m,corr.data());
+        ++attempts;
+        bool newdat = true;
+        double f1 = h.freq;
+        double xdt = h.start - 0.5;
+        double xbase = pow(10.0,(0.1*(sbase[(int)fmax(1.0,(f1/3.125))]-40.0)));
+        int nharderrors = 0;
+        double dmin = 0.0;
+        int nbadcrc = 1;
+        QString message = "";
+        double xsnr = 0.0;
+        int itone[120];
+        int i3 = -1, n3 = -1;
+        int iaptype = 0;
+        QString his_call_f = s_HisCall8;
+        ft8b(corr.data(),newdat,nq,nfqso,s_nftx8,ndepth,false,s_lapon8,60.0,
+             false,false,cont_id,cont_type,1,iaptype,f1,xdt,xbase,apsym2,
+             nharderrors,dmin,nbadcrc,message,xsnr,his_call_f,itone,i3,n3);
+        if (dbg) fprintf(stderr,"drift8 %s try %d badcrc=%d hard=%d msg=%s\n",per.c_str(),(int)ih,nbadcrc,nharderrors,message.toStdString().c_str());
+        if (nbadcrc != 0 || message.trimmed().isEmpty()) continue;
+        if (ic8tem_drift::Shown(ic8tem_drift::Ft8Log(),per,message.toStdString())) continue;
+        bool dupe = false;
+        for (int id = 0; id < s_ndecodes; ++id)
+        {
+            if (message == allmessages[id]) { dupe = true; break; }
+        }
+        if (dupe) continue;
+        PrintMsg(s_time8,(int)xsnr,xdt-0.5,f1,message,iaptype,(float)nharderrors,(float)dmin,have_dec,true,false,false,true);
+        if (!his.isEmpty() && ic8tem_drift::MessageHasCall(message.toStdString(),his_s))
+        {
+            drift_call8_ = his;
+            drift_f8_ = f1;
+            drift_rate8_ = h.drift;
+            drift_marker8_ = nfqso;
+            drift_tsec8_ = tsec;
+            drift_dial8_ = dial;
+        }
+        break;
+    }
 }
 
 
