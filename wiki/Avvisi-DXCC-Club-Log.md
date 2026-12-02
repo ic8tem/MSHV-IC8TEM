@@ -1,6 +1,6 @@
 # Avvisi DXCC con Club Log
 
-Dalla versione successiva alla .38. Idea di VU2CPL (Manoj Kumar R) nel suo JTDX-VU; il codice di MSHV-IC8TEM è nuovo.
+Dalla versione .39. Idea di VU2CPL (Manoj Kumar R) nel suo JTDX-VU; il codice di MSHV-IC8TEM è nuovo.
 
 **Dove:** *Options › Network Configuration*, riquadro **Club Log**, pulsante **Club Log DXCC Status And Alerts ...**
 

@@ -8,7 +8,7 @@ Dalla versione **2.76.7-ic8tem.6** MSHV-IC8TEM controlla da solo se su GitHub c'
 * A mano: **Help › Check for Updates ...**
 * Si disattiva togliendo la spunta **Help › Check for Updates Automatically (every 6 hours)**. La scelta viene salvata in `settings/ms_update`.
 
-Il controllo automatico è silenzioso: se GitHub non risponde ritenta dopo un'ora (prima della versione successiva alla .38 aspettava 6 ore). Se in quel momento MSHV sta trasmettendo, la domanda viene rimandata di 2 minuti.
+Il controllo automatico è silenzioso: se GitHub non risponde ritenta dopo un'ora (fino alla .38 aspettava 6 ore). Se in quel momento MSHV sta trasmettendo, la domanda viene rimandata di 2 minuti.
 
 La finestra aperta dal controllo automatico non prende la tastiera: se state scrivendo un nominativo, continuate a scrivere in MSHV. Invio ed Esc valgono *Later*, mai *Update now*. Le versioni di prova (`-rc1`, `-rc2`) vengono prima della versione finale con lo stesso numero, e una versione di sviluppo (con "dev" nel nome) non controlla da sola. Idee di VU2CPL (Manoj Kumar R).
 

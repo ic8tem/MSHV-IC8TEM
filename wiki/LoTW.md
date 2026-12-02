@@ -27,7 +27,7 @@ Vedi anche il filtro [[Show LoTW Users Only|Filtri]].
 
 ## QSO via QO-100 nel log
 
-Dalla versione successiva alla .38, un QSO fatto tramite il satellite QO-100 (transponder a banda stretta: salita 2400,000-2400,500 MHz, discesa 10489,500-10490,000 MHz) viene registrato come lo vuole LoTW, qualunque delle due frequenze mostri MSHV:
+Dalla versione .39, un QSO fatto tramite il satellite QO-100 (transponder a banda stretta: salita 2400,000-2400,500 MHz, discesa 10489,500-10490,000 MHz) viene registrato come lo vuole LoTW, qualunque delle due frequenze mostri MSHV:
 
 * **BAND** 13cm e **FREQ** = frequenza di salita;
 * **FREQ_RX** = frequenza di discesa, e nell'esportazione ADIF anche **BAND_RX** 3cm;

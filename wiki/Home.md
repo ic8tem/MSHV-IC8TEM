@@ -26,7 +26,10 @@ Non è l'MSHV ufficiale: i problemi di questa versione vanno segnalati a IC8TEM.
 | **Aggiornamenti automatici** ogni 6 ore, installazione con un clic | *Help › Check for Updates* | [[Aggiornamenti automatici|Aggiornamenti-automatici]] |
 | **Decodifiche sospette** in JT65 Deep Search: pallino arancione con `?` a destra del messaggio, visibile in tutte e due le liste; qualità sotto 5 o giudizio di una piccola rete neurale | *Decode › Mark Suspicious Decodes (Neural Network)* | [[Decodifiche sospette|Decodifiche-sospette]] |
 | **Rotella del mouse** sulla casella della frequenza: ±1 kHz a scatto, un solo comando alla radio dopo l'ultimo scatto | Casella della frequenza nella finestra principale | [[Novità per versione|Novita-per-versione]] |
-| **Avvisi DXCC con Club Log** (prossima versione): stato DXCC scaricato da Club Log ogni giorno, avvisi ATNO, nuova banda e nuovo gruppo di modi sul desktop e su Telegram | *Options › Network Configuration*, riquadro Club Log | [[Avvisi DXCC con Club Log|Avvisi-DXCC-Club-Log]] |
+| **Avvisi DXCC con Club Log**: stato DXCC scaricato da Club Log ogni giorno, avvisi ATNO, nuova banda e nuovo gruppo di modi sul desktop e su Telegram | *Options › Network Configuration*, riquadro Club Log | [[Avvisi DXCC con Club Log|Avvisi-DXCC-Club-Log]] |
+| **QO-100 nel log come lo vuole LoTW** (BAND 13cm, FREQ_RX, BAND_RX, SAT) | Log | [[LoTW]] |
+| **Log automatico non ripetuto** entro 10 minuti (ADD TO LOG scrive *ALREADY IN LOG*) | Log automatico e Multi Answer | [[QSO doppi|QSO-doppi]] |
+| **Radio TCI e di rete** che si ricollegano da sole ogni 5 s; avviso se non arriva audio TCI | *Rig Control* | [[Novità per versione|Novita-per-versione]] |
 | Pulsanti dei modi all'avvio: FT8, FT4, Q65B, Q65C, Q65A, MSK144, JT65B | Barra dei modi | — |
 | Correzioni (Doppler `astro()`, puntatori FFT, tasto Enter sul tuner Flex) | — | [[Novità per versione|Novita-per-versione]] |
 

@@ -14,4 +14,4 @@ Prima di cancellare conviene fare una copia: **Menu › Create Log Backup**.
 
 ## Log automatico non ripetuto
 
-Dalla versione successiva alla .38, un log **automatico** (log diretto o Multi Answer) non viene ripetuto se nel log c'è già lo stesso nominativo, sulla stessa banda e nello stesso modo, con inizio o fine entro **10 minuti**: succede quando il corrispondente non ha sentito il vostro RR73 e continua a mandare R+rapporto. Il pulsante **ADD TO LOG** scrive per 8 secondi **ALREADY IN LOG: nominativo**. Con un clic su ADD TO LOG il QSO si registra comunque, a mano. Idea di VU2CPL (JTDX-VU).
+Dalla versione .39, un log **automatico** (log diretto o Multi Answer) non viene ripetuto se nel log c'è già lo stesso nominativo, sulla stessa banda e nello stesso modo, con inizio o fine entro **10 minuti**: succede quando il corrispondente non ha sentito il vostro RR73 e continua a mandare R+rapporto. Il pulsante **ADD TO LOG** scrive per 8 secondi **ALREADY IN LOG: nominativo**. Con un clic su ADD TO LOG il QSO si registra comunque, a mano. Idea di VU2CPL (JTDX-VU).

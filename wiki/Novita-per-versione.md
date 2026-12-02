@@ -1,5 +1,18 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.39
+* Base comune con le idee di **Manoj Kumar R, VU2CPL** (il suo port di MSHV per macOS e JTDX-VU). Vedi [[Riconoscimenti|Credits]].
+* **Avvisi DXCC con Club Log**: il vostro log viene scaricato da Club Log una volta al giorno e, con il log di MSHV, una stazione decodificata in diretta che è un **ATNO**, una **nuova banda** o un **nuovo gruppo di modi** (CW, fonia, dati) fa partire una **notifica sul desktop** e/o un messaggio **Telegram**. Vedi [[Avvisi DXCC con Club Log|Avvisi-DXCC-Club-Log]].
+* **QO-100 nel log come lo vuole LoTW**: BAND 13cm con la frequenza di salita, FREQ_RX e BAND_RX della discesa, PROP_MODE SAT, SAT_NAME QO-100. Vedi [[LoTW]].
+* **IT9, IG9, IH9** e le altre zone valide solo per il WAE contano come il loro DXCC (Italia): nel nuovo DXCC, nei filtri e nei colori. Anche il paese mostrato segue il DXCC (le stazioni TA1 risultano Asiatic Turkey).
+* **Log automatico non ripetuto**: lo stesso nominativo, sulla stessa banda e nello stesso modo, entro 10 minuti non viene registrato di nuovo; il pulsante ADD TO LOG scrive *ALREADY IN LOG*. A mano si registra sempre. Vedi [[QSO doppi|QSO-doppi]].
+* **Radio TCI e di rete**: se il collegamento cade, o il programma SDR parte dopo MSHV, MSHV si ricollega da solo ogni 5 secondi; l'audio TCI non resta più spento dopo una caduta; se dal programma SDR non arriva audio TCI, la riga di stato di *Rig Control* lo dice.
+* Il titolo della finestra e l'About mostrano la **versione esatta** (per esempio 2.76.7-ic8tem.39).
+* Le opzioni di una versione più vecchia o più nuova non vengono più cancellate dal file delle impostazioni.
+* Aggiornamenti: se GitHub non risponde il controllo riprova dopo un'ora; la finestra del controllo automatico non prende più la tastiera. Vedi [[Aggiornamenti automatici|Aggiornamenti-automatici]].
+* UDP semplificato con stato e pulsante Reconnect su tutti i sistemi; gli errori UDP vanno nella riga di stato, senza finestra da chiudere.
+* Nelle finestre delle impostazioni la **rotella del mouse** cambia una casella o una tendina solo dopo un clic su di essa: scorrendo la pagina non si cambia niente per sbaglio.
+
 ## 2.76.7-ic8tem.38
 * **Decodifiche sospette in JT65 con Deep Search**: un **pallino arancione con il punto interrogativo** a destra del messaggio, in tutte e due le liste delle decodifiche, segnala le decodifiche che potrebbero essere false. La decodifica resta: è solo un avviso. Passando il mouse sul messaggio compare il motivo. Vedi [[Decodifiche sospette|Decodifiche-sospette]].
 * Il segno compare quando la qualità Deep Search è sotto 5 (il `?` di sempre della colonna *Flags*, che con due liste è nascosta), oppure quando una **piccola rete neurale**, calcolata dentro MSHV, giudica falsa la decodifica.
