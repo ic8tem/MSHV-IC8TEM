@@ -5,6 +5,7 @@
 #ifndef RADIONETW_H
 #define RADIONETW_H
 
+#include <functional>//IC8TEM V8
 #include "../../config.h"
 #include <QObject>
 #include <QString>
@@ -214,6 +215,11 @@ class RadioAndNetW : public QWidget
 public:
     RadioAndNetW(QString,QString path,bool,int,int,QWidget *parent = 0);
     ~RadioAndNetW();
+    //IC8TEM V8 (idea of VU2CPL, JTDX-VU): Club Log DXCC status and alerts for needed DXCC
+    bool ClubLogAlertsOn();
+    void ClubLogCheckCall(const QString &call,const QString &band,const QString &mode);
+    void ClubLogSetLocalProvider(std::function<QStringList()> f);
+    void ClubLogLocalChanged();
 
     //void SetFileOpen();
     void CloseBcnList();
@@ -434,6 +440,7 @@ private:
     QLineEdit *LeClubLogMail;
     QLineEdit *LeClubLogPass;
     QLabel *LClubLogCall;
+    class HvClubLogDxcc *TClubLogDxcc;//IC8TEM V8 Club Log DXCC status and alerts (idea of VU2CPL, JTDX-VU)
     void RefreshUdpOrTcpBroadLoggedAll();
     bool isUnsafe(QChar compareChar);
     QString decToHex(QChar num, int radix);

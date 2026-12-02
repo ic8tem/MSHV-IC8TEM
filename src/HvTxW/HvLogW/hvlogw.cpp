@@ -3880,6 +3880,16 @@ bool HvLogW::IsRecentSameQso(const QStringList &lst0,int minutes)
     }
     return false;
 }
+//IC8TEM V8 (Club Log DXCC alerts, idea of VU2CPL): call, band and mode of every QSO of the log
+QStringList HvLogW::GetCallBandModeAll()
+{
+    QStringList l;
+    const int n = THvLogList->model.rowCount();
+    l.reserve(n);
+    for (int r = 0; r < n; ++r)
+        l << THvLogList->model.item(r,4)->text()+"|"+THvLogList->model.item(r,9)->text()+"|"+THvLogList->model.item(r,8)->text();
+    return l;
+}
 bool HvLogW::Insert(QStringList lst, bool save_changes,bool warning_msg,int show_cont_id,bool f_maxqsoc,bool add_prop_info)
 {
     if (lst.count() < MIN_CCOUNT) return false;//2.73 21to25 w10 protection    		    	

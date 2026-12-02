@@ -680,6 +680,8 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     //H_qrg->setAlignment(Qt::AlignRight);
 
     THvLogW = new HvLogW(inst,AppPath,dsty,x,y,this);//2.71
+    //IC8TEM V8 (idea of VU2CPL, JTDX-VU): the DXCC alerts also count the QSOs of the MSHV log
+    TRadioAndNetW->ClubLogSetLocalProvider([this]() { return THvLogW->GetCallBandModeAll(); });
     connect(MultiAnswerMod, SIGNAL(AddToLog(QStringList)), this, SLOT(AddToLogMultiAnswerQSO(QStringList)));
     connect(MultiAnswerMod, SIGNAL(IsCallDupeInLog(QString,int,bool &)), this, SLOT(IsCallDupeInLog(QString,int,bool &)));
     connect(MultiAnswerMod, SIGNAL(EmitDoubleClick()), this, SLOT(SetDoubleClickFromAllAutoOn()));//2.45
@@ -1969,6 +1971,7 @@ void HvTxW::AddToLog_p(bool direct_save_to_log)//false direct save to log off;  
 
     if (THvLogW->Insert(lst,true,show_add_dialog,show_cont_id,true,true))//show_cont_id 0=no, 1=sn, 2=exch 3=sn+exch
     {
+        TRadioAndNetW->ClubLogLocalChanged();//IC8TEM V8
         s_last_call_for_BDB = le_his_call->getText();
         MultiAnswerMod->SetBackupDB(le_his_call->getText(),//call
                                     rsttxx,//txr
@@ -2084,6 +2087,7 @@ void HvTxW::AddToLogMultiAnswerQSO(QStringList l)
 
     if (THvLogW->Insert(lst,true,false,0,true,true))//0=show_cont_id 0=no, 1=sn, 2=exch 3=sn+exch
     {
+        TRadioAndNetW->ClubLogLocalChanged();//IC8TEM V8
         MultiAnswerMod->SetBackupDB(l.at(1),//call
                                     l.at(3),//txr
                                     l.at(4),//rxr
@@ -4964,6 +4968,13 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
         {
             TLocSrc->AddRx(dmsg);
             if (f_auto_restart_tx && !f_auto_on) CheckAutoRestartTx(list_in.at(0),dmsg);
+            //IC8TEM V8 (idea of VU2CPL, JTDX-VU): alert for a needed DXCC (Club Log + MSHV log)
+            if (TRadioAndNetW->ClubLogAlertsOn())
+            {
+                QString hcall;
+                DlDetectTextInMsg(dmsg,hcall);
+                if (!hcall.isEmpty() && hcall != list_macros.at(0)) TRadioAndNetW->ClubLogCheckCall(hcall,s_band,ModeStr(s_mode));
+            }
         }
     }
     if (!list_in.isEmpty())

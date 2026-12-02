@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>neconectat — ultimul QSO nu a fost trimis</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stare DXCC și alerte</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>Fără audio de la programul SDR de 20 s: verificați setările audio sau deconectați și conectați din nou</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>Un DXCC nelucrat niciodată în acest grup de moduri (CW, fonie sau date) pe nicio bandă</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO (DXCC nou)</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>Alerte pentru DXCC necesare (Club Log și logul MSHV)</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>Token bot:</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>ID chat:</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stare DXCC și alerte</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>Stare DXCC din Club Log</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Descărcarea din Club Log a eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log: %1 QSO, descărcate %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log: se descarcă logul lui %1 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log: sunt necesare email, parolă și indicativ (setările de încărcare Club Log)</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log: încă nedescărcat</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>Notificare pe desktop</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>Descarcă acum</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>Descarcă zilnic logul meu din Club Log (stare DXCC pentru alerte)</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS indisponibil (fără OpenSSL și curl)</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>Folosește emailul, parola (mai bine o parolă de aplicație Club Log) și indicativul de la încărcarea în Club Log.</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Bandă nouă</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>Mod nou (CW, fonie, date)</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Mod nou</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>Repetă pentru același indicativ, bandă și mod după:</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>Trimite test</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>Sunt necesare tokenul botului Telegram și ID-ul chatului.</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Trimiterea pe Telegram a eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Mesajul de test Telegram a fost trimis.</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>Alertă de test de la MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>Tokenul este păstrat în dosarul de setări MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>răspuns gol</translation>
     </message>
 </context>
 </TS>

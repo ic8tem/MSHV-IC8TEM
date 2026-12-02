@@ -18,6 +18,7 @@
 #include "radionetw.h"
 #include "hvlotwusers.h"//IC8TEM mod
 #include "../../mshv_ic8tem_base.h"//IC8TEM V1 keep the keys of other versions
+#include "hvclublogdxcc.h"//IC8TEM V8 Club Log DXCC status and alerts
 
 //#include <QHostInfo>//HV is here QtGui
 //#include <QTimer>
@@ -1328,6 +1329,16 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     //V_tcp_cl->addWidget(l_tcp_clublog_info);
     V_tcp_cl->addLayout(h_cl);
     V_tcp_cl->addLayout(h_clmpc);
+    //IC8TEM V8 (idea of VU2CPL, JTDX-VU): the log downloaded from Club Log every day and alerts for needed DXCC
+    TClubLogDxcc = new HvClubLogDxcc(path,LeClubLogMail,LeClubLogPass,LClubLogCall,this);
+    QPushButton *pb_cl_dxcc = new QPushButton(tr("Club Log DXCC Status And Alerts")+" ...");
+    pb_cl_dxcc->setFixedHeight(20);
+    connect(pb_cl_dxcc, SIGNAL(clicked(bool)), TClubLogDxcc, SLOT(ShowSettings()));
+    QHBoxLayout *h_cl_dxcc = new QHBoxLayout();
+    h_cl_dxcc->setContentsMargins(5,4,5,2);
+    h_cl_dxcc->addWidget(pb_cl_dxcc);
+    h_cl_dxcc->addStretch();
+    V_tcp_cl->addLayout(h_cl_dxcc);
     GB_tcp_clublog->setLayout(V_tcp_cl);
     V_l->addWidget(GB_tcp_clublog);
     file_cl_error = path+"/log/mshvlog_clublog_error.adi";
@@ -4051,7 +4062,20 @@ void RadioAndNetW::ReadSettings()
         CbOTPServers->setCurrentIndex(0);
     }
 }
-
-
-
-
+bool RadioAndNetW::ClubLogAlertsOn()
+{
+    return TClubLogDxcc && TClubLogDxcc->AlertsOn();
+}
+//IC8TEM V8 (idea of VU2CPL, JTDX-VU): a live decode, checked against the DXCC worked (Club Log + MSHV log)
+void RadioAndNetW::ClubLogCheckCall(const QString &call,const QString &band,const QString &mode)
+{
+    if (TClubLogDxcc && TClubLogDxcc->AlertsOn()) TClubLogDxcc->CheckCall(call,band,mode,FREQ_GLOBAL);
+}
+void RadioAndNetW::ClubLogSetLocalProvider(std::function<QStringList()> f)
+{
+    if (TClubLogDxcc) TClubLogDxcc->SetLocalLogProvider(f);
+}
+void RadioAndNetW::ClubLogLocalChanged()
+{
+    if (TClubLogDxcc) TClubLogDxcc->LocalLogChanged();
+}

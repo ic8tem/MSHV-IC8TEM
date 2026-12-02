@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>nepřipojeno — poslední QSO neodesláno</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stav DXCC a upozornění</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>Žádný zvuk z programu SDR po 20 s: zkontrolujte jeho nastavení zvuku, nebo se odpojte a znovu připojte</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>DXCC, se kterým nikdy nebylo spojení v této skupině druhů provozu (CW, fonie nebo data) na žádném pásmu</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO (nové DXCC)</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>Upozornění na chybějící DXCC (Club Log a deník MSHV)</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>Token bota:</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>ID chatu:</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stav DXCC a upozornění</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>Stav DXCC z Club Log</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Stažení z Club Log se nezdařilo: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log: %1 QSO, staženo %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log: stahuje se deník %1 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log: je potřeba e-mail, heslo a značka (nastavení nahrávání do Club Log)</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log: zatím nestaženo</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>Oznámení na ploše</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>Stáhnout nyní</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>Každý den stáhnout můj deník z Club Log (stav DXCC pro upozornění)</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS není k dispozici (chybí OpenSSL i curl)</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>Používá e-mail, heslo (raději heslo aplikace Club Log) a značku z nahrávání do Club Log.</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Nové pásmo</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>Nový druh provozu (CW, fonie, data)</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Nový druh provozu</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>Opakovat pro stejnou značku, pásmo a druh provozu po:</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>Odeslat test</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>Je potřeba token bota Telegram a ID chatu.</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Odeslání do Telegramu se nezdařilo: %1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Testovací zpráva do Telegramu odeslána.</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>Testovací upozornění z MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>Token se uchovává ve složce nastavení MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>prázdná odpověď</translation>
     </message>
 </context>
 </TS>

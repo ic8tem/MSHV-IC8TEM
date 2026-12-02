@@ -340,6 +340,64 @@ bool HvCty::FilndDbPfx(QString call0, QString &pfx, QString &coy, QString &cot)
     return res;
 }
 //QElapsedTimer ttt;
+//IC8TEM V8 (Club Log DXCC alerts): the country of thousands of calls of a downloaded log in a few
+//milliseconds. Same rules and same answer as FilndDbPfx(): first the exact calls, then the longest prefix
+//(for two entries with the same text the first one of the sorted lists wins, as in FilndDbPfx).
+#include <QHash>
+static QHash<QString,int> h_cty_exact;
+static QHash<QString,int> h_cty_pfx;
+static int h_cty_maxpfx = 0;
+static int h_cty_built_c = -1;
+static int h_cty_built_p = -1;
+bool HvCty::FindCountryFast(const QString &call0,QString &country)
+{
+    country = "Unknown";
+    if (call0.isEmpty()) return false;
+    if (h_cty_built_c != db_cty_c.count() || h_cty_built_p != db_cty_p.count())
+    {
+        h_cty_exact.clear();
+        h_cty_pfx.clear();
+        h_cty_maxpfx = 0;
+        for (int i = 0; i < db_cty_c.count(); ++i)
+            if (!h_cty_exact.contains(db_cty_c.at(i).pfx)) h_cty_exact.insert(db_cty_c.at(i).pfx,i);
+        for (int i = 0; i < db_cty_p.count(); ++i)
+        {
+            const QString &p = db_cty_p.at(i).pfx;
+            if (!h_cty_pfx.contains(p)) h_cty_pfx.insert(p,i);
+            if (p.count() > h_cty_maxpfx) h_cty_maxpfx = p.count();
+        }
+        h_cty_built_c = db_cty_c.count();
+        h_cty_built_p = db_cty_p.count();
+    }
+    QString call = call0;                           // the same treatment of "/" as FilndDbPfx()
+    int slash_pos = call.indexOf ('/');
+    if (slash_pos >= 0)
+    {
+        int right_size = call0.size() - slash_pos - 1;
+        if (right_size >= slash_pos) call = call0.left(slash_pos);
+        else
+        {
+            call = call0.mid (slash_pos + 1);
+            if (call.contains(non_prefix_suffix) || call=="B") call = call0.left(slash_pos);
+        }
+    }
+    QHash<QString,int>::const_iterator it = h_cty_exact.constFind(call);
+    if (it != h_cty_exact.constEnd())
+    {
+        country = db_cty_c.at(it.value()).country;
+        return true;
+    }
+    for (int n = qMin(call.count(),h_cty_maxpfx); n > 0; --n)
+    {
+        it = h_cty_pfx.constFind(call.left(n));
+        if (it != h_cty_pfx.constEnd())
+        {
+            country = db_cty_p.at(it.value()).country;
+            return true;
+        }
+    }
+    return false;
+}
 QString HvCty::FindCountry(QString call,bool f)
 {
     QString res = "Unknown"; //ttt.start();

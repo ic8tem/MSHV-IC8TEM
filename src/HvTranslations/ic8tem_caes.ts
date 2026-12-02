@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>no connectat — darrer QSO no enviat</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: estat DXCC i avisos</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>Sense àudio del programa SDR durant 20 s: reviseu-ne els ajustos d'àudio, o desconnecteu i torneu a connectar</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>Un DXCC mai treballat en aquest grup de modes (CW, fonia o dades) en cap banda</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO (DXCC nou)</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>Avisos de DXCC necessaris (Club Log i log de MSHV)</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>Testimoni del bot:</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>ID del xat:</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: estat DXCC i avisos</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>Estat DXCC de Club Log</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Ha fallat la baixada de Club Log: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log: %1 QSO, baixats %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log: baixant el log de %1 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log: calen correu, contrasenya i indicatiu (ajustos de pujada a Club Log)</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log: encara no baixat</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>Notificació d'escriptori</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>Baixa ara</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>Baixa el meu log de Club Log cada dia (estat DXCC per als avisos)</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS no disponible (sense OpenSSL ni curl)</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>Fa servir el correu, la contrasenya (millor una contrasenya d'aplicació de Club Log) i l'indicatiu de la pujada a Club Log.</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Banda nova</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>Mode nou (CW, fonia, dades)</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Mode nou</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>Repeteix per al mateix indicatiu, banda i mode després de:</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>Envia una prova</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>Calen el testimoni del bot de Telegram i l'ID del xat.</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Ha fallat l'enviament a Telegram: %1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Missatge de prova de Telegram enviat.</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>Avís de prova de MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>El testimoni es desa a la carpeta d'ajustos de MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>resposta buida</translation>
     </message>
 </context>
 </TS>

@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>未连接 — 最后一个 QSO 未发送</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log DXCC 状态和提醒</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>20 秒内没有来自 SDR 程序的音频：请检查其音频设置，或断开后重新连接</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>在任何波段上从未以该模式组（CW、话音或数据）通联过的 DXCC</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO（新 DXCC）</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>所需 DXCC 提醒（Club Log 和 MSHV 日志）</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>机器人令牌：</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>聊天 ID：</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log DXCC 状态和提醒</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>Club Log DXCC 状态</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Club Log 下载失败：%1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log：%1 个 QSO，下载于 %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log：正在下载 %1 的日志 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log：需要电子邮件、密码和呼号（Club Log 上传设置）</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log：尚未下载</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>桌面通知</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>立即下载</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>每天下载我的 Club Log 日志（用于提醒的 DXCC 状态）</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS 不可用（没有 OpenSSL 和 curl）</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>使用 Club Log 上传设置中的电子邮件、密码（最好是 Club Log 的应用程序密码）和呼号。</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>新波段</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>新模式（CW、话音、数据）</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>新模式</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>同一呼号、波段和模式的重复间隔：</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>发送测试</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>需要 Telegram 机器人令牌和聊天 ID。</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Telegram 发送失败：%1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Telegram 测试消息已发送。</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>来自 MSHV-IC8TEM 的测试提醒</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>令牌保存在 MSHV-IC8TEM 的设置文件夹中</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>空响应</translation>
     </message>
 </context>
 </TS>

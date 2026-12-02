@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>non connesso — ultimo QSO non inviato</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stato DXCC e avvisi</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>Nessun audio dal programma SDR da 20 s: controllate le sue impostazioni audio, oppure disconnettete e riconnettete</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>Un DXCC mai collegato in questo gruppo di modi (CW, fonia o dati) su nessuna banda</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO (nuovo DXCC)</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>Avvisi per i DXCC mancanti (Club Log e log di MSHV)</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>Token del bot:</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>ID della chat:</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: stato DXCC e avvisi</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>Stato DXCC da Club Log</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Scaricamento da Club Log non riuscito: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log: %1 QSO, scaricati il %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log: scaricamento del log di %1 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log: servono email, password e nominativo (impostazioni del caricamento su Club Log)</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log: non ancora scaricato</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>Notifica sul desktop</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>Scarica ora</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>Scarica ogni giorno il mio log da Club Log (stato DXCC per gli avvisi)</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS non disponibile (né OpenSSL né curl)</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>Usa l'email, la password (meglio una password per applicazioni di Club Log) e il nominativo del caricamento su Club Log.</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Nuova banda</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>Nuovo modo (CW, fonia, dati)</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Nuovo modo</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>Ripeti per lo stesso nominativo, banda e modo dopo:</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>Invia prova</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>Servono il token del bot di Telegram e l'ID della chat.</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Invio a Telegram non riuscito: %1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Messaggio di prova su Telegram inviato.</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>Avviso di prova da MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>Il token è conservato nella cartella delle impostazioni di MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>risposta vuota</translation>
     </message>
 </context>
 </TS>

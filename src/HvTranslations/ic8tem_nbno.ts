@@ -688,6 +688,10 @@
         <source>not connected — last QSO not sent</source>
         <translation>ikke tilkoblet — siste QSO ikke sendt</translation>
     </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: DXCC-status og varsler</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>
@@ -717,6 +721,121 @@
     <message>
         <source>No audio from the SDR program for 20 s: check its audio settings, or disconnect and connect again</source>
         <translation>Ingen lyd fra SDR-programmet på 20 s: sjekk lydinnstillingene, eller koble fra og til igjen</translation>
+    </message>
+</context>
+<context>
+    <name>HvClubLogDxcc</name>
+    <message>
+        <source>A DXCC never worked in this group of modes (CW, Phone or Data) on any band</source>
+        <translation>Et DXCC som aldri er kjørt i denne gruppen av moduser (CW, fone eller data) på noe bånd</translation>
+    </message>
+    <message>
+        <source>ATNO (new DXCC)</source>
+        <translation>ATNO (nytt DXCC)</translation>
+    </message>
+    <message>
+        <source>Alerts for needed DXCC (Club Log and MSHV log)</source>
+        <translation>Varsler for manglende DXCC (Club Log og MSHV-loggen)</translation>
+    </message>
+    <message>
+        <source>Bot token:</source>
+        <translation>Bot-token:</translation>
+    </message>
+    <message>
+        <source>Chat ID:</source>
+        <translation>Chat-ID:</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC Status And Alerts</source>
+        <translation>Club Log: DXCC-status og varsler</translation>
+    </message>
+    <message>
+        <source>Club Log DXCC status</source>
+        <translation>DXCC-status fra Club Log</translation>
+    </message>
+    <message>
+        <source>Club Log download failed: %1</source>
+        <translation>Nedlasting fra Club Log mislyktes: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: %1 QSOs, downloaded %2 UTC</source>
+        <translation>Club Log: %1 QSO-er, lastet ned %2 UTC</translation>
+    </message>
+    <message>
+        <source>Club Log: downloading the log of %1 ...</source>
+        <translation>Club Log: laster ned loggen til %1 ...</translation>
+    </message>
+    <message>
+        <source>Club Log: email, password and call are needed (Club Log upload settings)</source>
+        <translation>Club Log: e-post, passord og kallesignal trengs (innstillinger for opplasting til Club Log)</translation>
+    </message>
+    <message>
+        <source>Club Log: not downloaded yet</source>
+        <translation>Club Log: ikke lastet ned ennå</translation>
+    </message>
+    <message>
+        <source>Desktop notification</source>
+        <translation>Skrivebordsvarsel</translation>
+    </message>
+    <message>
+        <source>Download Now</source>
+        <translation>Last ned nå</translation>
+    </message>
+    <message>
+        <source>Download my Club Log log every day (DXCC status for the alerts)</source>
+        <translation>Last ned Club Log-loggen min hver dag (DXCC-status for varslene)</translation>
+    </message>
+    <message>
+        <source>HTTPS is not available (no OpenSSL and no curl)</source>
+        <translation>HTTPS er ikke tilgjengelig (ingen OpenSSL og ingen curl)</translation>
+    </message>
+    <message>
+        <source>It uses the email, the password (better an Application Password of Club Log) and the call of the Club Log upload.</source>
+        <translation>Bruker e-post, passord (helst et Club Log-applikasjonspassord) og kallesignal fra opplastingen til Club Log.</translation>
+    </message>
+    <message>
+        <source>New band</source>
+        <translation>Nytt bånd</translation>
+    </message>
+    <message>
+        <source>New mode (CW, Phone, Data)</source>
+        <translation>Ny modus (CW, fone, data)</translation>
+    </message>
+    <message>
+        <source>New mode</source>
+        <translation>Ny modus</translation>
+    </message>
+    <message>
+        <source>Repeat for the same call, band and mode after:</source>
+        <translation>Gjenta for samme kallesignal, bånd og modus etter:</translation>
+    </message>
+    <message>
+        <source>Send test</source>
+        <translation>Send test</translation>
+    </message>
+    <message>
+        <source>Telegram bot token and chat ID are needed.</source>
+        <translation>Telegram-bot-token og chat-ID trengs.</translation>
+    </message>
+    <message>
+        <source>Telegram send failed: %1</source>
+        <translation>Sending til Telegram mislyktes: %1</translation>
+    </message>
+    <message>
+        <source>Telegram test message sent.</source>
+        <translation>Testmelding til Telegram er sendt.</translation>
+    </message>
+    <message>
+        <source>Test alert from MSHV-IC8TEM</source>
+        <translation>Testvarsel fra MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The token is kept in the settings folder of MSHV-IC8TEM</source>
+        <translation>Tokenet lagres i innstillingsmappen til MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>empty answer</source>
+        <translation>tomt svar</translation>
     </message>
 </context>
 </TS>

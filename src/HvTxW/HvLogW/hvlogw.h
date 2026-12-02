@@ -201,6 +201,7 @@ public:
 
    	bool Insert(QStringList,bool,bool,int,bool,bool);
    	bool IsRecentSameQso(const QStringList &lst,int minutes);//IC8TEM V11 (idea of VU2CPL, JTDX-VU)
+   	QStringList GetCallBandModeAll();//IC8TEM V8: "call|band|mode" of every QSO, for the DXCC alerts
    	void SetMyCallGridExchAllCont(QString,QString,QString);	
    	void IsCallDupeInLog(QString,QString,QString,int,bool &);
    	void SetFont(QFont f);

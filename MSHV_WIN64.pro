@@ -52,6 +52,7 @@ HEADERS = src/main_ms.h \
  src/HvTxW/HvRadioNetW/pskreporterudptcp.h \
  src/HvTxW/HvRadioNetW/radionetw.h \
  src/HvTxW/HvRadioNetW/hvlotwusers.h \
+ src/HvTxW/HvRadioNetW/hvclublogdxcc.h \
  src/HvTxW/HvRadioNetW/bcnlistw.h \
  src/HvTxW/config_rpt_all.h \
  src/HvTxW/hvtxw.h \
@@ -166,6 +167,7 @@ SOURCES = src/main.cpp \
  src/HvTxW/HvRadioNetW/pskreporterudptcp.cpp \
  src/HvTxW/HvRadioNetW/radionetw.cpp \
  src/HvTxW/HvRadioNetW/hvlotwusers.cpp \
+ src/HvTxW/HvRadioNetW/hvclublogdxcc.cpp \
  src/HvTxW/HvRadioNetW/bcnlistw.cpp \
  src/HvTxW/hvtxw.cpp \
  src/HvTxW/hvqthloc.cpp \

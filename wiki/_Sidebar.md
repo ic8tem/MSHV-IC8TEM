@@ -9,6 +9,7 @@
 * [[QSO doppi|QSO-doppi]]
 * [[Colori: già collegati e locatori nuovi|Colori-gia-collegati]]
 * [[Chi ti ha ricevuto (PSKReporter)|Chi-ti-ha-ricevuto]]
+* [[Avvisi DXCC con Club Log|Avvisi-DXCC-Club-Log]]
 * [[Q65 Pileup|Q65-Pileup]]
 * [[Decodifiche sospette (rete neurale)|Decodifiche-sospette]]
 * [[Rumore MSK144: noise blanker e notch|Rumore-MSK144]]

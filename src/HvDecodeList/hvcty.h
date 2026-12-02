@@ -23,6 +23,7 @@ public:
     ~HvCty();
 	QString FindCountry(QString,bool);    
 	bool FilndDbPfx(QString,QString &,QString &,QString &);
+	bool FindCountryFast(const QString &call,QString &country);//IC8TEM V8: same answer as FilndDbPfx, hash tables
     bool HideContinent(QString,bool fh[8],bool,QString);
     bool HideCountry(QString,QStringList,QString);//bool,
     bool ShowCNYDecode(QString,QStringList,bool,QString);
