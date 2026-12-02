@@ -6,8 +6,9 @@
  *
  *  V1  a settings file is rewritten keeping the "key=value" lines this version
  *      does not write (keys of an older or newer version, or of another build)
- *  V6  in option windows a number box or a drop-down list changes with the mouse
- *      wheel only after a click on it: scrolling a page never changes a value
+ *  V6  in the option windows (dialogs, Network Configuration, Macros) a number box
+ *      or a drop-down list changes with the mouse wheel only after a click on it:
+ *      scrolling a page never changes a value
  *  V9  QO-100 narrow band transponder: uplink and downlink of a frequency
  *
  * May be used under the terms of the GNU General Public License (GPL)
@@ -74,6 +75,10 @@ protected:
         QWidget *w = qobject_cast<QWidget *>(o);
         if (!w || (!qobject_cast<QAbstractSpinBox *>(w) && !qobject_cast<QComboBox *>(w))) return false;
         if (s_main && w->window() == s_main) return false;
+        // only the option windows: dialogs (Settings, Rig Control, colours, filters...), Network Configuration and
+        // Macros; the working windows (Astronomical Data, Log, Q65 Pileup, Power and SWR) keep the wheel as it was
+        QWidget *win = w->window();
+        if (!win || !(win->inherits("QDialog") || win->inherits("RadioAndNetW") || win->inherits("HvMakros"))) return false;
         if (t == QEvent::Show)
         {
             // without Qt::WheelFocus a passing wheel does not give the focus to the box
