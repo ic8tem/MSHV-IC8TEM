@@ -265,14 +265,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: sh packaging/linux/build_unix.sh MSHV_x86_64.pro
+      - name: Test recordings (ic8tem/MadModem-test-recordings)
+        if: matrix.arch == 'x86_64'
+        uses: actions/checkout@v4
+        with:
+          repository: ic8tem/MadModem-test-recordings
+          path: test-recordings
       - name: Decoder regression (MadModem test recordings)
         # FT8/FT4/MSK144 recordings decoded with the decoders just built; fewer decodes than
         # tools/regression/baseline.txt fail the build, so no release has weaker decoders.
         if: matrix.arch == 'x86_64'
         run: |
-          for i in 1 2 3; do git clone --depth 1 https://gh.hhj520.top/ic8tem/MadModem-test-recordings.git /tmp/recordings && break; rm -rf /tmp/recordings; sleep 15; done
-          test -d /tmp/recordings/FT8_FT4_40m_2026-11-26
-          sh tools/regression/decoder_regression.sh /tmp/recordings /tmp/regression
+          test -d test-recordings/FT8_FT4_40m_2026-11-26
+          sh tools/regression/decoder_regression.sh test-recordings /tmp/regression
       - name: Package
         run: |
           sh packaging/linux/make_tar.sh dist linux-${{ matrix.arch }}
