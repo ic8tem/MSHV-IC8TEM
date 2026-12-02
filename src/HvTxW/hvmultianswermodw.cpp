@@ -2109,12 +2109,14 @@ void MultiAnswerModW::SetMAStd(bool f)
 }
 void MultiAnswerModW::SetBand()//for reset
 {
+    s_recent_logged.clear();//IC8TEM .40
     RefreshLRestrict();
 }
 void MultiAnswerModW::SetMode(int m)
 {
     if (m == 14 || m == 15 || m == 16 || m == 17) allq65 = true;
     else allq65 = false;
+    if (s_mode != m) s_recent_logged.clear();//IC8TEM .40
     s_mode = m;
     RefreshLRestrict();
     if (s_mode!=11 && s_mode!=13 && s_mode!=18 && !allq65) emit EmitMAFirstTX(false);//2.71
@@ -2384,6 +2386,19 @@ void MultiAnswerModW::SetLastBcCallToLog(QString call)
 {
     s_last_bccall_tolog_excp = call;
 }
+bool MultiAnswerModW::isRecentLogged(QString base_call)//IC8TEM .40
+{
+    //a station logged in the last 10 periods (same band and mode: the list is cleared when they change)
+    uint now = QDateTime::currentDateTimeUtc().toTime_t();
+    uint win = (uint)(period_time_sec*10.0);
+    if (win < 60) win = 60;
+    for (QHash<QString,uint>::iterator it = s_recent_logged.begin(); it != s_recent_logged.end();)
+    {
+        if (now - it.value() > win) it = s_recent_logged.erase(it);
+        else ++it;
+    }
+    return s_recent_logged.contains(base_call);
+}
 void MultiAnswerModW::SetTxMsgEnd()
 {
     bool is_change = false;
@@ -2455,8 +2470,11 @@ void MultiAnswerModW::SetTxMsgEnd()
                     }
                 }
             }
+            QString rec_bc = FindBaseFullCallRemAllSlash(LsNow->model.item(i,0)->text());//IC8TEM .40
+            if (f_addtolog && isRecentLogged(rec_bc)) f_addtolog = false;//RR73 repeated for who did not copy it: already in log
             if (f_addtolog)
             {
+                s_recent_logged.insert(rec_bc,QDateTime::currentDateTimeUtc().toTime_t());//IC8TEM .40
                 QStringList l;
                 l<<LsNow->model.item(i,6)->text()<<LsNow->model.item(i,0)->text()
                 <<LsNow->model.item(i,4)->text()<<LsNow->model.item(i,1)->text()
@@ -2683,7 +2701,15 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
         if (s_man_adding && id_0qe_1nw_2ne==2 && !f_double_click) return;//2.73
 
         //if (cb_no_dupes->isChecked() && id_0qe_1nw_2ne == 2) //2.47 kp4hf problem
-        if (Cb_dupes->currentIndex()>0 && id_0qe_1nw_2ne == 2 && (!f_multi_answer_mod_std || !f_double_click))//2.66=?
+        //IC8TEM .40: who was logged a moment ago and sends again R+rpt or RRR did not copy my RR73:
+        //it goes back in the lists to receive the RR73 again (no second log), whatever the dupe filter says
+        bool f_rr73_again = false;
+        if (id_0qe_1nw_2ne == 2 && !myCall_inmsg.isEmpty() && rr73_inmsg.isEmpty() &&
+                (rpt_inmsg=="RRR" || (rpt_inmsg.count()>1 && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit())) &&
+                isRecentLogged(FindBaseFullCallRemAllSlash(hisCall_inmsg)))
+            f_rr73_again = true;
+
+        if (!f_rr73_again && Cb_dupes->currentIndex()>0 && id_0qe_1nw_2ne == 2 && (!f_multi_answer_mod_std || !f_double_click))//2.66=?
         {
             bool is_dupe = false;
             emit IsCallDupeInLog(hisCall_inmsg,Cb_dupes->currentIndex(),is_dupe);
@@ -2782,6 +2808,7 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
         else return;
 
         if (id_mshf==2 && id_rpt=="2") return;//2.76sf no answer to, mycall call +02
+        if (f_rr73_again) {id_rpt = "3"; block_rpt_all = false;}//IC8TEM .40
         if (id_0qe_1nw_2ne == 2 && block_rpt_all) return; //MAM no posible newcand with rpt-> RRR RR73 73
         /*QString tr0 = "";
         if (id_0qe_1nw_2ne == 2 && block_rpt_all) 
@@ -2831,9 +2858,9 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
             }
             if (LsNow->GetRowCount() < SBslots->valueS()) c_que_limit = 1;
         }
-        if (id_0qe_1nw_2ne == 2 && LsQueue->GetRowCount() >= c_que_limit) return; //2.39 no Queue, new and no have place
+        if (id_0qe_1nw_2ne == 2 && LsQueue->GetRowCount() >= c_que_limit && !f_rr73_again) return; //2.39 no Queue, new and no have place
 
-        if (!is_checked && f_multi_answer_mod_std && info_dupe_qso && f_double_click) //2.66=?
+        if (!is_checked && !f_rr73_again && f_multi_answer_mod_std && info_dupe_qso && f_double_click) //2.66=?
         {
             if (DialogIsCallDupeInLog(hisCall_inmsg)) return;
         }
@@ -2930,6 +2957,7 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
         }
         if (f_double_click)
         {
+            s_recent_logged.remove(FindBaseFullCallRemAllSlash(hisCall_inmsg));//IC8TEM .40 a new QSO wanted by the operator is logged
             s_last_bccall_tolog_excp = "_NONE_";//reset add to log if I want to make QSO again
             emit EmitDoubleClick();
         }

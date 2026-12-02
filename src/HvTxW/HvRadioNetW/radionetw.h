@@ -449,6 +449,8 @@ private:
     void CheckClubLogError(int,int);
     void StartStopClubLog(bool);
     void SendClubLogAdif(QString);
+    QString UnsentFile(QString id);//IC8TEM .40
+    void ShowUplQueueFull(QString serv,QString fname);//IC8TEM .40
 
     int qrz_pos_ul_writ;
     int qrz_pos_ul_read;

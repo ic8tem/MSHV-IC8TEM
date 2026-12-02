@@ -692,6 +692,10 @@
         <source>Club Log DXCC Status And Alerts</source>
         <translation>Club Log DXCC 狀態及提醒</translation>
     </message>
+    <message>
+        <source>Too many QSOs waiting to be uploaded</source>
+        <translation>等待上載的 QSO 太多</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>

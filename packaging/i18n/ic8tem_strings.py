@@ -1089,4 +1089,10 @@ MESSAGES = [
     "празен отговор", "пустой ответ", "空响应", "空回應", "respuesta vacía", "resposta buida", "resposta vazia", "răspuns gol", "tomt svar", "pusta odpowiedź", "réponse vide", "resposta vazia", "tomt svar", "risposta vuota", "prázdná odpověď")),
 ("RadioAndNetW", "Club Log DXCC Status And Alerts", T(
     "Club Log: DXCC статус и сигнали", "Club Log: статус DXCC и оповещения", "Club Log DXCC 状态和提醒", "Club Log DXCC 狀態及提醒", "Club Log: estado DXCC y avisos", "Club Log: estat DXCC i avisos", "Club Log: estado DXCC e alertas", "Club Log: stare DXCC și alerte", "Club Log: DXCC-status og alarmer", "Club Log: stan DXCC i alerty", "Club Log : état DXCC et alertes", "Club Log: status DXCC e alertas", "Club Log: DXCC-status og varsler", "Club Log: stato DXCC e avvisi", "Club Log: stav DXCC a upozornění")),
+# IC8TEM .40: upload queues of Club Log, QRZ Logbook and eQSL never drop a QSO in silence
+("RadioAndNetW", "Too many QSOs waiting to be uploaded", T(
+    "Твърде много QSO чакат качване", "Слишком много QSO ожидают загрузки", "等待上传的 QSO 太多", "等待上載的 QSO 太多",
+    "Demasiados QSO esperando la subida", "Massa QSO esperant la pujada", "Demasiados QSO à espera do envio", "Prea multe QSO așteaptă încărcarea",
+    "For mange QSO venter på upload", "Zbyt wiele QSO czeka na wysłanie", "Trop de QSO en attente d'envoi", "QSOs demais aguardando o envio",
+    "For mange QSO venter på opplasting", "Troppi QSO in attesa di invio", "Příliš mnoho QSO čeká na odeslání")),
 ]

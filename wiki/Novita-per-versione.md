@@ -1,5 +1,10 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.40
+* **Multi Answer, RR73 non copiato**: una stazione registrata da poco (ultimi 10 periodi, stessa banda e stesso modo) che manda di nuovo *R+rapporto* o *RRR* non ha copiato il mio RR73: torna nelle liste e **riceve di nuovo l'RR73**, anche con il filtro dei doppioni (*Max QSOs per call*) acceso, e **non viene registrata una seconda volta**. Il doppio clic dell'operatore apre sempre un QSO nuovo.
+* **Club Log, QRZ Logbook ed eQSL non perdono più QSO in silenzio**: la coda di invio non è più limitata a 11 QSO (si compatta e ne tiene 60); quello che non si riesce a inviare (nessun collegamento, nessuna risposta, coda piena) finisce nella cartella del log di MSHV (`mshvlog_clublog_error.adi`, `mshvlog_qrz_error.adi`, `mshvlog_eqsl_error.adi`) con un avviso, da caricare poi a mano.
+* Se il server non risponde in tempo (4 s) il collegamento viene chiuso: una risposta in ritardo non può più essere presa per quella del QSO successivo (cosa che nascondeva un QSO non caricato).
+
 ## 2.76.7-ic8tem.39
 * Base comune con le idee di **Manoj Kumar R, VU2CPL** (il suo port di MSHV per macOS e JTDX-VU). Vedi [[Riconoscimenti|Credits]].
 * **Avvisi DXCC con Club Log**: il vostro log viene scaricato da Club Log una volta al giorno e, con il log di MSHV, una stazione decodificata in diretta che è un **ATNO**, una **nuova banda** o un **nuovo gruppo di modi** (CW, fonia, dati) fa partire una **notifica sul desktop** e/o un messaggio **Telegram**. Vedi [[Avvisi DXCC con Club Log|Avvisi-DXCC-Club-Log]].

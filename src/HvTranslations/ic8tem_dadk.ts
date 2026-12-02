@@ -692,6 +692,10 @@
         <source>Club Log DXCC Status And Alerts</source>
         <translation>Club Log: DXCC-status og alarmer</translation>
     </message>
+    <message>
+        <source>Too many QSOs waiting to be uploaded</source>
+        <translation>For mange QSO venter på upload</translation>
+    </message>
 </context>
 <context>
     <name>HvTxW</name>

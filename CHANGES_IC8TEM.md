@@ -264,3 +264,8 @@ Ideas taken from the macOS port of MSHV (<https://github.com/vu2cpl/mshv-macos-p
 * `MSHV_*.pro` — `hvclublogdxcc.h/.cpp` added to every build.
 * `packaging/i18n/ic8tem_strings.py`, `src/HvTranslations/ic8tem_*` — 43 new strings in 15 languages.
 * Not in MSHV-IC8TEM: the watchdog of the sound card audio (V5) and the new default rows added once to the user lists (V7) go to NBMODES-IC8TEM (IC8TEM, 2026-12-02).
+
+## 2026-12-02 — ic8tem.40 — RR73 not copied in Multi Answer, uploads without silent loss
+* `src/HvTxW/hvmultianswermodw.*` — list of the stations logged automatically in the last 10 periods (cleared on band or mode change). One of them that sends again `R+rpt` or `RRR` (it did not copy the RR73) is put back as a new candidate with id 3 (RR73), passing the dupe filter, the "no queue" limit and the dupe dialog; at the end of that TX it is not logged again. A double click on the call removes it from the list (new QSO wanted by the operator).
+* `src/HvTxW/HvRadioNetW/radionetw.*` — Club Log, QRZ Logbook and eQSL upload queues: `MAXUPLOAUD` 10 → 60; when full the queue is compacted (records already sent removed); a QSO that still does not fit is written in `log/mshvlog_<service>_error.adi` with a warning (it was dropped in silence). QRZ and eQSL: QSOs not uploaded (no connection, error, no answer) are written in `mshvlog_qrz_error.adi` / `mshvlog_eqsl_error.adi` (they were lost). Answer timeout 2.5 → 4 s; with no answer the socket is aborted, so a late answer is not taken for the next QSO. Club Log on connection error wrote one empty record more (`cl_pos_ul_writ` → `cl_pos_ul_writ-1`).
+* `packaging/i18n/ic8tem_strings.py`, `src/HvTranslations/ic8tem_*` — 1 new string in 15 languages.

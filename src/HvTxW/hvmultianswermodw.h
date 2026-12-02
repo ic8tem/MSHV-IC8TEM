@@ -6,6 +6,7 @@
 #define HVMULTIANSWERMOD_H
 
 #include <QWidget>
+#include <QHash>
 #include <QTabWidget>
 #include <QTreeView>
 #include <QHeaderView>
@@ -259,6 +260,8 @@ private:
 	bool dsty;
 	QString s_qrg;
 	QString s_last_bccall_tolog_excp;
+	QHash<QString,uint> s_recent_logged;//IC8TEM .40 base call -> UTC time_t of the automatic log (RR73 repeat without a second log)
+	bool isRecentLogged(QString base_call);
     bool f_cfm73;
     bool s_txt_mark_b;
     bool s_txt_mark_m;

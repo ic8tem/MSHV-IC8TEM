@@ -1829,7 +1829,34 @@ QString RadioAndNetW::URLEncode(QString strEncode)
     return strDest;
 }
 #include <QToolTip>
-#define MAXUPLOAUD 10 //2.71 old=6
+#define MAXUPLOAUD 60 //IC8TEM .40 old=10 (2.71 old=6)
+//IC8TEM .40: QSOs that could not be uploaded (no connection, no answer, queue full) are never dropped
+//in silence: they go in an ADIF file of the MSHV log directory, to upload later by hand
+static void SaveUnsentAdif(const QString &fname,const QStringList &recs)
+{
+    if (recs.isEmpty()) return;
+    QFile file(fname);
+    if (!file.open(QIODevice::Text | QIODevice::Append)) return;
+    QTextStream out(&file);
+    if (file.size()==0)
+    {
+        QString verr = (QString)VER_MS;
+        out << (QString)APP_NAME+" ADIF Export\n<ADIF_VER:5>3.1.0\n<PROGRAMID:4>MSHV\n"
+               "<PROGRAMVERSION:"+QString("%1").arg(verr.count())+">"+verr+"\n<EOH>\n";
+    }
+    for (int i = 0; i < recs.count(); ++i) out << recs.at(i);
+    file.close();
+}
+//compact a send queue: what is already sent goes away, the waiting records move to the start
+static void CompactUplQueue(QString *arr,int &rd,int &wr)
+{
+    if (rd <= 0) return;
+    int n = 0;
+    for (int i = rd; i < wr; ++i) arr[n++] = arr[i];
+    for (int i = n; i < wr; ++i) arr[i].clear();
+    wr = n;
+    rd = 0;
+}
 /*void RadioAndNetW::connected_sfox()
 {
     qDebug()<<"CONECTED  <--";
@@ -2206,7 +2233,7 @@ void RadioAndNetW::UplEQSLAdif()
             res.append(tmp.toUtf8()); //qDebug()<<res.data();
             socet_tcp_eqsl->write(res);
             eqsl_is_act_send_check = 2; //qDebug()<<"ttt"<<ttt.elapsed(); ttt.start();
-            eqsl_upd_timer->start(2500);//2500 1500
+            eqsl_upd_timer->start(4000);//IC8TEM .40 old=2500
             //qDebug()<<"MSHV Send-->";//<<res.data();
         }
         else
@@ -2214,6 +2241,11 @@ void RadioAndNetW::UplEQSLAdif()
             eqsl_upd_timer->stop();
             eqsl_err_flag = true;
             CheckEQSLError();
+            {//IC8TEM .40
+                QStringList l;
+                for (int i = eqsl_pos_ul_read; i < eqsl_pos_ul_writ; ++i) l << eqsl_adif_arr[i];
+                SaveUnsentAdif(UnsentFile("eqsl"),l);
+            }
             eqsl_pos_ul_writ = 0;
             eqsl_pos_ul_read = 0;
             eqsl_is_act_send_check = 0;
@@ -2223,6 +2255,11 @@ void RadioAndNetW::UplEQSLAdif()
     {
         eqsl_upd_timer->stop();
         CheckEQSLError();
+        if (eqsl_err_flag)//IC8TEM .40
+        {
+            SaveUnsentAdif(UnsentFile("eqsl"),QStringList()<<eqsl_adif_arr[eqsl_pos_ul_read]);
+            if (socet_tcp_eqsl->state() != QAbstractSocket::UnconnectedState) socet_tcp_eqsl->abort();
+        }
         eqsl_pos_ul_read++;
         if (eqsl_pos_ul_read >= eqsl_pos_ul_writ)
         {
@@ -2242,7 +2279,13 @@ void RadioAndNetW::SendEQSLAdif(QString s)
     //for (int i = 0; i<3; i++)
     //{
     if (LeEQSLUser->text().isEmpty() || LeEQSLPass->text().isEmpty()) return;
-    if (eqsl_pos_ul_writ > MAXUPLOAUD) return;
+    if (eqsl_pos_ul_writ > MAXUPLOAUD) CompactUplQueue(eqsl_adif_arr,eqsl_pos_ul_read,eqsl_pos_ul_writ);//IC8TEM .40
+    if (eqsl_pos_ul_writ > MAXUPLOAUD)
+    {
+        SaveUnsentAdif(UnsentFile("eqsl"),QStringList()<<s);
+        ShowUplQueueFull("eQSL","mshvlog_eqsl_error.adi");
+        return;
+    }
     eqsl_adif_arr[eqsl_pos_ul_writ] = s;
     eqsl_pos_ul_writ++;
     if (eqsl_is_act_send_check == 0)//0=no_active
@@ -2353,7 +2396,7 @@ void RadioAndNetW::UplQRZLogAdif()
             res.append(tmp.toUtf8());
             socet_tcp_qrzlog->write(res);
             qrz_is_act_send_check = 2; //qDebug()<<"ttt"<<ttt.elapsed(); ttt.start();
-            qrz_upd_timer->start(2500);//2500 1500
+            qrz_upd_timer->start(4000);//IC8TEM .40 old=2500
             //qDebug()<<"MSHV Send-->";//<<res.data();
         }
         else
@@ -2361,6 +2404,11 @@ void RadioAndNetW::UplQRZLogAdif()
             qrz_upd_timer->stop();
             qrz_err_flag = true;
             CheckQRZLogError();
+            {//IC8TEM .40 no connection: the waiting QSOs go in the file, not lost
+                QStringList l;
+                for (int i = qrz_pos_ul_read; i < qrz_pos_ul_writ; ++i) l << qrzlog_adif_arr[i];
+                SaveUnsentAdif(UnsentFile("qrz"),l);
+            }
             qrz_pos_ul_writ = 0;
             qrz_pos_ul_read = 0;
             qrz_is_act_send_check = 0;
@@ -2370,6 +2418,11 @@ void RadioAndNetW::UplQRZLogAdif()
     {
         qrz_upd_timer->stop();
         CheckQRZLogError();
+        if (qrz_err_flag)//IC8TEM .40 not accepted or no answer: in the file, and a late answer is not taken for the next one
+        {
+            SaveUnsentAdif(UnsentFile("qrz"),QStringList()<<qrzlog_adif_arr[qrz_pos_ul_read]);
+            if (socet_tcp_qrzlog->state() != QAbstractSocket::UnconnectedState) socet_tcp_qrzlog->abort();
+        }
         qrz_pos_ul_read++;
         if (qrz_pos_ul_read >= qrz_pos_ul_writ)
         {
@@ -2389,7 +2442,13 @@ void RadioAndNetW::SendQRZLogAdif(QString s)
     //for (int i = 0; i<3; i++)
     //{
     if (LeQRZLogApi->text().isEmpty()) return;
-    if (qrz_pos_ul_writ > MAXUPLOAUD) return;
+    if (qrz_pos_ul_writ > MAXUPLOAUD) CompactUplQueue(qrzlog_adif_arr,qrz_pos_ul_read,qrz_pos_ul_writ);//IC8TEM .40
+    if (qrz_pos_ul_writ > MAXUPLOAUD)
+    {
+        SaveUnsentAdif(UnsentFile("qrz"),QStringList()<<s);
+        ShowUplQueueFull("QRZ Logbook","mshvlog_qrz_error.adi");
+        return;
+    }
     qrzlog_adif_arr[qrz_pos_ul_writ] = s;
     qrz_pos_ul_writ++;
     if (qrz_is_act_send_check == 0)//0=no_active
@@ -2557,7 +2616,7 @@ void RadioAndNetW::UplClubLogAdif()
                 res.append(tmp.toUtf8());
                 socet_tcp_clublog->write(res);
                 cl_is_act_send_check = 3; //qDebug()<<"ttt"<<ttt.elapsed(); ttt.start(); //0=no_active 1=send data 2=send file  3=check data 4=check file
-                cl_upd_timer->start(2500);//2500 1500
+                cl_upd_timer->start(4000);//IC8TEM .40 old=2500, slow links (expeditions)
                 /*int ic = adiftrim.indexOf("CALL:");
                 int cc = adiftrim.mid(ic+5,1).toInt();
                 qDebug()<<"----------START DATA-->"<<adiftrim.mid(ic+7,cc);*/
@@ -2609,7 +2668,7 @@ void RadioAndNetW::UplClubLogAdif()
         {
             cl_upd_timer->stop(); //qDebug()<<"ErrorConnection"<<cl_is_act_send_check<<cl_send_file;
             cl_err_flag = true; //shure error
-            CheckClubLogError(cl_pos_ul_read,cl_pos_ul_writ);
+            CheckClubLogError(cl_pos_ul_read,cl_pos_ul_writ-1);//IC8TEM .40 old=cl_pos_ul_writ (one empty record more)
             if (cl_is_act_send_check == 1 && cl_send_file)
             {
                 cl_pos_ul_writ = 0;
@@ -2639,6 +2698,9 @@ void RadioAndNetW::UplClubLogAdif()
     {
         cl_upd_timer->stop(); //qDebug()<<"Check 3 4";
         CheckClubLogError(cl_pos_ul_read,cl_pos_ul_read);
+        //IC8TEM .40: no answer in time: the connection is closed, so a late answer cannot be taken
+        //as the answer for the next QSO (that would hide a QSO not uploaded)
+        if (cl_err_flag && socet_tcp_clublog->state() != QAbstractSocket::UnconnectedState) socet_tcp_clublog->abort();
         if (cl_is_act_send_check == 3)//3=check data
         {	//0=no_active 1=send data 2=send file 3=check data 4=check file
             cl_pos_ul_read++;
@@ -2685,13 +2747,32 @@ void RadioAndNetW::SetUploadSelected(QByteArray ba)
         cl_upd_timer->start(1000);//1000
     } //qDebug()<<QString::fromStdString(cl_upload_file_.toStdString());
 }
+QString RadioAndNetW::UnsentFile(QString id)//IC8TEM .40
+{
+    QString f = file_cl_error;
+    return f.replace("mshvlog_clublog_error.adi","mshvlog_"+id+"_error.adi");
+}
+void RadioAndNetW::ShowUplQueueFull(QString serv,QString fname)//IC8TEM .40
+{
+    QString s = " MSHV "+tr("Unsuccessful upload to")+" "+serv+"\n"+tr("Too many QSOs waiting to be uploaded")+
+                "\n"+tr("Unposted QSOs are in the MSHV Log directori and the filename is")+":\n    "+fname;
+    QPoint post = w_parent->mapToGlobal(QPoint(0,0));
+    post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
+    QToolTip::showText(post,s,this,rect(),10000);
+}
 void RadioAndNetW::SendClubLogAdif(QString s)
 {
     //for (int i = 0; i<5; i++)
     //{
     if (LeClubLogMail->text().isEmpty() || LClubLogCall->text().isEmpty() ||
             LClubLogCall->text()=="CALL" || LeClubLogPass->text().isEmpty()) return;
-    if (cl_pos_ul_writ > MAXUPLOAUD) return;
+    if (cl_pos_ul_writ > MAXUPLOAUD) CompactUplQueue(clublog_adif_arr,cl_pos_ul_read,cl_pos_ul_writ);//IC8TEM .40
+    if (cl_pos_ul_writ > MAXUPLOAUD)//IC8TEM .40 queue full: no more silent loss
+    {
+        SaveUnsentAdif(file_cl_error,QStringList()<<s);
+        ShowUplQueueFull("Club Log","mshvlog_clublog_error.adi");
+        return;
+    }
     clublog_adif_arr[cl_pos_ul_writ] = s;
     cl_pos_ul_writ++;
     if (cl_is_act_send_check==0)//0=no_active
