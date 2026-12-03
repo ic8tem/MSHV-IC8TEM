@@ -23,7 +23,21 @@ jobs:
   # ---------------------------------------------------------------- Is there something to publish?
   # push to main: build + publish only if the release v$MSHV_VERSION does not exist yet
   # (so a version change in this file publishes automatically); manual run / release: always build.
+  mirror-check:
+    # Every link and every download must point to the real GitHub: a GitHub mirror domain
+    # (copies of GitHub on other domains, such as the one found and removed on 3 Dec 2026)
+    # in any file stops the build before it starts.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: No GitHub mirror domains
+        run: |
+          if grep -rnIE --exclude-dir=.git 'hhj5[2]0|githubusercontent-com[.]|https?://gh[.][a-z0-9-]+[.][a-z]{2,}/' .; then
+            echo "::error::a GitHub mirror domain is in the files above: use the real GitHub addresses"
+            exit 1
+          fi
   gate:
+    needs: mirror-check
     runs-on: ubuntu-24.04
     outputs:
       build: ${{ steps.g.outputs.build }}
@@ -98,17 +112,31 @@ jobs:
         run: |
           $w = if ('${{ matrix.inno }}' -eq 'x64') { 'w64' } else { 'w32' }
           $url = $null
+          $sha = $null
           try {
             $rels = Invoke-RestMethod -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } "https://api.github.com/repos/Hamlib/Hamlib/releases?per_page=15"
             foreach ($r in $rels) {
               if ($r.prerelease -or $r.draft) { continue }
               $a = $r.assets | Where-Object { $_.name -match "^hamlib-$w-[0-9.]+\.zip$" } | Select-Object -First 1
-              if ($a) { $url = $a.browser_download_url; break }
+              if ($a) {
+                $url = $a.browser_download_url
+                if ("$($a.digest)" -match '^sha256:([0-9a-f]{64})$') { $sha = $Matches[1] }
+                break
+              }
             }
           } catch { Write-Host $_ }
-          if (-not $url) { $url = "https://gh.hhj520.top/Hamlib/Hamlib/releases/download/4.6.5/hamlib-$w-4.6.5.zip" }
+          # Pinned: the official Hamlib 4.7.2 files of the Hamlib project on github.com, with their SHA256.
+          $pin_url = "https://github.com/Hamlib/Hamlib/releases/download/4.7.2/hamlib-$w-4.7.2.zip"
+          $pin_sha = if ($w -eq 'w64') { '8553bc6c5c6032e8debf99c017e98f58fed7e07e7c25d04815dc3e8bbe3304c7' } else { '5e1a7d39de079488c3c9b3b10197d9bae923c7f2d6e9c107ae2182633ba313f8' }
+          if (-not $url) { $url = $pin_url; $sha = $pin_sha }
+          if (-not $sha -and $url -eq $pin_url) { $sha = $pin_sha }
+          if ($url -notmatch '^https://github\.com/Hamlib/Hamlib/releases/download/[0-9.]+/hamlib-w(32|64)-[0-9.]+\.zip$') { throw "Hamlib from an unexpected address: $url" }
           Write-Host "Hamlib: $url"
           Invoke-WebRequest $url -OutFile hamlib.zip
+          $got = (Get-FileHash hamlib.zip -Algorithm SHA256).Hash.ToLower()
+          Write-Host "Hamlib SHA256: $got (expected: $sha)"
+          if ($sha -and $got -ne $sha) { throw "Hamlib SHA256 does not match the official one" }
+          if (-not $sha) { Write-Host "::warning::Hamlib: no official SHA256 published for $url" }
           Expand-Archive hamlib.zip -DestinationPath hamlib_dl
           $d = (Get-ChildItem hamlib_dl -Directory | Select-Object -First 1).FullName
           if (-not (Test-Path "$d\include\hamlib\rig.h")) { throw "rig.h missing" }

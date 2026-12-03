@@ -1,6 +1,6 @@
 # Recupero del drift FT8 e FT4
 
-Dalla versione .41. Metodo di **Lucian-Ioan Papadopol, IZ6NNH**, nel suo [MadModem](https://gh.hhj520.top/l-papadopol/MM), riscritto per i decodificatori di MSHV. Grazie a IZ6NNH per l'idea.
+Dalla versione .41. Metodo di **Lucian-Ioan Papadopol, IZ6NNH**, nel suo [MadModem](https://github.com/l-papadopol/MM), riscritto per i decodificatori di MSHV. Grazie a IZ6NNH per l'idea.
 
 **Dove:** menu *Decode* › **FT8 And FT4 Drift Recovery (144 MHz And Up, MadModem Method)**, acceso di serie.
 

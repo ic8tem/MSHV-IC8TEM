@@ -18,6 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: No GitHub mirror domains in the wiki
+        run: |
+          if grep -rnIE 'hhj5[2]0|githubusercontent-com[.]|https?://gh[.][a-z0-9-]+[.][a-z]{2,}/' wiki; then
+            echo "::error::a GitHub mirror domain is in the wiki: use the real GitHub addresses"
+            exit 1
+          fi
       - name: Push wiki/ to the GitHub wiki
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
