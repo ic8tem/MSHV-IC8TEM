@@ -1,6 +1,6 @@
 // nnrun: decodes recordings through DecoderMs (a priori decoding and deep search on) and prints every decode.
 // usage: nnrun jobs.txt out.txt [dslist.txt]
-//   jobs.txt lines: wav|mycall|hiscall|hisgrid|qsoprogress(0-6)|nfqso|hhmmss[|depth[|mode]]  mode: ft8 ft4 msk144 jt65b q65a q65b q65c q65a30
+//   jobs.txt lines: wav|mycall|hiscall|hisgrid|qsoprogress(0-6)|nfqso|hhmmss[|depth[|mode]]  mode: ft8 ft4 msk144 (live decoding, 7168-sample windows every 3583 as MSHV does) msk144f (whole file) jt65b q65a q65b q65c q65a30
 // environment: FREQ=dial frequency in Hz (drift recovery from 144 MHz), DRIFT=0 drift recovery off
 // out.txt lines: "== wav" then "  time|snr|dt|df|message|type|qual|freq"
 #include <QCoreApplication>
@@ -94,7 +94,7 @@ int main(int argc, char **argv)
             int id = 11, per = 15;
             if (mode == "jt65b") { id = 8; per = 60; }
             else if (mode == "ft4") { id = 13; per = 7; }
-            else if (mode == "msk144") { id = 0; per = 30; }
+            else if (mode == "msk144" || mode == "msk144f") { id = 0; per = 30; }
             else if (mode == "q65a") { id = 14; per = 60; }
             else if (mode == "q65b") { id = 15; per = 60; }
             else if (mode == "q65c") { id = 16; per = 60; }
@@ -116,6 +116,29 @@ int main(int argc, char **argv)
         std::vector<int> raw;
         if (!read_wav(f.at(0), raw)) { ts << "skip " << f.at(0) << "\n"; continue; }
         ts << "== " << f.at(0) << "\n";
+        if (mode == "msk144")//as MSHV while receiving (DisplayMs::RtdDecode): windows of 7168 samples every 3583
+        {
+            const int n = (int)raw.size();
+            std::vector<int> starts;
+            for (int p = 0; p + 7168 <= n; p += 3583) starts.push_back(p);
+            if (n >= 7168 && (starts.empty() || starts.back() != n - 7168)) starts.push_back(n - 7168);
+            for (size_t k = 0; k < starts.size(); ++k)
+            {
+                done = false;
+                QElapsedTimer et; et.start();
+                dm->SetDecode(raw.data() + starts[k], 7168, f.at(6), starts[k], 2, true, k + 1 == starts.size(), false);
+                QEventLoop loop;
+                QTimer poll; QObject::connect(&poll, &QTimer::timeout, [&]() { if (done) loop.quit(); });
+                poll.start(1);
+                QTimer::singleShot(60000, &loop, &QEventLoop::quit);
+                loop.exec();
+                dec_time += et.elapsed()/1000.0;
+                if (!done) ts << "  TIMEOUT\n";
+            }
+            QEventLoop settle; QTimer::singleShot(20, &settle, &QEventLoop::quit); settle.exec();
+            ts.flush();
+            continue;
+        }
         const bool three_m = three && mode == "ft8";
         const int stages = three_m ? 3 : 1;
         const int cnt[3] = {141840, 162720, 174720};

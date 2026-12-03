@@ -1,3 +1,8 @@
 # MSHV-IC8TEM decoder regression baseline: "<set> <decodes>" (see decoder_regression.sh).
 # Decodes of the recordings of ic8tem/MadModem-test-recordings with depth 3 (deep), a priori on.
 # Raise a number when a better decoder decodes more; never lower it to make a weaker decoder pass.
+# 2.76.7-ic8tem.41 (CI run of 2026-12-03): the MSK144 recordings of the set give no decode (noise and very weak signals), so that set only checks that no false decode appears.
+ft8ft4_40m 2450
+ft8_n5j 212
+ft8_misc 38
+msk144 0
