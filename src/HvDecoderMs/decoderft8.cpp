@@ -2932,13 +2932,18 @@ void DecoderFt8::TryDriftFt8(double *dd,int c_dd,double nfqso,bool lqsothread,in
         drift_tsec8_ = tsec;
     }
     if (st != 0) return;
-    std::vector<ic8tem_drift::Hyp> hyps = ic8tem_drift::SearchTracked(dd,c_dd,m,marker,drift_f8_,track,max_rate);
+    // ic8tem.42: MSHV gives the FT8 decoder up to 16 s of audio (192000 samples, for example at a mode
+    // change; crash of 2026-12-21: the corrected copy, 182600 samples, was written up to c_dd), and the
+    // copies of the other decoder threads hold 184000 valid samples: the drift pass uses the period
+    // and its margin only, as ft8b() does
+    const int n = (c_dd < 182600) ? c_dd : 182600;
+    std::vector<ic8tem_drift::Hyp> hyps = ic8tem_drift::SearchTracked(dd,n,m,marker,drift_f8_,track,max_rate);
     const bool dbg = getenv("MSHV_DRIFT_DEBUG") != NULL;
     if (dbg) for (size_t i = 0; i < hyps.size(); ++i)
         fprintf(stderr,"drift8 %s hyp %d start=%.2f f=%.1f rate=%.2f score=%.3f\n",per.c_str(),(int)i,hyps[i].start,hyps[i].freq,hyps[i].drift,hyps[i].score);
     if (hyps.empty()) return;
     std::vector<ic8tem_drift::cplx> an;
-    ic8tem_drift::Analytic(dd,c_dd,an);
+    ic8tem_drift::Analytic(dd,n,an);
     std::vector<double> corr(182600,0.00000001);
     const int nq = s_nQSOProgress8;
     const int ndepth = s_decoder_deep8;
@@ -2946,7 +2951,7 @@ void DecoderFt8::TryDriftFt8(double *dd,int c_dd,double nfqso,bool lqsothread,in
     for (size_t ih = 0; ih < hyps.size() && attempts < 3; ++ih)
     {
         const ic8tem_drift::Hyp &h = hyps[ih];
-        ic8tem_drift::Dechirp(an,c_dd,h,m,corr.data());
+        ic8tem_drift::Dechirp(an,n,h,m,corr);
         ++attempts;
         bool newdat = true;
         double f1 = h.freq;

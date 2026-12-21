@@ -476,9 +476,13 @@ void HvLocSrc::SetAutoUpdate(bool f)
     emit EmitChanged();
 }
 // ------------------------------------------------------------------ RX
-void HvLocSrc::AddRx(const QString &msg)
+void HvLocSrc::AddRx(const QString &msg,double period_s)
 {
     if (!f_on[RX]) return;
+    // ic8tem.42 (miglioria di Claude): the period comes with the decode; before it was known only from the
+    // lookups, so with 60 or 120 s periods and no call typed the clean-up below kept the calls 10 minutes
+    // (20 periods of 15 s, twice) instead of 20 periods
+    if (period_s > 0.5) rx_period = period_s;
     QString call,grid;
     if (!ParseMsg(msg,call,grid)) return;
     qint64 now = QDateTime::currentMSecsSinceEpoch();

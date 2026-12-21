@@ -431,8 +431,14 @@ inline void Analytic(const double *x, int n, std::vector<cplx> &a)
 }
 
 // Real audio with the linear drift of h removed (frequency kept at h.freq).
-inline void Dechirp(const std::vector<cplx> &a, int n, const Hyp &h, const Mode &m, double *out)
+// ic8tem.42: out is a vector and is never written past its end (it grows to n when shorter): up to
+// ic8tem.41 the FT8 copy had 182600 samples and was written up to the length given to the decoder,
+// 192000 at a mode change (crash 0xC0000005 of 2026-12-21); n never goes past the analytic signal.
+inline void Dechirp(const std::vector<cplx> &a, int n, const Hyp &h, const Mode &m, std::vector<double> &out)
 {
+    if (n > (int)a.size()) n = (int)a.size();
+    if (n <= 0) return;
+    if (out.size() < (size_t)n) out.resize((size_t)n, 0.00000001);
     const double ref = h.start + m.duration * 0.5;
     for (int i = 0; i < n; ++i)
     {

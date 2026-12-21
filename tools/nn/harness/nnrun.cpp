@@ -71,6 +71,16 @@ int main(int argc, char **argv)
     if (getenv("FREQ")) dm->SetFreqGlobal(QString(getenv("FREQ")));
     if (getenv("DRIFT")) dm->SetDriftRecovery(atoi(getenv("DRIFT")) != 0);
     if (argc > 3) { QFile fd(argv[3]); if (fd.open(QIODevice::ReadOnly)) dm->Set65DeepSearchDb(QString(fd.readAll()).split("\n", QString::SkipEmptyParts)); }
+    // ic8tem.42: PAD=n gives the decoder n samples (the WAV with zeros after it): MSHV gives FT8 up to 16 s
+    // (192000), the case of the FT8 drift recovery crash of 2026-12-21. CONT=id,type: activity of SetWords()
+    // (14,1 = Q65 Pileup, callers list settings/database/tsil.3q of the folder where nnrun runs)
+    const int pad = getenv("PAD") ? atoi(getenv("PAD")) : 0;
+    int cont_id = 0, cont_type = 0;
+    if (getenv("CONT"))
+    {
+        QStringList c = QString(getenv("CONT")).split(",");
+        if (c.count() == 2) { cont_id = c.at(0).toInt(); cont_type = c.at(1).toInt(); }
+    }
     QString mode_prev;
     const bool three = getenv("THREESTAGE") && atoi(getenv("THREESTAGE"));
     if (three) dm->Decode3intFt(true);
@@ -105,7 +115,7 @@ int main(int argc, char **argv)
         QString ctx = f.mid(1, 5).join("|");
         if (ctx != prev_ctx)
         {
-            dm->SetWords(QStringList() << f.at(1) << f.at(1) << "CQ", 0, 0);
+            dm->SetWords(QStringList() << f.at(1) << f.at(1) << "CQ", cont_id, cont_type);
             dm->SetCalsHash(QStringList() << f.at(1) << f.at(2) << "" << "" << f.at(3) << f.at(2));
             dm->SetQSOProgress(f.at(4).toInt());
             const double nfqso = f.at(5).toDouble();
@@ -115,6 +125,7 @@ int main(int argc, char **argv)
         }
         std::vector<int> raw;
         if (!read_wav(f.at(0), raw)) { ts << "skip " << f.at(0) << "\n"; continue; }
+        if (pad > (int)raw.size()) raw.resize((size_t)pad, 0);
         ts << "== " << f.at(0) << "\n";
         if (mode == "msk144")//as MSHV while receiving (DisplayMs::RtdDecode): windows of 7168 samples every 3583
         {

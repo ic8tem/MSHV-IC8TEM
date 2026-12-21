@@ -6,3 +6,8 @@ ft8ft4_40m 2450
 ft8_n5j 212
 ft8_misc 38
 msk144 0
+# 2.76.7-ic8tem.42 (local run of 2026-12-22, GCC 13): synthetic sets made by decoder_regression.sh.
+# ft8_drift144: 0 decodes without the drift recovery; ic8tem.41 overflowed the corrected copy (AddressSanitizer: heap-buffer-overflow in TryDriftFt8).
+# q65_pileup50: 3 decodes without the callers list; ic8tem.41 gave 3 (list of 500 codewords refused, limit 411).
+ft8_drift144 6
+q65_pileup50 6

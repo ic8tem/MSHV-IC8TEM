@@ -1,5 +1,11 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.42
+* **Corretto l'arresto della .41** con il **recupero del drift FT8** (da 144 MHz, al cambio di modo): il programma si chiudeva con l'errore 0xC0000005. Chi ha la .41 e lavora in FT8 da 144 MHz in su può aggiornare; in alternativa, fino all'aggiornamento, spegnere *Decode* › *FT8 And FT4 Drift Recovery*.
+* **Q65 Pileup**: con più di 41 stazioni nella lista dei chiamanti la decodifica con la lista smetteva di funzionare, senza alcun messaggio; ora funziona con tutti i 50 chiamanti.
+* I **locatori ascoltati** nelle decodifiche restano disponibili per 20 periodi anche con periodi di 60 e 120 secondi (prima si perdevano dopo 10 minuti).
+* Ogni compilazione prova anche il recupero del drift con 16 secondi di audio e una lista Pileup di 50 chiamanti: errori come questi due non arrivano più in una versione pubblicata.
+
 ## 2.76.7-ic8tem.41
 * **Recupero del drift FT8 e FT4** da 144 MHz (metodo di **IZ6NNH**, MadModem): se il DX non viene decodificato, il suo segnale che scivola (fino a ±2 Hz/s) viene cercato, corretto e decodificato di nuovo dal decodificatore normale; queste decodifiche hanno la **d** nella colonna AP. Vedi [[Recupero del drift|Recupero-del-drift]].
 * **Controllo dell'orologio** (NTP) all'avvio e ogni ora, accanto al misuratore della CPU, con avviso oltre mezzo secondo; **copia giornaliera del log** (ultimi 14 giorni) e salvataggio del log tramite file temporaneo; **pulizia dei vecchi WAV** dopo i giorni scelti (mai, di serie). Vedi [[Orologio, copie del log, WAV, impostazioni|Strumenti-di-stazione]].

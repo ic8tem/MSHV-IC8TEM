@@ -4978,7 +4978,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
         QString dmsg = DecodedMsgText(list_in);
         if (!dmsg.isEmpty() && !list_in.at(1).startsWith("TX"))
         {
-            TLocSrc->AddRx(dmsg);
+            TLocSrc->AddRx(dmsg,SB_PeriodTime->get_period_time());//IC8TEM v42 with the T/R period
             if (f_auto_restart_tx && !f_auto_on) CheckAutoRestartTx(list_in.at(0),dmsg);
             //IC8TEM V8 (idea of VU2CPL, JTDX-VU): alert for a needed DXCC (Club Log + MSHV log)
             if (TRadioAndNetW->ClubLogAlertsOn())

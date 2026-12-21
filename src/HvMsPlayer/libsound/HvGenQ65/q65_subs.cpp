@@ -2400,7 +2400,9 @@ int q65subs::q65_intrinsics_fastfading(q65_codec_ds *pCodec,
 }
 
 // Max codeword list size in q65_decode_fullaplist
-#define Q65_FULLAPLIST_SIZE	411 //IC8TEM v34 (WSJT-X 3.2): MAX_NCW of q65_set_list2, 41 calls x 5 kinds x 2 values of bit 78
+#define Q65_FULLAPLIST_SIZE	511 //IC8TEM v42 (miglioria di Claude): MAX_NCW of decoderq65.h (WSJT-X 3.3: 50 callers + his call x 5 kinds x 2 values of
+                                  //bit 78, plus 1); v36 raised MAX_NCW to 511 but left 411 here, so a Pileup list of more than 41 calls
+                                  //(412-511 codewords) was refused whole (Q65_DECODE_INVPARAMS) and no caller was decoded with it
 // Minimum codeword loglikelihood for decoding
 #define Q65_LLH_THRESHOLD -260.0f
 // Full AP decoding from a list of codewords

@@ -1958,7 +1958,7 @@ void DecoderFt4::TryDriftFt4(double *dd,double f0a,double f0b,double f0a1,double
     for (size_t ih = 0; ih < hyps.size() && attempts < 3; ++ih)
     {
         const ic8tem_drift::Hyp &h = hyps[ih];
-        ic8tem_drift::Dechirp(an,n,h,m,corr.data());
+        ic8tem_drift::Dechirp(an,n,h,m,corr);
         ++attempts;
         bool hd = false;
         drift_pass4_ = true;

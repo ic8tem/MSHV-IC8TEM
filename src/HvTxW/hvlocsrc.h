@@ -77,7 +77,7 @@ public:
     bool AutoUpdate() const { return f_auto; }
     void SetAutoUpdate(bool f);
 
-    void AddRx(const QString &msg);                        // a decoded message (live decodes only)
+    void AddRx(const QString &msg,double period_s = 0.0);  // a decoded message (live decodes only), T/R period in s
     QString FindOne(int s,const QString &call,double period_s) const;   // "" = not found
     QString FindLocal(const QString &call,double period_s,int &src) const;// RX, C3, EME, JTDX
     QString Tooltip(const QString &call,double period_s,const QString &db_loc) const;
