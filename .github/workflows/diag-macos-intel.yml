@@ -22,10 +22,13 @@ jobs:
           ls "$HOME/Qt/5.15.2/clang_64/bin" | head -30
           ls "$HOME/Qt/5.15.2/clang_64/lib" | grep -i websockets
       - name: PortAudio 19.7.0 and FFTW 3.3.10 (double) compiled for x86_64
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "10.13"
         run: |
           set -e
           cd "$RUNNER_TEMP"
           curl -fsSL -o pa.tar.gz https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+          shasum -a 256 pa.tar.gz
           tar xzf pa.tar.gz && cd portaudio-19.7.0
           ./configure --prefix=/usr/local --disable-mac-universal --disable-static >/dev/null
           make -j"$(sysctl -n hw.ncpu)" >/dev/null && sudo make install >/dev/null
@@ -60,9 +63,14 @@ jobs:
         run: |
           cp -R bin/MSHV.app "$RUNNER_TEMP/Test.app"
           otool -L "$RUNNER_TEMP/Test.app/Contents/MacOS/MSHV" | head -20
-          QT_QPA_PLATFORM=offscreen "$RUNNER_TEMP/Test.app/Contents/MacOS/MSHV" > start.log 2>&1 & P=$!
+          for f in Contents/MacOS/MSHV Contents/Frameworks/libportaudio.2.dylib Contents/Frameworks/libfftw3.3.dylib Contents/Frameworks/QtCore.framework/Versions/5/QtCore; do
+            echo "$f: $(vtool -show-build "$RUNNER_TEMP/Test.app/$f" 2>/dev/null | grep -E 'minos|version' | tr -s ' ' | tr '\n' ' ')"
+          done
+          ls -la /System/Library/Frameworks/AGL.framework/Versions/A/ 2>&1 | head -3
+          "$RUNNER_TEMP/Test.app/Contents/MacOS/MSHV" > start.log 2>&1 & P=$!
           sleep 15
           if kill -0 $P 2>/dev/null; then echo "still running after 15 s: OK"; kill $P; else echo "stopped early"; cat start.log; exit 1; fi
+          tail -20 start.log || true
       - uses: actions/upload-artifact@v4
         with:
           name: macos-intel
