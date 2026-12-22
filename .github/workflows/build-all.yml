@@ -508,16 +508,48 @@ jobs:
             runner: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-      - name: Dependencies
-        run: brew install qt@5 portaudio fftw
+      - name: Dependencies (Apple Silicon, Homebrew)
+        if: matrix.arch == 'apple-silicon'
+        run: |
+          brew install qt@5 portaudio fftw
+          echo "QTBIN=$(brew --prefix qt@5)/bin" >> "$GITHUB_ENV"
+      # ic8tem.42: Homebrew has made macOS Intel a Tier 3 platform (December 2026): qt@5, portaudio and fftw
+      # still have Intel bottles, but 18 of their dependencies are compiled from source (cmake, python,
+      # openssl, glib...) and python@3.15 failed after 45 minutes, so the Intel packages of ic8tem.42 were
+      # missing. The official Qt 5.15.2 for macOS x86_64 (aqtinstall) and PortAudio + FFTW compiled here
+      # take 6 minutes, in /usr/local as the Homebrew ones (MSHV_macOS.pro, fix_bundle.sh); everything is
+      # built for macOS 10.13 and up (the Homebrew bottles needed macOS 14). Tested on 2026-12-22: bundle
+      # check OK, MSHV, libportaudio, libfftw3 and QtCore with minos 10.13, MSHV started (cocoa) and running.
+      - name: Dependencies (Intel, official Qt 5.15.2, PortAudio and FFTW compiled here)
+        if: matrix.arch == 'intel'
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "10.13"
+        run: |
+          set -e
+          python3 -m venv "$RUNNER_TEMP/aqt"
+          "$RUNNER_TEMP/aqt/bin/pip" install --quiet aqtinstall
+          "$RUNNER_TEMP/aqt/bin/aqt" install-qt mac desktop 5.15.2 clang_64 -O "$HOME/Qt"
+          echo "QTBIN=$HOME/Qt/5.15.2/clang_64/bin" >> "$GITHUB_ENV"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o pa.tar.gz https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+          echo "5af29ba58bbdbb7bbcefaaecc77ec8fc413f0db6f4c4e286c40c3e1b83174fa0  pa.tar.gz" | shasum -a 256 -c -
+          tar xzf pa.tar.gz && cd portaudio-19.7.0
+          ./configure --prefix=/usr/local --disable-mac-universal --disable-static >/dev/null
+          make -j"$(sysctl -n hw.ncpu)" >/dev/null && sudo make install >/dev/null
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o fftw.tar.gz https://www.fftw.org/fftw-3.3.10.tar.gz
+          echo "56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467  fftw.tar.gz" | shasum -a 256 -c -
+          tar xzf fftw.tar.gz && cd fftw-3.3.10
+          ./configure --prefix=/usr/local --enable-shared --disable-static --enable-threads --disable-fortran --enable-sse2 --enable-avx >/dev/null
+          make -j"$(sysctl -n hw.ncpu)" >/dev/null && sudo make install >/dev/null
       - name: Build
         run: |
-          export PATH="$(brew --prefix qt@5)/bin:$PATH"
+          export PATH="$QTBIN:$PATH"
           qmake MSHV_macOS.pro
           make -j"$(sysctl -n hw.ncpu)"
       - name: Package
         run: |
-          export PATH="$(brew --prefix qt@5)/bin:$PATH"
+          export PATH="$QTBIN:$PATH"
           macdeployqt bin/MSHV.app -always-overwrite
           bash packaging/macos/fix_bundle.sh bin/MSHV.app
           codesign --force --deep -s - bin/MSHV.app

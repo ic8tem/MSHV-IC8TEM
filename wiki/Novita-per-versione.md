@@ -5,6 +5,7 @@
 * **Q65 Pileup**: con più di 41 stazioni nella lista dei chiamanti la decodifica con la lista smetteva di funzionare, senza alcun messaggio; ora funziona con tutti i 50 chiamanti.
 * I **locatori ascoltati** nelle decodifiche restano disponibili per 20 periodi anche con periodi di 60 e 120 secondi (prima si perdevano dopo 10 minuti).
 * Ogni compilazione prova anche il recupero del drift con 16 secondi di audio e una lista Pileup di 50 chiamanti: errori come questi due non arrivano più in una versione pubblicata.
+* Il pacchetto **macOS Intel** è compilato con il Qt 5.15.2 ufficiale e funziona da **macOS 10.13** in poi (prima serviva macOS 14).
 
 ## 2.76.7-ic8tem.41
 * **Recupero del drift FT8 e FT4** da 144 MHz (metodo di **IZ6NNH**, MadModem): se il DX non viene decodificato, il suo segnale che scivola (fino a ±2 Hz/s) viene cercato, corretto e decodificato di nuovo dal decodificatore normale; queste decodifiche hanno la **d** nella colonna AP. Vedi [[Recupero del drift|Recupero-del-drift]].
