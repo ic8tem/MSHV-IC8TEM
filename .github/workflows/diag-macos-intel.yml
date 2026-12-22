@@ -1,19 +1,69 @@
-name: diag macOS Intel dependencies
-# temporary (ic8tem.42): which Homebrew formulae of the macOS Intel build have no Intel bottle
+name: macOS Intel without Homebrew (test)
+# ic8tem.42: Homebrew has made macOS Intel a Tier 3 platform: qt@5, portaudio and fftw still have Intel
+# bottles, but 18 of their dependencies would be compiled from source (cmake, python, openssl, glib...),
+# more than an hour on the GitHub Intel machine. Test: the official Qt 5.15.2 for macOS x86_64 (aqtinstall)
+# and PortAudio + FFTW compiled here (a few minutes), installed in /usr/local as the Homebrew ones were.
 on:
   push:
     branches: [diag-macos-intel]
+env:
+  MSHV_VERSION: 2.76.7-ic8tem.42
 jobs:
-  d:
+  macos-intel:
     runs-on: macos-15-intel
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
-      - run: |
-          brew --version; sw_vers; sysctl -n hw.ncpu
-          for f in qt@5 portaudio fftw $(brew deps --union qt@5 portaudio fftw); do
-            brew info --json=v2 "$f" | python3 -c 'import json,sys; d=json.load(sys.stdin)["formulae"][0]; b=d.get("bottle",{}).get("stable",{}).get("files",{}); i=[k for k in b if not k.startswith("arm64") and "linux" not in k]; print(d["name"], d["versions"]["stable"], "intel bottles:", ",".join(sorted(i)) or "NONE", "| installed:", ",".join(x["version"] for x in d.get("installed",[])) or "-")'
+      - uses: actions/checkout@v4
+      - name: Qt 5.15.2 for macOS x86_64 (official build, aqtinstall)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aqt"
+          "$RUNNER_TEMP/aqt/bin/pip" install --quiet aqtinstall
+          "$RUNNER_TEMP/aqt/bin/aqt" install-qt mac desktop 5.15.2 clang_64 -O "$HOME/Qt"
+          ls "$HOME/Qt/5.15.2/clang_64/bin" | head -30
+          ls "$HOME/Qt/5.15.2/clang_64/lib" | grep -i websockets
+      - name: PortAudio 19.7.0 and FFTW 3.3.10 (double) compiled for x86_64
+        run: |
+          set -e
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o pa.tar.gz https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+          tar xzf pa.tar.gz && cd portaudio-19.7.0
+          ./configure --prefix=/usr/local --disable-mac-universal --disable-static >/dev/null
+          make -j"$(sysctl -n hw.ncpu)" >/dev/null && sudo make install >/dev/null
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o fftw.tar.gz https://www.fftw.org/fftw-3.3.10.tar.gz
+          echo "56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467  fftw.tar.gz" | shasum -a 256 -c -
+          tar xzf fftw.tar.gz && cd fftw-3.3.10
+          ./configure --prefix=/usr/local --enable-shared --disable-static --enable-threads --disable-fortran --enable-sse2 --enable-avx >/dev/null
+          make -j"$(sysctl -n hw.ncpu)" >/dev/null && sudo make install >/dev/null
+          ls -la /usr/local/lib/libportaudio* /usr/local/lib/libfftw3*
+      - name: Build
+        run: |
+          export PATH="$HOME/Qt/5.15.2/clang_64/bin:$PATH"
+          qmake MSHV_macOS.pro
+          make -j"$(sysctl -n hw.ncpu)" 2>&1 | grep -E "error|warning: Qt has only" || true
+          test -x bin/MSHV.app/Contents/MacOS/MSHV
+      - name: Package
+        run: |
+          export PATH="$HOME/Qt/5.15.2/clang_64/bin:$PATH"
+          macdeployqt bin/MSHV.app -always-overwrite
+          bash packaging/macos/fix_bundle.sh bin/MSHV.app
+          codesign --force --deep -s - bin/MSHV.app
+          mkdir -p dist
+          for i in 1 2 3 4 5; do
+            hdiutil create -volname MSHV-IC8TEM -srcfolder bin/MSHV.app -ov -format UDZO "dist/MSHV-IC8TEM-$MSHV_VERSION-macos-intel.dmg" && break
+            echo "hdiutil failed (attempt $i), retrying"; sleep 15
+            [ "$i" = 5 ] && exit 1
           done
-          echo "--- build deps"
-          brew deps --union --include-build qt@5 portaudio fftw | tr '\n' ' '; echo
-          echo "--- dry run"
-          brew install --dry-run qt@5 portaudio fftw 2>&1 | tail -30 || true
+          (cd bin && ditto -c -k --keepParent MSHV.app "../dist/MSHV-IC8TEM-$MSHV_VERSION-macos-intel.zip")
+          ls -la dist
+      - name: Start test (offscreen, 15 s)
+        run: |
+          cp -R bin/MSHV.app "$RUNNER_TEMP/Test.app"
+          otool -L "$RUNNER_TEMP/Test.app/Contents/MacOS/MSHV" | head -20
+          QT_QPA_PLATFORM=offscreen "$RUNNER_TEMP/Test.app/Contents/MacOS/MSHV" > start.log 2>&1 & P=$!
+          sleep 15
+          if kill -0 $P 2>/dev/null; then echo "still running after 15 s: OK"; kill $P; else echo "stopped early"; cat start.log; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-intel
+          path: dist/*
