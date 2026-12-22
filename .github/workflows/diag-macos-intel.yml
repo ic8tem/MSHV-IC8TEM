@@ -1,0 +1,19 @@
+name: diag macOS Intel dependencies
+# temporary (ic8tem.42): which Homebrew formulae of the macOS Intel build have no Intel bottle
+on:
+  push:
+    branches: [diag-macos-intel]
+jobs:
+  d:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - run: |
+          brew --version; sw_vers; sysctl -n hw.ncpu
+          for f in qt@5 portaudio fftw $(brew deps --union qt@5 portaudio fftw); do
+            brew info --json=v2 "$f" | python3 -c 'import json,sys; d=json.load(sys.stdin)["formulae"][0]; b=d.get("bottle",{}).get("stable",{}).get("files",{}); i=[k for k in b if not k.startswith("arm64") and "linux" not in k]; print(d["name"], d["versions"]["stable"], "intel bottles:", ",".join(sorted(i)) or "NONE", "| installed:", ",".join(x["version"] for x in d.get("installed",[])) or "-")'
+          done
+          echo "--- build deps"
+          brew deps --union --include-build qt@5 portaudio fftw | tr '\n' ' '; echo
+          echo "--- dry run"
+          brew install --dry-run qt@5 portaudio fftw 2>&1 | tail -30 || true
