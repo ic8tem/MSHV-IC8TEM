@@ -47,7 +47,7 @@ Every change in the source is marked with the comment `IC8TEM mod`. The full lis
 
 ## Downloads
 
-Ready-made packages for Windows (x64, x86, ARM64), Linux (AppImage, tar.gz, .deb, .rpm; x86_64, i686, aarch64, armhf/armv7l), Raspberry Pi OS 32/64 bit, Slackware ARM64, FreeBSD and macOS are on the [Releases](../../releases) page.
+Ready-made packages for Windows (x64, x86, ARM64), Linux (AppImage, tar.gz, .deb, .rpm, Arch .pkg.tar.zst; x86_64, i686, aarch64, armhf/armv7l), Raspberry Pi OS 32/64 bit, Slackware ARM64, FreeBSD and macOS are on the [Releases](../../releases) page.
 
 ## Building
 

@@ -273,7 +273,8 @@ TRANSLATIONS += src/HvTranslations/mshv_bg.ts \
  src/HvTranslations/mshv_frfr.ts \
  src/HvTranslations/mshv_nbno.ts \
  src/HvTranslations/mshv_itit.ts \
- src/HvTranslations/mshv_cscz.ts
+ src/HvTranslations/mshv_cscz.ts \
+ src/HvTranslations/mshv_slsi.ts
 
 # IC8TEM: Hamlib library for "Icom IC-7300 (Hamlib)" (qmake ... HAMLIB_DIR=<hamlib-w64-x.y.z>)
 !isEmpty(HAMLIB_DIR) {

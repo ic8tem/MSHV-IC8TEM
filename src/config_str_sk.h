@@ -2,7 +2,7 @@
 #define __CONFIG_STR_SK_H__
 
 #define COUNT_SK 36
-#define COUNT_LANGS 16
+#define COUNT_LANGS 17
 
 #if defined _SHKY_H_ 
 static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
@@ -361,7 +361,28 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+W","Zobraz/Skryj vodopád"},
     {"Ctrl+T","Zobraz/Skryj TX Widget"},
     {"Ctrl+ =","Pásmo nahoru"},
-    {"Ctrl+ -","Pásmo dolů"}}	 		    	    	
+    {"Ctrl+ -","Pásmo dolů"}},
+    /////  SLSI  ////////////
+    {{"Ctrl+H","Pomoč MSHV"},{"Ctrl+K","Bližnjice na tipkovnici"},{"Ctrl+O","Odpri datoteko"},{"Alt+F4","Izhod"},
+    {"Ctrl+S","Nastavitve zvoka"},{"Ctrl+I","Upravljanje vmesnika"},{"Ctrl+M","Makri"},
+    {"Ctrl+P","Upravljanje predvajanja"},{"Ctrl+R","Upravljanje snemanja"},{"Ctrl+L","Prikaži dnevnik"},
+    {"Alt+L","Dodaj zvezo v dnevnik"},{"Alt+M","Zaženi Monitor"},{"Alt+S","Ustavi Monitor"},{"F1 to F7","Tx1 do Tx7"},
+    {"Esc","Ustavi TX"},{"Ctrl+A","Vklop/izklop Auto"},{"Ctrl+G","Ustvari sporočila"},
+    {"Ctrl+1","Shrani podatke zaslona 1 kot *.WAV"},{"Ctrl+2","Shrani podatke zaslona 2 kot *.WAV"},
+    {"Alt+C","Počisti sporočila"},{"Ctrl+Z","Vklop/izklop ZAP"},
+    {"F12","Posnetek zaslona"},{"F9","RX samo prva ali druga perioda"},
+    {"F10","Preklopi število zaslonov z dveh na enega in obratno"},
+    {"F11","Preklopi med zaslonoma, kadar delaš z enim"},
+    {"F8","Prikaži okno za spote"},{"Ctrl+`","Multi Answering Auto Seq Protocol DXpedition FT Q65"},
+    {"Ctrl+Q","Multi Answering Auto Seq Protocol Standard FT Q65"},
+    {"Ctrl+<","DF Tol manj (pasovna širina FT,Q65,JT65,PI4)"},
+    {"Ctrl+>","DF Tol več (pasovna širina FT,Q65,JT65,PI4)"},
+    {"Ctrl+Click","Na slapu hkrati nastavi frekvenci RX in TX FT,Q65"},
+    {"Shift+Click","Na slapu nastavi frekvenco TX FT,Q65"},
+    {"Ctrl+W","Prikaži/skrij slap"},
+    {"Ctrl+T","Prikaži/skrij okno TX"},
+    {"Ctrl+ =","Pas navzgor"},
+    {"Ctrl+ -","Pas navzdol"}}
     };   	    
 #endif 
   
@@ -399,7 +420,9 @@ static const QByteArray IntToMonth[COUNT_LANGS][13] =
         /////   ITIT  ////////////
         {"None","Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"},
         /////  CSCZ  ////////////
-        {"Žádné","Led","Úno","Bře","Dub","Kvě","Črv","Čvc","Srp","Zář","Říj","Lis","Pro"}	                 
+        {"Žádné","Led","Úno","Bře","Dub","Kvě","Črv","Čvc","Srp","Zář","Říj","Lis","Pro"},
+        /////  SLSI  ////////////
+        {"None","Jan","Feb","Mar","Apr","Maj","Jun","Jul","Avg","Sep","Okt","Nov","Dec"}
     };     
 #endif         
 #endif // __CONFIG_STR_SK_H__

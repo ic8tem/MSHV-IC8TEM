@@ -10,7 +10,7 @@
  *   macOS              -> MSHV-IC8TEM.app replaced
  *   Linux AppImage     -> AppImage file replaced
  *   tar.gz (Linux/BSD) -> files replaced (user data folders kept)
- *   .deb / .rpm / .txz -> package manager through pkexec (system password)
+ *   .deb / .rpm / .txz / .pkg.tar.zst -> package manager through pkexec (system password)
  *
  * May be used under the terms of the GNU General Public License (GPL)
  */

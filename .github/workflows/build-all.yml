@@ -321,6 +321,27 @@ jobs:
           name: linux-${{ matrix.arch }}
           path: dist/*
 
+  # ---------------------------------------------------------------- Arch Linux, Manjaro, EndeavourOS (x86_64 / aarch64), from the .deb
+  arch:
+    needs: linux
+    name: arch-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: deb
+          pattern: linux-*
+          merge-multiple: true
+      - name: Package
+        run: |
+          bash packaging/linux/make_arch.sh dist x86_64 "deb/MSHV-IC8TEM-$MSHV_VERSION-debian-ubuntu-mint-amd64.deb"
+          bash packaging/linux/make_arch.sh dist aarch64 "deb/MSHV-IC8TEM-$MSHV_VERSION-debian-ubuntu-mint-arm64.deb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch-linux
+          path: dist/*
+
   # ---------------------------------------------------------------- Linux i686 (32 bit)
   linux-i686:
     needs: gate
@@ -569,7 +590,7 @@ jobs:
   release:
     name: GitHub Release
     if: ${{ !cancelled() && needs.gate.outputs.publish == 'true' && needs.windows.result == 'success' && needs.linux.result == 'success' }}
-    needs: [gate, windows, windows-arm64, linux, linux-i686, linux-armhf, rpm, alpine, freebsd, openbsd, macos]
+    needs: [gate, windows, windows-arm64, linux, arch, linux-i686, linux-armhf, rpm, alpine, freebsd, openbsd, macos]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

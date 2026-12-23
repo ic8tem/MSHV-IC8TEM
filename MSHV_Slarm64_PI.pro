@@ -279,5 +279,6 @@ TRANSLATIONS += src/HvTranslations/mshv_bg.ts \
  src/HvTranslations/mshv_frfr.ts \
  src/HvTranslations/mshv_nbno.ts \
  src/HvTranslations/mshv_itit.ts \
- src/HvTranslations/mshv_cscz.ts
+ src/HvTranslations/mshv_cscz.ts \
+ src/HvTranslations/mshv_slsi.ts
  

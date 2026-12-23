@@ -237,6 +237,7 @@ QString MshvUpdater::PackageAssetName(const QString &V,QString *kind)
     else if (m.endsWith(".deb")) k = "deb";
     else if (m.endsWith(".rpm")) k = "rpm";
     else if (m.endsWith(".txz")) k = "txz";
+    else if (m.endsWith(".pkg.tar.zst")) k = "zst";
     if (kind) *kind = k;
     return (k=="none") ? QString() : m;
 #endif
@@ -406,7 +407,7 @@ void MshvUpdater::AskUser()
     QString asset = PackageAssetName(r_version,&kind);
     bool can = !asset.isEmpty() && r_assets.contains(asset) && r_assets.contains("SHA256SUMS.txt");
 #if !defined Q_OS_WIN && !defined Q_OS_MACOS
-    if (can && (kind=="deb" || kind=="rpm" || kind=="txz") && QStandardPaths::findExecutable("pkexec").isEmpty()) can = false;
+    if (can && (kind=="deb" || kind=="rpm" || kind=="txz" || kind=="zst") && QStandardPaths::findExecutable("pkexec").isEmpty()) can = false;
 #endif
     QString notes = r_notes;
     if (notes.length() > 1500) notes = notes.left(1500)+" ...";
@@ -423,7 +424,7 @@ void MshvUpdater::AskUser()
     if (can)
     {
         info = tr("Update now: MSHV downloads the new version, checks it, closes, installs it and starts again. Settings and logs are kept.");
-        if (kind=="deb" || kind=="rpm" || kind=="txz") info += "<br>"+tr("The system will ask for the administrator password.");
+        if (kind=="deb" || kind=="rpm" || kind=="txz" || kind=="zst") info += "<br>"+tr("The system will ask for the administrator password.");
     }
     else info = tr("This installation cannot update itself: open the download page.");
     mb.setInformativeText(info);
@@ -661,6 +662,7 @@ bool MshvUpdater::StartHelper()
         QString cmd;
         if (d_kind=="deb") cmd = "apt-get install -y --allow-downgrades \"$1\" || dpkg -i \"$1\"";
         else if (d_kind=="rpm") cmd = "if command -v dnf >/dev/null; then dnf install -y \"$1\"; elif command -v zypper >/dev/null; then zypper --non-interactive install --allow-unsigned-rpm \"$1\"; else rpm -Uvh --replacepkgs \"$1\"; fi";
+        else if (d_kind=="zst") cmd = "pacman -U --noconfirm \"$1\"";
         else cmd = "PATH=/sbin:/usr/sbin:$PATH upgradepkg --install-new \"$1\"";
         s += "pkexec /bin/sh -c "+ShQ(cmd)+" sh \"$PKG\"\n";
         s += "nohup /usr/bin/mshv-ic8tem"+args+" >/dev/null 2>&1 &\n";

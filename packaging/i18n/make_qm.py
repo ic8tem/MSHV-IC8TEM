@@ -11,7 +11,7 @@ TAG_HASHES, TAG_MESSAGES, TAG_LANGUAGE = 0x42, 0x69, 0xA7
 T_END, T_TRANSLATION, T_SOURCE, T_CONTEXT = 1, 3, 6, 7
 QT_LANG = {"bg":"bg_BG","ru":"ru_RU","zh":"zh_CN","zhhk":"zh_HK","eses":"es_ES","caes":"ca_ES","ptpt":"pt_PT",
            "roro":"ro_RO","dadk":"da_DK","plpl":"pl_PL","frfr":"fr_FR","ptbr":"pt_BR","nbno":"nb_NO",
-           "itit":"it_IT","cscz":"cs_CZ"}
+           "itit":"it_IT","cscz":"cs_CZ","slsi":"sl_SI"}
 
 def elf_hash(b):
     h = 0

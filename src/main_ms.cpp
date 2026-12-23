@@ -123,7 +123,7 @@ void _ReadSSAndSet_()
             {
                 "bg.qm","ru.qm","zh.qm","zhhk.qm","eses.qm","caes.qm",
                 "ptpt.qm","roro.qm","dadk.qm","plpl.qm","frfr.qm",
-                "ptbr.qm","nbno.qm","itit.qm","cscz.qm"//,elgr.qm
+                "ptbr.qm","nbno.qm","itit.qm","cscz.qm","slsi.qm"//,elgr.qm
             };
         for (int i = 0; i < COUNT_LANGS-1; ++i)
         {
@@ -230,12 +230,12 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     const QString str_ln[COUNT_LANGS]=
         {
     		"English","Български","Русский","中文简体","中文繁體","Español","Català","Português","Română",
-    		"Dansk","Polski","Français","Português BR","Norsk","Italiano","Czech"//,Greek
+    		"Dansk","Polski","Français","Português BR","Norsk","Italiano","Czech","Slovenščina"//,Greek
         };
     const QString str_lmt[COUNT_LANGS]=
         {
     		"Language","Език","Язык","语言","語言","Idioma","Idioma","Idioma","Limba",
-    		"Sprog","Język","Langue","Idioma","Språk","Lingua","Jazyk"//,Ellinka
+    		"Sprog","Język","Langue","Idioma","Språk","Lingua","Jazyk","Jezik"//,Ellinka
         };
     for (int i = 0; i < COUNT_LANGS; ++i)
     {
@@ -2070,7 +2070,8 @@ void Main_Ms::LangChanged(bool)
     		"Para mudar o idioma, é necessário reiniciar manualmente o MSHV",		//ptbr
     		"For å endre språket må du starte MSHV manuelt på nytt",				//nbno
     		"Per cambiare il Linguaggio, devi fare un RESTART MANUALE DI MSHV",		//itit
-    		"Pro změnu jazyka musíte restartovat MSHV"								//cscz
+    		"Pro změnu jazyka musíte restartovat MSHV",								//cscz
+    		"Za spremembo jezika moraš ROČNO ZNOVA ZAGNATI MSHV"					//slsi
     		//"Pro změnu jazyka musíte restartovat MSHV"							//elgr
         };
     int z = 0;

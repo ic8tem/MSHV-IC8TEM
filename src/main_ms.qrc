@@ -45,6 +45,7 @@
 						   <file>HvTranslations/mshv_nbno.qm</file> 
 						   <file>HvTranslations/mshv_itit.qm</file>
 						   <file>HvTranslations/mshv_cscz.qm</file>
+						   <file>HvTranslations/mshv_slsi.qm</file>
 						   <file>HvTranslations/ic8tem_bg.qm</file>
 						   <file>HvTranslations/ic8tem_ru.qm</file>
 						   <file>HvTranslations/ic8tem_zh.qm</file>
@@ -59,7 +60,8 @@
 						   <file>HvTranslations/ic8tem_ptbr.qm</file>
 						   <file>HvTranslations/ic8tem_nbno.qm</file>
 						   <file>HvTranslations/ic8tem_itit.qm</file>
-						   <file>HvTranslations/ic8tem_cscz.qm</file>						   
+						   <file>HvTranslations/ic8tem_cscz.qm</file>
+						   <file>HvTranslations/ic8tem_slsi.qm</file>						   
                            </qresource>                                     
                            </RCC>  
                            
