@@ -1,5 +1,9 @@
 # Novità per versione
 
+## 2.76.7-ic8tem.43
+- **Sloveno**: nuova lingua nel menu Language (Slovenščina); dopo la scelta MSHV va riavviato a mano.
+- **Pacchetto per Arch Linux**, Manjaro, EndeavourOS e Arch Linux ARM (`.pkg.tar.zst`): `sudo pacman -U …`; si aggiorna da Help › Check for Updates.
+
 ## 2.76.7-ic8tem.42
 * **Corretto l'arresto della .41** con il **recupero del drift FT8** (da 144 MHz, al cambio di modo): il programma si chiudeva con l'errore 0xC0000005. Chi ha la .41 e lavora in FT8 da 144 MHz in su può aggiornare; in alternativa, fino all'aggiornamento, spegnere *Decode* › *FT8 And FT4 Drift Recovery*.
 * **Q65 Pileup**: con più di 41 stazioni nella lista dei chiamanti la decodifica con la lista smetteva di funzionare, senza alcun messaggio; ora funziona con tutti i 50 chiamanti.
